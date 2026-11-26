@@ -3,6 +3,7 @@ name: Build LaTeX
 on:
   push:
     branches: [ "main" ]
+    tags: ["v*"]
     paths:
       - 'AIAA_CARDINAL/**'
       - '.github/workflows/build.yml'
@@ -14,6 +15,8 @@ on:
   
 jobs:
   build:
+    permissions: 
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +25,22 @@ jobs:
           working_directory: AIAA_CARDINAL
           root_file: main.tex
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: paper
-          path: AIAA_CARDINAL/main.pdf
+          path: |
+            AIAA_CARDINAL/main.pdf
+            AIAA_CARDINAL/main.log
+
+      - name: Get tag message
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          git fetch --tags --force
+          git tag -l --format='%(contents)' "${GITHUB_REF_NAME}" > tag_message.txt
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: AIAA_CARDINAL/main.pdf
+          body_path: tag_message.txt
+          generate_release_notes: true
