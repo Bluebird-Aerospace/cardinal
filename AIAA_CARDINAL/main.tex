@@ -11,7 +11,7 @@
 
 \title{The Design, Build and Test of a 3kN High School Liquid Bipropellant Propulsion System}
 
-\author{Charley Zhang\footnote{The Webb Schools, Project Co-Lead}, Kai Bush \footnote{The Webb Schools, Project Co-Lead}, Nancy Chen \footnote{The Webb Schools, Avionics}, Josh Fenner \footnote{The Webb Schools, Analysis}, Thomas Li \footnote{The Webb Schools, CAD}, Olivia Kao \footnote{The Webb Schools}}
+\author{Charley Zhang\footnote{The Webb Schools}, Kai Bush \footnote{The Webb Schools}, Nancy Chen \footnote{The Webb Schools}, Josh Fenner \footnote{The Webb Schools}, Claire Jeon \footnote{The Webb Schools}, Thomas Li \footnote{The Webb Schools}, Olivia Kao \footnote{The Webb Schools}}
 
 
 \begin{document}
@@ -108,7 +108,7 @@ with standard enthalpies of formation taken from thermochemical data tables ~\ci
 
 using temperature-dependent specific heat values at the chamber pressure.
 
-To account for high-temperature dissociation effects, equilibrium combustion calculations were performed using Chemical Equilibrium with Applications (CEA), an open source thermodynamics library from the GSFC, and Rocket Propulsion Analysis (RPA), a thermochemical rocket engine analysis software package. These calculations showed that mixture ratios above approximately \(4{-}5\) produced combustion temperatures exceeding \(3000~\mathrm{K}\), which would substantially increase cooling requirements and reduce allowable engine runtime.
+To account for high-temperature dissociation effects, equilibrium combustion calculations were performed using Chemical Equilibrium with Applications (CEA), an open source thermodynamics library from NASA Glenn Space Flight Center (GSFC), and Rocket Propulsion Analysis (RPA), a thermochemical rocket engine analysis software package. These calculations showed that mixture ratios above approximately \(4{-}5\) produced combustion temperatures exceeding \(3000~\mathrm{K}\), which would substantially increase cooling requirements and reduce allowable engine runtime.
 
 The final oxidizer-to-fuel ratio of \(O/F = 2.8\) was selected as a compromise between specific impulse and thermal constraints. Although this condition does not maximize theoretical performance, it limits the predicted chamber temperature to approximately \(2400~\mathrm{K}\), enabling the use of conventional cooling methods such as heatsink or ablative setups without integrated regenerative cooling channels for extended burns.
 
@@ -236,7 +236,7 @@ The final mass flow rates are shown in Table~\ref{tab:massflow}.
 
 
 \subsection{Combustion Chamber}
-The combustion chamber volume directly relates to the area of the nozzle throat by the characteristic length $L^*$, with the following equation
+The combustion chamber volume is directly related to the area of the nozzle throat by the characteristic length $L^*$, with the following equation
 
 \begin{equation}
     V = L^* A_t
@@ -846,7 +846,7 @@ Subsequently, the nitrous tank was fully loaded and chilled to 262K to reach the
 \caption{Overlay of Two Consecutive Frames from Cardinal's Firing}
 \label{chugging}
 \end{figure}
-Figure ~\ref{chugging} shows two frames in Cardinal's firing, The top being $\frac{1}{30}s$ before the bottom frame. Importantly, the mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, or low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure thus incurring an inrush of propellant and increasing pressure to start the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$. 
+Figure ~\ref{chugging} shows two frames in Cardinal's firing, The top being $\frac{1}{30}s$ before the bottom frame. Importantly, the mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, or low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure. This incurs an inrush of propellant, increasing pressure and starting the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$ in order to mitigate this issue. 
 
 Another potential explanation to our chamber pressure instability was our $O/F$ ratio of $1.8$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
@@ -857,7 +857,7 @@ Reading from the pressure curves, there is a significant drop in fuel pressure a
 
 From this observation, the initial time of this pressure drop corresponds to the time at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $1L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.78kg/s$. 
 
-The nitrous oxide mass flow rate was reconstructed using a quasi-equilibrium isentropic blowdown model with thermodynamic properties evaluated using \texttt{CoolProp}. The oxidizer tank was modeled as a constant-volume control volume initially containing \(m_1 = 5.0~\si{kg}\) of nitrous oxide at \(T_1 = 262~\si{K}\) in a volume \(V = 0.0058~\si{m^3}\). The initial density was computed as
+The nitrous oxide mass flow rate was reconstructed using a quasi-equilibrium isentropic blowdown model with thermodynamic properties evaluated using \texttt{CoolProp}. The oxidizer tank was modeled as a constant volume initially containing \(m_1 = 5.0~\si{kg}\) of nitrous oxide at \(T_1 = 262~\si{K}\) in a volume \(V = 0.0058~\si{m^3}\). The initial density was computed as
 
 \begin{equation}
 \rho_1 = \frac{m_1}{V}.
