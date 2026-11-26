@@ -1,0 +1,951 @@
+\documentclass[conf]{new-aiaa}
+%\documentclass[journal]{new-aiaa} for journal papers
+\usepackage[utf8]{inputenc}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+\usepackage{longtable,tabularx}
+\setlength\LTleft{0pt} 
+
+\title{The Design, Build and Test of a 3kN High School Liquid Bipropellant Propulsion System}
+
+\author{Charley Zhang\footnote{The Webb Schools, Lead Engineer and Project Co-Lead}, Kai Bush \footnote{The Webb Schools, Project Co-Lead}, Nancy Chen \footnote{The Webb Schools, Avionics}, Josh Fenner \footnote{The Webb Schools, Analysis}, Thomas Li \footnote{The Webb Schools, CAD}, Olivia Kao \footnote{The Webb Schools}}
+
+
+\begin{document}
+
+\maketitle
+ 
+\begin{abstract}
+Bluebird Aerospace is a high school rocketry team with the goal of developing, building and flying a liquid bipropellant rocket. This paper details the propulsion, fluids, structural and feed system design for our first engine, Cardinal. Finally, the results and lessons from the first static fire of Cardinal are discussed. 
+\end{abstract}
+
+\section{Nomenclature}
+
+{\renewcommand\arraystretch{1.0}
+\noindent\begin{longtable*}{@{}l @{\quad=\quad} l@{}}
+$\epsilon_c$ & contraction ratio \\
+$\gamma$ & specific heat ratio \\
+$\rho$ & density \\
+$A_c$ & injector discharge area \\
+$A_t$ & throat area \\
+$c^*$ & characteristic velocity \\
+$C_d$ & orifice discharge coefficient \\
+$C_v$ & valve flow coefficient \\
+d$t$ & time step \\
+$f$ & friction factor \\
+$i$  & index \\
+$\dot{m}$ & mass flow rate \\
+$O/F$  & mixture ratio \\
+$\text{Nu}$ & Nusselt number \\
+$P_c$  & chamber pressure \\
+$\text{Re}$ & Reynolds number \\
+
+\end{longtable*}}
+\addtocounter{table}{-1}
+
+\section{Introduction}
+\lettrine{B}{luebird} is a high school rocketry team based out of the Webb Schools in Claremont, CA. We are are student initiated program, and one of the first high school teams to ever fire a self-developed liquid bipropellant rocket engine. Our current design, Cardinal, is the most powerful high school designed rocket engine in the United States. 
+
+Working towards this goal, we applied thermodynamics principles, CAD, CFD in ANSYS, and CNC skills, which has allowed us to move from mathematical sizing to full scale hardware integration in less than six months. The following is a detailed account of the design process of our engine and the experimentation that was conducted for our first static fire. 
+
+\section{Engine Design}
+
+\subsection{Requirements}
+As the first large liquid engine made by Bluebird, this project is an initial step that aims to give the program experience in designing and operating at higher thrusts. This engine is expected to fire statically on the ground. 
+
+To manage risk, conservative measures are taken throughout the design process. This engine is a demonstrator, built for robustness over performance. Major design decisions were aimed at preserving the scale of the engine while reducing the probability of major malfunction. Simplicity is also another major goal, with some advanced processes limited in order to first gain foundational experience.
+
+According to these objectives, the following design constraints were then developed:
+
+\begin{itemize}
+    \item Liquid bipropellant
+    
+    The goal of Bluebird is to develop a liquid-fueled rocket. Bipropellant combinations deliver higher energy density and exhaust velocity compared to monopropellant systems without combustion reactions.
+
+    \item Thrust: ~ 3kN
+
+    A thrust level of 3kN $\approx 675$lbf was selected. This scale balances the size needed to develop experience designing high powered engines with the risk inherent to large motors.
+
+    \item Chamber pressure: 15 bars
+
+    Since the engine is at an unprecedented size for the high school level, a lower chamber pressure was selected to reduce risk. This also helps reduce the cost of components and the overall hoop stress.
+
+    \item In-house manufacturability
+
+    Due to the limited resources available as a high school team, manufacturing must be a priority during the design process. Simple geometry and one-piece hardware will be preferred over complex parts or additively manufactured processes. This includes minimizing the need for 5-axis CNC machines. We wish to have the capability to fix or make any and all parts ourselves should the need arise. 
+
+    
+\end{itemize}
+
+Next, the propellant combination is chosen. Organic alcohols were selected as the primary fuel due to their handling advantages; they eliminate both the intensive cleanup potentially associated with kerosene-based systems and the cryogenic infrastructure required for liquid methane. Specifically, \textbf{ethanol (\ce{C_{2}H_{5}OH})} was chosen for local availability. Alternatively, isopropyl alcohol (\ce{C_{3}H_{8}O}) remains a viable substitute.
+
+The oxidizer is selected as \textbf{liquid nitrous oxide (\ce{N_{2}O} (L))}, for its relative safety and low cost compared to other liquid oxidizers. The low cost mainly comes from less stringent cleaning required, and the relatively high temperature compared to the other oxidizers. Nitrous oxide also has a relatively high vapor pressure and thus has the capability to support a VaPaK self-pressurizing tank, which eliminates the need of a separate pressurization system on the oxidizer side.
+
+Finally, a feed system architecture is selected. Turbopumps introduce a high degree of complexity that is unsuitable for this project. Therefore, both tanks will be pressure fed, with the fuel tank back pressurized with nitrogen gas in a regulated blow-down. Since nitrous oxide is selected as the oxidizer, the oxidizer tank will be vapor pressurized.
+
+\subsection{Nozzle Geometry}
+The propellant mixture ratio was selected based on the tradeoff between combustion temperature and engine performance. Initial estimates of the adiabatic flame temperature were obtained using a constant-pressure energy balance,
+
+\begin{equation}
+\Delta H_{rxn}^{\circ}
+=
+\sum n_{products} H_f^{\circ}(products)
+-
+\sum n_{reactants} H_f^{\circ}(reactants)
+\end{equation}
+
+with standard enthalpies of formation taken from thermochemical data tables ~\cite{nist}. The corresponding adiabatic flame temperature was estimated from
+
+\begin{equation}
+-\Delta H_{rxn}^{\circ}
+=
+\int_{T_0}^{T_f}
+\sum n_p C_p \, dT
+\end{equation}
+
+using temperature-dependent specific heat values at the chamber pressure.
+
+To account for high-temperature dissociation effects, equilibrium combustion calculations were performed using Chemical Equilibrium with Applications (CEA), an open source thermodynamics library from the GSFC, and Rocket Propulsion Analysis (RPA), a thermochemical rocket engine analysis software package. These calculations showed that mixture ratios above approximately \(4{-}5\) produced combustion temperatures exceeding \(3000~\mathrm{K}\), which would substantially increase cooling requirements and reduce allowable engine runtime.
+
+The final oxidizer-to-fuel ratio of \(O/F = 2.8\) was selected as a compromise between specific impulse and thermal constraints. Although this condition does not maximize theoretical performance, it limits the predicted chamber temperature to approximately \(2400~\mathrm{K}\), enabling the use of conventional cooling methods such as heatsink or ablative setups without integrated regenerative cooling channels for extended burns.
+
+The nozzle geometry was designed as a classical de Laval converging--diverging nozzle. For a fixed chamber pressure and oxidizer-to-fuel ratio of \(O/F=2.8\), nozzle performance was optimized by maximizing propellant exit velocity within the selected operating range.
+
+A first-pass nozzle design was developed using one-dimensional isentropic flow relations under the assumptions of steady, adiabatic, reversible flow of a calorically perfect gas with constant specific heat ratio \(\gamma\). The nozzle flow field was characterized using the Mach number \(M\), with choking occurring at the throat \((M=1)\). The local nozzle area ratio was related to the Mach number through the standard area--Mach relation:
+
+\begin{equation}
+\frac{A}{A^*}=
+\frac{1}{M}
+\left[
+\frac{2}{\gamma+1}
+\left(
+1+\frac{\gamma-1}{2}M^2
+\right)
+\right]^{\frac{\gamma+1}{2(\gamma-1)}}
+\end{equation}
+
+The local thermodynamic properties were computed from the stagnation conditions using the isentropic relations
+
+\begin{equation}
+\frac{T}{T_0}=
+\left(
+1+\frac{\gamma-1}{2}M^2
+\right)^{-1}
+\end{equation}
+
+\begin{equation}
+\frac{P}{P_0}=
+\left(
+1+\frac{\gamma-1}{2}M^2
+\right)^{-\frac{\gamma}{\gamma-1}}
+\end{equation}
+
+\begin{equation}
+\frac{\rho}{\rho_0}=
+\left(
+1+\frac{\gamma-1}{2}M^2
+\right)^{-\frac{1}{\gamma-1}}
+\end{equation}
+
+These relations provided the framework for determining the nozzle geometry and local flow conditions relative to the throat.
+
+The nozzle expansion ratio was selected to optimize performance during the latter stages of ascent, where reduced vehicle mass yields greater sensitivity to engine efficiency. Simultaneously, sea-level flow separation constraints were considered. Based on the Summerfield criterion, flow separation occurs when the exit pressure falls below approximately \(40\%\) of ambient pressure. To maintain margin against separation, the nozzle was limited to approximately \(20\%\) overexpansion at sea level.
+
+An ambient pressure of \(0.8~\mathrm{atm}\) was selected as the design condition to approximate operation during ascent. The corresponding optimum exit pressure was therefore
+
+\begin{equation}
+P_e = 0.8~\mathrm{atm} = 81.1~\mathrm{kPa}
+\end{equation}
+
+The exit Mach number was then determined from
+
+\begin{equation}
+M_e=
+\sqrt{
+\frac{2}{\gamma-1}
+\left[
+\left(
+\frac{P_e}{P_0}
+\right)^{-\frac{\gamma-1}{\gamma}}
+-1
+\right]
+}
+\end{equation}
+
+The corresponding exhaust velocity was calculated as
+
+\begin{equation}
+V_e=
+\sqrt{
+2
+\frac{\bar{R}\gamma}{\gamma-1}
+\frac{T_0}{\bar{M}}
+\left[
+1-
+\left(
+\frac{P_e}{P_0}
+\right)^{\frac{\gamma-1}{\gamma}}
+\right]
+}
+\end{equation}
+
+A conical nozzle shape with a typical half angle of $15$ degrees is chosen. Although liquid bipropellant engines tend to perform better with parabolic nozzles, the latter is significantly more difficult to manufacture.
+
+A 45-degree contraction angle was selected from the combustion chamber to reduce the height of the engine and optimize the mass of the engine as much as possible. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang ~\cite{huzel} to minimize engine length and mass.
+
+The design process was automated using MATLAB in conjunction with Rocket Propulsion Analysis (RPA). The mass flow rate was iteratively adjusted until a target sea-level thrust of \(3~\mathrm{kN}\) was achieved. Thermodynamic properties were evaluated at the injector, nozzle inlet, throat, and nozzle exit stations. The fluid velocities at these stations are shown in Table~\ref{tab:nozzle_properties}.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{lccccc}
+\hline
+\textbf{Parameter} & \textbf{Injector} & \textbf{Nozzle Inlet} & \textbf{Nozzle Throat} & \textbf{Nozzle Exit} & \textbf{Units} \\
+\hline
+Pressure     & 1.5  & 1.49 & 0.83 & 0.08 & $\text{MPa}$ \\
+Temperature     & 2446  & 2443 & 2185 & 1361 & $\text{K}$ \\
+Gamma     & 1.2345  & 1.2344 & 1.2452 & 1.2611 & $\text{-}$ \\
+Density     & 1.6513  & 1.6433 & 1.0252 & 0.1606 & $\text{-}$ \\
+Sonic Velocity    & 1058.6 & 1058.3 & 1004.7 & 797.8 & $\text{m/s}$ \\
+Velocity      & 0  & 69.6 & 1004.7 & 2005.3 & $\text{m}$ \\
+Mach Number      & 0  & 0.66 & 1 & 2.51 & $\text{m}$ \\
+\hline
+\end{tabular}
+\caption{Nozzle thermodynamic properties}
+\label{tab:nozzle_properties}
+\end{table}
+
+The expected mach number at the nozzle exit was $2.51$ at optimum, corresponding to about $3.08kN$ of expected thrust, with an ISP of $191.6s$. 
+The final mass flow rates are shown in Table~\ref{tab:massflow}.
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{lM{c}M{c}c}
+    \hline
+        \textbf{Mass flow rate} & \textbf{kg/s}\\ \hline
+        Oxidizer $\dot m$ & 1.21134\\ 
+        Fuel $\dot m$ & 0.43262\\ \hline
+        \textbf{Total $\dot m$} & \textbf{1.64396}\\ \hline
+    \end{tabular}
+    \caption{Final target mass flow rates for Cardinal}
+    \label{tab:massflow}
+\end{table}
+
+
+
+\subsection{Combustion Chamber}
+The combustion chamber volume directly relates to the area of the nozzle throat by the characteristic length $L^*$, with the following equation
+
+\begin{equation}
+    V = L^* A_t
+\end{equation}
+
+The characteristic length ($L*$) serves as a metric to ensure the combustion chamber is sufficiently large to allow the propellants to react fully before exiting through the nozzle. The value of $L^*$ determines the residence time of the propellants in the combustion chamber. An optimum $L^*$ is the minimum needed to ensure complete combustion before propellant exits the chamber. For the Cardinal engine, a conservative characteristic length of $1.3m$ was selected. A higher characteristic length is preferred as increased residence time will accommodate uncertainties in injector performance. 
+
+Next, the contraction ratio is needed to fully define the shape of the chamber. The contraction ratio is defined by the ratio of the cross sectional area of the chamber relative to the cross sectional area of the throat, written as
+
+\begin{equation}
+    \epsilon_c = \frac{A_{chamber}}{A_t}
+\end{equation}
+
+A long and narrow chamber results in faster gas flow, which increases heat transfer to the chamber walls as the surface area to volume ratio is greater. This means more cooling is required. However, a shorter and wider chamber results in higher hoop stress on the walls due to a decrease in the surface area ratio, potentially requiring more structural support. Injector design is also a critical aspect of selecting the contraction ratio. Injectors that have radial momentum, such as ones which generate spray cones, benefit from shorter and wider chambers; injectors that mostly spray axially, such as impingers, benefit from longer and narrower chambers.
+
+For Cardinal, a contraction ratio $\epsilon_c = 9$ was chosen. This was primarily motivated by the injector element, which will generate a spray cone. A wider chamber allows sufficient space for propellants in the spray cone to mix, but does result in increased overall engine mass and additional surface areas for heat transfer. However, as this is a heatsink test engine not meant to leave the ground, these are not priorities for consideration.
+
+With the contraction ratio selected, the overall contour of the nozzle and chamber is complete. The dimensions of the chamber are mapped out below.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=.5\textwidth]{nozzle_contour}
+\caption{Final nozzle and chamber geometry of Cardinal}
+\end{figure}
+
+Then, the chamber material and wall thickness must be selected. For Cardinal, aluminum will be used. This is primarily a manufacturing constraint, as we aim to manufacture the engine within budget and with the established capability, both by our own team and outsourcing. Specifically, 6000-series aluminum is the most common and versatile material for this purpose. Using aluminum for this project will also give the team experience towards manufacturing a flight engine, as the low density of aluminum is highly desirable for hardware expected to launch.
+
+However, aluminum suffers from a lower melting point and lower yield strength, which means extra attention is needed on the thermal conditions in the chamber walls.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=.5\textwidth]{heatflux}
+\caption{Nozzle temperature distribution analysis in RPA}
+\label{heatflux}
+\end{figure}
+
+Note that this simulation was done with an initial thin wall and is not representative of the final wall thickness configuration. 
+
+Graph~\ref{heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. Aluminum cannot tolerate these conditions, which means a throat insert is needed. To address this problem, we introduce a copper throat insert that can safety take in and conduct the heat away, from the hotter throat area, and redistribute the heat to other, colder areas. Copper is primarily selected for this purpose due to its excellent thermal conductivity and higher melting point. The throat insert will be designed conservatively as well, covering the section of the combustion chamber from the beginning of the converging section till when the heat flux drops back down in the diverging section. A significant, solid section of copper will provide adequate thermal mass to manage this heating.
+
+The thermal response of the combustion chamber and nozzle wall is evaluated using a hierarchical modeling framework consisting of a high-fidelity quasi-two-dimensional conjugate heat transfer model and a reduced-order lumped-capacitance model used for independent verification. Both forms share identical geometric and material definitions and are driven by the same gas-side boundary conditions, but differ in their treatment of spatial gradients and modeling assumptions.
+
+The combustion chamber and nozzle wall are modeled as an axisymmetric cylindrical structure of axial length $L_e=10 in$. The inner contour is defined using discrete geometric measurements of the internal diameter, which are interpolated using a cubic spline to obtain a smooth axial profile. The resulting geometry is discretized into $N_x$ axial volumes uniformly distributed along the chamber length. Each axial segment is further discretized into $N_r$ concentric annular volumes to resolve radial temperature gradients through the wall thickness, forming a quasi-two-dimensional finite-volume thermal network. In this setup, axial variations in geometry and boundary conditions are imposed parametrically, while heat conduction is explicitly resolved in the radial direction.
+
+The hot-gas environment is prescribed rather than solved, and is represented as a spatially varying boundary condition. Gas temperature $T_g(x)$ and thermophysical properties, including Prandtl number $Pr(x)$ and thermal conductivity $k_g(x)$, are specified at discrete axial locations and interpolated onto the computational grid using piecewise cubic Hermite interpolation (PCHIP). This ensures smooth axial variation while preserving monotonic behavior. The gas phase is therefore treated as a reduced-order forcing function that drives wall heating without solving the governing fluid dynamic equations.
+
+The local convective heat transfer coefficient at the gas–wall interface is evaluated using the Dittus Boelter correlation for turbulent internal flow. The Nusselt number is given by
+\begin{equation}
+Nu = 0.023 Re^{0.8} Pr^{n},
+\end{equation}
+and the corresponding heat transfer coefficient is computed as
+\begin{equation}
+h(x) = \frac{Nu\,k_g(x)}{D_h(x)}.
+\end{equation}
+The Reynolds number is expressed in terms of the mass flow rate as
+\begin{equation}
+Re(x) = \frac{4\dot{m}}{\pi \mu D_h(x)},
+\end{equation}
+where $\dot{m}$ is the total mass flow rate, $\mu$ is the dynamic viscosity, and $D_h(x)$ is the local hydraulic diameter. This yields a spatially varying heat transfer coefficient that depends on both geometric contraction or expansion and gas property variation along the chamber axis. The resulting convective boundary condition applied at the inner wall is
+\begin{equation}
+\dot{q}''(x) = h(x)\left(T_g(x) - T_w(x)\right).
+\end{equation}
+
+The solid wall is modeled as a homogeneous isotropic material with constant density $\rho$, specific heat $c_p$, and thermal conductivity $k$. Energy conservation is applied to each volume in the form
+\begin{equation}
+\rho c_p V_i \frac{dT_i}{dt} = \dot{Q}_{in} - \dot{Q}_{out} + \dot{Q}_{conv}.
+\end{equation}
+Conduction in the radial direction between adjacent volumes is modeled using Fourier’s law in finite-volume form,
+\begin{equation}
+\dot{Q}_{cond} = -k \frac{A}{\Delta r}(T_i - T_j),
+\end{equation}
+while convection from the gas phase is imposed at the inner boundary using Newton’s law of cooling.
+
+Assembling all radial volumes yields a linear system of ordinary differential equations of the form
+\begin{equation}
+\mathbf{C}\frac{d\mathbf{T}}{dt} = \mathbf{G}\mathbf{T} + \mathbf{Q},
+\end{equation}
+where $\mathbf{C}$ is a diagonal thermal capacitance matrix, $\mathbf{G}$ is the conductance matrix representing radial conduction, and $\mathbf{Q}$ is the forcing vector associated with gas-side convection. This system is rewritten in state-space form as
+\begin{equation}
+\frac{d\mathbf{T}}{dt} = \mathbf{A}\mathbf{T} + \mathbf{b},
+\end{equation}
+where $\mathbf{A} = \mathbf{C}^{-1}\mathbf{G}$ and $\mathbf{b} = \mathbf{C}^{-1}\mathbf{Q}$. The transient temperature field is then obtained using the analytical solution of the linear time-invariant system,
+\begin{equation}
+\mathbf{T}(t) = e^{\mathbf{A}t}\mathbf{T}_0 + \mathbf{A}^{-1}\left(e^{\mathbf{A}t} - \mathbf{I}\right)\mathbf{b}.
+\end{equation}
+In implementation, the matrix exponential is evaluated numerically and the associated linear solve is computed using a backslash operator to avoid explicit matrix inversion. This eliminates time-marching discretization error associated with explicit or implicit integration schemes under the assumption of piecewise constant system matrices over each evaluation interval.
+
+A local Biot number is computed for each volume
+\begin{equation}
+Bi = \frac{h L_c}{k},
+\end{equation}
+where $L_c$ is taken as the characteristic radial length scale of each volume. This parameter provides a local measure of the validity of the lumped mass model within each element of the discretized chamber wall. 
+
+To provide an independent verification of the model, another reduced dimension lumped mass capacitance model is also implemented. In this model, the chamber wall is assumed to be a single thermally uniform mass, neglecting spatial temperature gradients within the wall. The total thermal capacitance is given by
+
+\begin{equation}
+C_{th} = m c_p = \rho \pi (r_o^2 - r_i^2)L c_p,
+\end{equation}
+where $m$ is the total wall mass.
+
+Heat transfer from the gas is modeled using the Bartz correlation, which provides an averaged convective heat transfer coefficient dependent on chamber pressure, mass flow rate, throat conditions, and nozzle geometry. The wall temperature is then governed by
+\begin{equation}
+m c_p \frac{dT_w}{dt} = h A_i (T_g - T_w),
+\end{equation}
+where $A_i = 2\pi r_i L$ is the inner surface area and $T_g$ is the gas temperature. This ordinary differential equation is numerically integrated to obtain the temperature response of the transient wall.
+
+A complementary structural integrity evaluation is performed using the hoop stress in the chamber wall, which takes on the thin-wall or thick-wall form depending on the ratio $t_w/r_i$,
+\begin{equation}
+\sigma_{\theta} =
+\begin{cases}
+\frac{P r_i}{t_w}, & \frac{t_w}{r_i} \leq 0.1 \\
+\frac{P (r_o^2 + r_i^2)}{r_o^2 - r_i^2}, & \frac{t_w}{r_i} > 0.1
+\end{cases}
+\end{equation}
+Temperature-dependent material degradation is incorporated through an empirical knockdown factor $\phi(T)$ applied to the room-temperature yield strength,
+\begin{equation}
+\sigma_y(T) = \sigma_{y,0}\phi(T),
+\end{equation}
+where $\phi(T)$ is obtained from aluminum alloy strength reduction data from experiments evaluating the mechanical properties of these alloys during fires~\cite{summers}. Each data point for the alloy 6061-T6 is inputted and a smooth interpolation is applied to generate a continuous function that approximates the knockdown factor at any given temperature.
+
+The resulting safety factor is defined as
+\begin{equation}
+SF = \frac{\sigma_y(T_w)}{\sigma_{\theta}},
+\end{equation}
+where $T_w$ is taken from the predicted wall temperature at the final simulation time.
+
+The structural analysis yielded a safety factor of 1.12, which falls short of the program's 1.50 (150\%) safety factor requirement for all components. Although positive, this margin is insufficient to withstand expected chamber pressure fluctuations, necessitating a thermal management solution beyond the current heat sink structure. In this case, integrating an ablative liner is the most practical and reliable approach. 
+
+Phenolic is a standard choice for amateur and professional rocketry due to its proven ablative capabilities. However, its implementation introduces health hazards from carcinogenic machining dust, as well as manufacturing complexities requiring tight tolerances to match the internal chamber contour.
+
+Therefore, a castable epoxy-based ablative material, CHAMBERSAFE, developed by Half Cat Rocketry for amateur liquid propulsion systems, is adopted as an alternative to traditional phenolic ablators~\cite{sennott}. CHAMBERSAFE is a low-cost, relatively non-hazardous composite that can be cast into molds to form combustion chamber liners with high geometric fidelity. The material consists primarily of an epoxy resin matrix that undergoes controlled pyrolysis under thermal loading, forming a carbonaceous char layer that provides thermal insulation and reduces heat flux to the underlying structure. While its performance is lower than that of high-grade phenolic-based ablatives, it offers improved safety, manufacturability, and dimensional accuracy and conformity due to the casting process.
+
+The CHAMBERSAFE formulation used consists of 63.3\% laminating epoxy, 31.7\% sodium bicarbonate (\ce{NaHCO_{3}}), and 5\% phenolic microballoons by mass. The ablator is segmented into the top flange, cylindrical section, converging section, and diverging section to facilitate fabrication, with each section cast independently using dedicated molds then fit together and secured to the chamber wall using epoxy.
+
+To further augment thermal protection, 2\% polydimethylsiloxane (PDMS) is added as a fuel additive in ethanol. PDMS has been reported to reduce local heat flux in regenerative and heat-sink configurations by promoting the formation of a protective silicon-based deposition layer on hot surfaces, thereby contributing to reduced wall thermal loading.
+
+For manufacturability, the combustion chamber is designed as a two-part assembly. The main chamber casing is flanged to the top plate and secured using bolted joints, with the top plate also forming the base of the annular propellant reservoir. The pintle injector is mounted to the upper reservoir flange and extends into the combustion chamber, minimizing part count and reducing the number of critical seals and interfaces. This configuration limits post-fabrication injector modification; however, given the ablative, single-use nature of the system, reusability is not a design requirement.
+
+Flange design follows standard fastener spacing guidelines, with a recommended pitch of approximately 3–5 bolt diameters. A 3/8-inch bolt size was selected to satisfy these constraints at the given flange radius, resulting in a fastener pitch slightly above 5 bolt diameters. The chamber flange thickness is 21 mm (approximately 2.6 times the bolt diameter), exceeding the minimum recommended ratio of 2 for structural integrity. The flange is split into a 6 mm upper section and a 15 mm lower section, with the lower section carrying the primary load to reduce deformation of the upper interface. The edge distance-to-bolt-diameter ratio is maintained at $E/D \approx 1.6$ on both sides to ensure symmetric load transfer, with a total of 12 fasteners distributed radially around the circumference.
+
+The injector-side (pintle) flange is designed using the same geometric criteria. A 1/4-inch fastener size is used with six bolts distributed uniformly around the circumference, resulting in a pitch of approximately 5.09 bolt diameters. Unlike the chamber flange, thickness constraints are relaxed as the top flange was not milled down and will retain the stock material's thickness to reduce machining complexity.
+
+The seals located at the interface of each component of the combustion chamber are O rings. Two -352 high temperature silicone O rings were placed as static radial seals in between the nozzle insert and the chamber wall. These O rings function to keep the nozzle insert in place and prevent bypass hot gas flow in the gap. The O ring glands were sized according to guidelines given by the Parker O ring handbook~\cite{parker}.
+
+A face seal -360 nominal size O ring is present at the chamber flange, and a -134 nominal size O ring is present at the pintle flange, which seals the pressure within the combustion chamber and the annulus flow channel respectively. The flange O rings are nitrile to ensure compatibility with nitrous oxide.
+
+\subsection{Injector}
+
+A tradeoff is also needed on the injector components. As with all rocket engines, injector atomization is critical to combustion performance, especially as we aim to maximize $c^{*}$.
+
+However, performance is not the only parameter for an injector. Stability is another highly desired characteristic. Combustion instability, a rapid oscillation in chamber pressure, occurs in rocket engines due to improper propellant mixing, which may impact performance significantly and requires tuning. Certain types of injectors are more prone to combustion instability, which is taken into account in as well.
+
+Finally, any design that is selected needs to be manufacturable. As a high school team, we have limited resources for machining and thus designs that minimize the number of individual components as well as minimizing manufacturing constraints are preferred.
+
+A pintle injector is chosen for Cardinal, which provides higher atomization and has inherent stability properties due to the stable recirculation zones that it establishes. More importantly, pintle injectors can be made in one piece and thus accelerate and simplify both the manufacturing and the assembly process. However, pintle injectors do suffer from strict tolerances in the annular gap and increased thermal loads on wall impingement points~\cite{dressler}.
+
+An oxidizer centered pintle injector design was chosen for the engine. The mixture ratio of $2.8$ results in far more mass of oxidizer flowing into the engine than fuel at a given time. Therefore, a fuel centered pintle will lead to unreliable atomization as the fuel jet has insufficient momentum to break up the oxidizer film stream. This means the nitrous will simply exit the chamber without significant contact with the ethanol. An oxidizer centered pintle, on the other hand, forces all propellant towards the wall, which improves propellant residence time and thus combustion completeness. 
+
+
+Then, the actual injector geometry needs to be designed. Some critical parameters includes hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
+
+We choose an injector stiffness $\Delta P = 0.20\times P_c$. This is a recommended value from previous research for relatively stable combustion with controlled exit velocities. With the $P_c = 15$ bars requirement, the $\Delta P$ over the injector is therefore around $3$ bar.
+
+Before beginning to size the actual orifices, the overall dimensions of the pintle must be calculated. First, we select the blockage factor of the pintle. The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. This is important because it describes the relative amount of area for radial jet to axial sheet interactions to happen. This corresponds to the percentage of the circumference in which mixing will happen. Too much blockage ratio results in inadequate fluid film breakup. Too little blockage ratio gives plenty of slot length to shear fuel, but the fuel may be too far away from the streams to effectively shear. Literature suggests that a blockage ratio of $0.3 - 0.7$ is optimal~\cite{freeberg}. For this injector, we have chosen a blockage ratio of $0.5$ to be conservatively placed in that range. 
+
+Next, the thickness of the pintle wall must be determined. The wall thickness has a negligible influence on the internal fluid dynamics, as the radial exit channels are sufficiently short that viscous effects along the sidewalls can be neglected in a first-order approximation. However, it is a critical parameter from a thermal and structural perspective. An undersized wall thickness increases the risk of thermal failure due to burn-through, potentially leading to premature mixing of the propellants. Conversely, an excessively large wall thickness introduces manufacturing constraints and may reduce the annular gap to the extent that fabrication tolerances become impractical. 
+
+Therefore, a thermal analysis on the pintle wall is required to determine an acceptable thickness as this is the primary constraint. As the pintle is axisymmetrical, the wall of the pintle can be represented as a continuous 2-dimensional domain that corresponds to a radial section of the wall. This can be further simplified into a 1-dimensional scenario since this is essentially equivalent to uniform heating applied on a highly conductive metallic wall. 
+
+Consider the one-dimensional heat equation on such spatial domain $x \in (0,L)$ and temporal domain t,
+\begin{equation}
+    \frac{\partial u}{\partial t}
+    =
+    \alpha \frac{\partial^2 u}{\partial x^2},
+\end{equation}
+subject to the initial condition $u(x,0)=f(x)$ and time-dependent Dirichlet boundary conditions.
+
+Here, $x=0$ represents the oxidizer-side wall, while $x=L$ corresponds to the combustion-side hot wall. The boundary conditions are expressed as
+\begin{equation}
+    u(0,t)=A(t), \qquad u(L,t)=B(t),
+\end{equation}
+where $A(t)$ represents the oxidizer-side and $B(t)$ represents the combustion-side temperature evolution.
+
+
+To enforce homogeneous boundary conditions for spectral expansion, the solution is decomposed as
+\begin{equation}
+    u(x,t)=r(x,t)+v(x,t),
+\end{equation}
+where $r(x,t)$ is a lifting function satisfying the boundary conditions. A linear lifting function is chosen:
+\begin{equation}
+    r(x,t)=A(t)+\frac{x}{L}\bigl(B(t)-A(t)\bigr).
+\end{equation}
+
+By construction,
+\begin{equation}
+    v(0,t)=v(L,t)=0.
+\end{equation}
+
+Substituting $u=r+v$ into the heat equation yields
+\begin{equation}
+    \frac{\partial v}{\partial t}
+    =
+    \alpha \frac{\partial^2 v}{\partial x^2}
+    -
+    F(x,t),
+\end{equation}
+since $\partial^2 r/\partial x^2=0$. The forcing term is
+\begin{equation}
+    F(x,t)=\frac{\partial r}{\partial t}
+    =
+    A'(t)+\frac{x}{L}\bigl(B'(t)-A'(t)\bigr).
+\end{equation}
+
+In the numerical implementation, the oxidizer-side boundary is described as a transient thermal response from initial ambient temperatures,
+\begin{equation}
+    A(t)=2800 - 2510 e^{s_{xx} t},
+\end{equation}
+where $s_{xx}$ is a negative parameter representing the transient thermal response rate, while the combustion-side boundary is held at a constant temperature,
+\begin{equation}
+    B(t)=2800.
+\end{equation}
+
+Consequently,
+\begin{equation}
+    B'(t)=0,
+\end{equation}
+and the forcing term reduces to
+\begin{equation}
+    F(x,t)=A'(t)\left(1-\frac{x}{L}\right).
+\end{equation}
+
+
+The homogeneous operator is diagonalized using the Sturm--Liouville eigenproblem
+\begin{equation}
+    \phi''(x)+\lambda \phi(x)=0, \qquad \phi(0)=\phi(L)=0,
+\end{equation}
+with eigenpairs
+\begin{equation}
+    \phi_n(x)=\sin\left(\frac{n\pi x}{L}\right),
+    \qquad
+    \lambda_n=\left(\frac{n\pi}{L}\right)^2,
+    \qquad n \in \mathbb{N}^+.
+\end{equation}
+
+Expanding
+\begin{equation}
+    v(x,t)=\sum_{n=1}^{\infty} V_n(t)\phi_n(x),
+    \qquad
+    F(x,t)=\sum_{n=1}^{\infty} F_n(t)\phi_n(x),
+\end{equation}
+and projecting onto the eigenbasis yields the modal system
+\begin{equation}
+    \frac{dV_n}{dt} + \alpha \lambda_n V_n = -F_n(t),
+\end{equation}
+where
+\begin{equation}
+    F_n(t)=\frac{2}{L}\int_0^L F(x,t)\sin\left(\frac{n\pi x}{L}\right)\,dx.
+\end{equation}
+
+The initial coefficients are given by
+\begin{equation}
+    V_n(0)=\frac{2}{L}\int_0^L \bigl(f(x)-r(x,0)\bigr)\sin\left(\frac{n\pi x}{L}\right)\,dx.
+\end{equation}
+
+Each mode evolves as
+\begin{equation}
+    V_n(t)
+    =
+    e^{-\alpha \lambda_n t}V_n(0)
+    -
+    \int_0^t e^{-\alpha \lambda_n (t-\tau)}F_n(\tau)\,d\tau.
+\end{equation}
+
+The full solution is reconstructed as
+\begin{equation}
+    u(x,t)=r(x,t)+\sum_{n=1}^{\infty} V_n(t)\sin\left(\frac{n\pi x}{L}\right).
+\end{equation}
+
+
+The spectral solution was evaluated numerically in MATLAB by truncating the Fourier expansion to $M=25$ modes. The spatial domain was discretized using $100$ uniformly spaced nodes, and the temporal evolution was evaluated over $100$ time steps on $t \in [0,10]$~s.
+
+This corresponds to a semi-analytical Fourier spectral method, where spatial dependence is resolved analytically via eigenfunctions and temporal evolution is computed numerically.
+
+The boundary conditions correspond to a transiently heated inner wall at $x=0$ and a constant-temperature hot gas side wall at $x=L$.
+
+The modal coefficients were computed using numerical quadrature (\texttt{integral} in MATLAB), and the truncated series was evaluated over the full space and time domains to reconstruct $u(x,t)$.
+
+Convergence of the spectral approximation was verified by increasing $M$ until the $L^2$-difference between successive truncations became negligible.
+The MATLAB program outputs a 3D contour of the evolution of temperature over time and radial position in the pintle walls. A visualization of the heat equation solution is shown below.
+
+From the graph, a wall thickness of $5.65mm$ was selected. This roughly corresponds to the point on x where $t=2$ and $u(x,2)=2400K$. When the outer wall is exposed to the temperatures seen in the combustion chamber for 2 seconds, the pintle is thick enough in the $x$ value selected such that the inner wall does not become hot enough to significantly impact nitrous flow. Therefore, the burn time of the engine will also be limited to 2 seconds to accommodate for this pintle thickness restriction.
+
+This heat equation model has its limitations, with the 1D uniform heat assumption being made. This also does not consider other forms of heat transfer such as radiative and convective, which would result in nitrous taking away the heat inside the pintle and turbulence in the combustion chamber causing uneven heat distribution along the pintle wall axis.
+
+With the wall thickness, the remaining elements of overall geometry can be sized. This includes the annular gap, orifices, and the skip distance.
+
+The skip distance of the injector, or the distance from the first row of injector orifices on the pintle itself to the annulus exit plane, can be found. Min Son et. al. suggests that this should be equivalent to the outer diameter of the pintle ~\cite{son}.
+
+Next, the actual orifices may be sized. Pintle injectors have two types of orifices. There are groups of small holes, slots or channels on the pintle itself. There is also the annulus gap where the fluid in the annulus will exit. 
+
+The analysis of the injector flow field begins with the extended Bernoulli equation,
+
+\begin{equation}
+    \frac{P_1}{\rho g} + \frac{v_1^2}{2g} + z_1
+    =
+    \frac{P_2}{\rho g} + \frac{v_2^2}{2g} + z_2 + h_L,
+\end{equation}
+
+where $P$ denotes pressure, $\rho$ density, $v$ velocity, $g$ gravitational acceleration, $z$ elevation head, and $h_L$ total head loss. Due to the short axial length of the injector and its horizontal orientation during operation, the elevation term is negligible ($z_1 \approx z_2$). In addition, the upstream and downstream kinetic energy terms are small relative to the dominant pressure levels in the system and are neglected in the first-order model. The governing relation therefore reduces to a balance between pressure drop and irreversible losses across the injector element.
+
+For the injector analysis, the flow is modeled using the single-phase incompressible energy equation in terms of pressure drop,
+\begin{equation}
+    \Delta P = \frac{1}{2}\rho v^2 \frac{1}{C_d^2},
+\end{equation}
+or equivalently,
+\begin{equation}
+    \dot{m} = C_d A \sqrt{2 \rho \Delta P},
+\end{equation}
+where $C_d$ is the discharge coefficient and $A$ is the effective flow area. This form is used directly through both the pintle and annulus discharge area.
+
+A preliminary estimate of the required orifice area is obtained by rearranging the mass flow relation and assuming a conservative initial value of $C_d = 0.7$. This provides a first-order geometry that is subsequently refined through iteration.
+
+Because the discharge coefficient is not known a priori for the full injector geometry, an experimental calibration is required. The discharge coefficient is defined from the incompressible flow relation as
+\begin{equation}
+    C_d = \frac{\dot{m}}{A \sqrt{2 \rho \Delta P}}.
+\end{equation}
+
+To determine this quantity experimentally, a geometrically representative injector analogue is fabricated using 3D-printed polylactic acid (PLA) and assembled as a sealed flow element. While the surface finish differs from the final metallic component, the dominant flow behavior is governed primarily by the injector geometry and contraction losses, allowing the printed analogue to provide a reasonable first-order estimate of discharge performance. Water is used as the working fluid due to safety and availability. The inlet pressure is regulated to match the target injector pressure drop range, and the water is discharged to atmosphere. Pressure is measured upstream of the injector, while mass flow rate is determined gravimetrically by collecting the discharged water over a fixed time interval.
+
+The effective flow area is measured using gauge pins, enabling direct evaluation of the experimental discharge coefficient. This experimentally determined $C_d$ is then substituted back into the incompressible flow relation to update the injector geometry. The updated design can be fabricated into a new water flow test article; the process is iterated until convergence of $C_d$ is achieved. 
+
+From this water flow analysis, two sets of $C_d$ values can be found. The annulus flow path had $C_d = 0.69$, and the pintle flow path had $C_d = 0.63$.
+
+For the annular fuel flow, which is treated as a single-phase incompressible stream, the final area can be directly obtained through the output of the SPI model. The exit velocity is also obtained from
+\begin{equation}
+    v_f = C_{d,f} \sqrt{\frac{2 \Delta P_f}{\rho_f}},
+\end{equation}
+where the subscript $f$ denotes the fuel stream. This exit velocity is subsequently used in the final injector optimization to evaluate momentum ratios and overall mixing performance.
+
+This iteration process is sufficient to produce an optimal exit area for the fuel, ethanol, which exists throughout the flowpath as an almost incompressible liquid. However, in this design nitrous oxide is being used as the oxidizer. Nitrous oxide is stored in the tank as a saturated liquid–vapor mixture. As flow is initiated and the fluid experiences a pressure drop through the feed system and injector passages, the local static pressure may fall below the saturation pressure, causing partial vaporization of the liquid phase. This flashing process produces a two-phase flow consisting of liquid nitrous oxide and bubbles of nitrous oxide vapor.
+
+To size the injector orifices for nitrous oxide, these two-phase flashing effects must be considered. The baseline model is the Homogeneous Equilibrium Model (HEM), which assumes instantaneous thermodynamic and mechanical equilibrium between liquid and vapor phases. Under this assumption, the flow is treated as a saturated pseudo-single-phase mixture with common velocity and temperature fields and thermodynamically consistent mixture properties.
+
+The HEM mass flow rate is given by~\cite{waxman}:
+\begin{equation}
+    \dot{m}_{\text{HEM}} = C_d A_c \rho_2 \sqrt{2(h_1 - h_2)},
+\end{equation}
+where $C_d$ is the discharge coefficient, $A_c$ is the total flow area, $\rho_2$ is the downstream mixture density, and $h$ is specific enthalpy. The required orifice area was obtained numerically using a Python implementation with the \texttt{CoolProp} thermophysical property library. The output of this program is then cross-checked with a similar tool from the University of Sheffield.
+
+In practice, nitrous oxide flow through injector orifices is non-equilibrium due to finite-rate phase change during flashing. As the local pressure drops below the saturation pressure $P_v$, metastable liquid conditions lead to delayed bubble nucleation and growth. This introduces thermal non-equilibrium between phases and velocity slip effects associated with the liquid–vapor density ratio, which are not captured by the HEM model.
+
+To characterize the degree of two-phase development, two competing time scales are introduced. The bubble growth time scale is approximated using a Rayleigh-type scaling:
+\begin{equation}
+    \tau_b \equiv \sqrt{\frac{\rho_l}{P_v - P_2}},
+\end{equation}
+representing the characteristic rate of vapor bubble growth in a superheated liquid. The residence time through the injector is given by:
+\begin{equation}
+    \tau_r \equiv \frac{L}{u} = L\sqrt{\frac{\rho_l}{2\Delta P}},
+\end{equation}
+where $L$ is the characteristic orifice length and $u$ is the mean flow velocity.
+
+The relative importance of these effects is captured by a non-dimensional parameter:
+\begin{equation}
+    \kappa = \sqrt{\frac{P_1 - P_2}{P_v - P_2}} \;\;\propto\;\; \frac{\tau_r}{\tau_b}.
+\end{equation}
+
+The parameter $\kappa$ defines three limiting regimes. For $\kappa \gg 1$, residence time is short relative to bubble growth time and flashing is limited, resulting in frozen and hence single phase alike behavior. For $\kappa \ll 1$, bubble growth is rapid and the flow approaches thermodynamic equilibrium consistent with a homogeneous mixture equilibrium. For $\kappa \approx 1$, the flow is partially developed and non-equilibrium effects are significant.
+
+The Non-Homogeneous Non-Equilibrium (\text{NHNE}) model as proposed by Dyer~\cite{dyer} and Solomon~\cite{solomon} is used to interpolate between these limits. The model represents a weighted average of the SPI and HEM mass flow predictions as a function of $\kappa$:
+\begin{equation}
+    \dot{m}_{\text{NHNE}} =
+    C_d A_c \left[
+        \frac{\kappa}{1+\kappa}\dot{m}_{\text{SPI}}
+        + \frac{1}{1+\kappa}\dot{m}_{\text{HEM}}
+    \right].
+\end{equation}
+
+This ensures the correct asymptotic behavior, recovering the HEM boundary as $\kappa \rightarrow 0$, yielding fully developed two phase flow; and the SPI boundary as $\kappa \rightarrow \infty$, representing initial bubble development when the flow still resembles SPI. For a self-pressurizing nitrous oxide system operating near saturation conditions, the flow is expected to remain in a transitional regime, and $\kappa \approx 1$ is assumed for sizing purposes. Therefore, the total flow area was determined by solving the NHNE model using the SPI and HEM boundary mass flow rates, and setting the NHNE mass flow rate to the target for the oxidizer flow path.
+
+The final injector discharge areas are shown in Table~\ref{tab:injector_sizing}. The fuel discharge area is derived from the SPI model while the oxidizer area from the NHNE model.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lM{c}M{c}M{c}c}
+\hline
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Fuel (Ethanol)} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Units} \\
+\hline
+Discharge Area            & $A_c$          & $28.05$         & $70.07$                           & $mm^2$ \\
+\hline
+\end{tabular}
+\caption{Injector Sizing Parameters}
+\label{tab:injector_sizing}
+\end{table}
+
+
+\subsection{Evaluation}
+Following completion of the injector design, the structural integrity of the full engine and injector assembly was assessed using a coupled computational fluid dynamics and finite element analysis (CFD–FEA) framework implemented in ANSYS Fluent and ANSYS Mechanical. This is a streamlined workflow with the ANSYS SpaceClaim geometry editor, the ANSYS mesher, CFD and FEA solvers, and the ANSYS Ensight post processor.The objective of the analysis was to evaluate high-fidelity engine geometry to identify regions of elevated stress and determine whether structural reinforcement is required.
+
+A three-dimensional steady-state CFD simulation was first conducted in ANSYS Fluent, considering only the internal flow domain. The computational mesh was generated using face meshing with automatic surface meshing applied to all external boundaries. Local mesh refinement was applied at critical regions, including 160 divisions along the nozzle exit edge, a minimum element size of 5e-3 m at the inlet and outlet boundaries, 4e-3 m along the combustion chamber walls, and 5e-3 m on the external nozzle surfaces. Mesh resolution was selected to balance solution fidelity and the cell count limitations of the ANSYS Student license.
+
+The governing equations were solved using a pressure-based, steady-state analysis with the energy equation enabled. Turbulence was modeled using the standard k–epsilon model. Species transport and finite-rate chemistry were not included, and the working fluid was modeled as an ideal gas with thermodynamic properties derived from Rocket Propulsion Analysis (RPA) exhaust product estimates.
+
+The inlet boundary condition was specified as a pressure inlet with a total gauge pressure of 15 bar and an initial supersonic gauge pressure of 10 bar. The outlet was defined as a pressure outlet with a static gauge pressure of 81,100 Pa, corresponding to the design expansion condition. Backflow turbulence parameters were set to a turbulent intensity of 5\% and a turbulent viscosity ratio of 10. The solution was initialized using standard initialization with reference values obtained from the inlet boundary condition.
+
+A separate transient combustion simulation was performed using a probability density function (PDF) combustion model for the reaction between nitrous oxide (\ce{N_{2}O}) and ethanol (\ce{C_{2}H_{5}OH}), with 20 chemical species included. Oxidizer and fuel streams were assigned to the pintle and annular injector flow paths, respectively. Initial conditions were specified based on upstream thermodynamic and flow condition variables found during the design process. The transient solution was advanced using a time step of 4ms over a total simulated duration of 2s.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.5\textwidth]{chamber3d_cfd1.png}
+\caption{Engine boundary layer thermal modeling in ANSYS Fluent}
+\end{figure}
+
+CFD results obtained from ANSYS Fluent were subsequently used as inputs for the structural analysis in ANSYS Mechanical, where pressure and thermal loads were mapped onto the chamber walls for stress evaluation. 
+
+
+The figure presents contour plots of the hot-gas boundary layer in contact with the chamber walls. Elevated bulk gas temperatures near the top of the chamber correspond to the impingement region of the pintle injector spray onto the wall, and enhanced heat transfer driven by mantle recirculation of combustion gases. Downstream, temperatures decrease as the reacting flow interacts with the wall and liquid droplets undergo further atomization and breakup. This distribution is consistent with the expected thermal field during hotfire operation and indicates potential localized hot spots near the upper flange region. There is also a spike in temperature at the nozzle throat that is consistent with the behavior expected from combustion gases when compressed and choked at the throat.
+
+The chamber outer wall was subsequently meshed using an automated meshing approach. Mesh refinement was limited by cell count constraints imposed by the ANSYS Student license, restricting resolution of steep stress gradients. Despite this limitation, the resulting mesh resolution was sufficient to support engineering assessment of the design.
+
+The aluminum chamber casing and copper throat insert were modeled as separate components with distinct material properties to accurately represent the physical assembly.
+
+Wall heat flux and temperature data extracted from the ANSYS Fluent simulation, excluding combustion modeling, were mapped into a steady-state thermal analysis in ANSYS Mechanical. The resulting temperature field was applied as a thermal load to the structural model to compute the internal temperature distribution within the chamber wall.
+
+In the structural analysis, bolt locations at the flange interface were represented using fixed support boundary conditions to approximate mechanical constraints provided by fasteners. The resulting temperature gradient was used to evaluate hoop stress, von Mises stress, and strain distributions, which serve as primary indicators of structural integrity. 
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.5\textwidth]{chamber3d_fea2.png}
+\caption{Von Mises Stress in Chamber Structure}
+\end{figure}
+
+The von Mises stress distribution (rear view) indicates peak equivalent stress concentrations along the bolt circle, with elevated stresses on the radially inward side of each fastener. Additional load transfer is observed through the upper chamfer region, which contributes to global stiffness. The maximum von Mises stress is $2.15 \times 10^{7}\,\text{Pa}$. Even without ablative protection, the assembly satisfies a safety factor greater than unity when including knockdown factors, indicating marginal structural adequacy under the applied loading assumptions. This highlights the importance of thermal management strategies, including the ablative liner and PDMS additive, in maintaining acceptable structural margins during operation.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.5\textwidth]{chamber3d_fea1.png}
+\caption{Maximum Principal Stress in Chamber Structure}
+\end{figure}
+
+The maximum principal stress distribution (front view) shows that peak stresses are concentrated at the flange interfaces. The thin-walled chamber region exhibits higher stress levels relative to the reinforced region containing the copper insert, which provides increased stiffness and load redistribution. Deformation contours further indicate global bending of the outer chamber geometry under load.
+
+Overall, the results suggest that the design is structurally feasible within the limitations of the simulation model. However, the fidelity of the analysis is constrained by the assumptions inherent in the finite element setup, particularly regarding contact modeling, thermal-structural coupling, and the absence of ablative material response. Despite these limitations, the results provide sufficient confidence to proceed to manufacturing.
+
+
+\section{Feed System}
+\subsection{Feed Line Hydraulic Properties}
+The total feed-system pressure drop $\Delta P_{\text{total}, i}$ for a given propellant component $i$, oxidizer or fuel, is modeled as a linear combination of the pressure losses across the injector plate $\Delta P_{\text{inj}, i}$, the feed lines $\Delta P_{\text{line}, i}$, and the main control valves $\Delta P_{\text{valve}, i}$
+\begin{equation}
+    \Delta P_{\text{total}, i} = \Delta P_{\text{inj}, i} + \Delta P_{\text{line}, i} + \Delta P_{\text{valve}, i}
+\end{equation}
+
+The injector pressure drop is set by the selected injector stiffness, which is $\Delta P=20\% P_c$.
+
+The volumetric flow rate $Q_i$ and area-averaged flow velocity $v_i$ through a feed line of inner diameter $d_i$ are derived from the mass flow rate $\dot{m}_i$ and fluid density $\rho_i$
+\begin{equation}
+    Q_i = \frac{\dot{m}_i}{\rho_i}, \quad v_i = \frac{4 Q_i}{\pi d_i^2}
+\end{equation}
+
+To characterize the flow regime, the Reynolds number $\text{Re}_i$ is evaluated using the fluid's dynamic viscosity
+\begin{equation}
+    \text{Re}_i = \frac{\rho_i v_i d_i}{\mu_i}
+\end{equation}
+
+To determine the Darcy friction factor $f_i$, the implicit Colebrook-White equation is solved by introducing the substitution variables $u_i = 1/\sqrt{f_i}$ along with the dimensionless groups $X_i$ and $Y_i$:
+\begin{equation}
+    X_i = \frac{\varepsilon}{3.71 \cdot d_i}
+\end{equation}
+\begin{equation}
+    Y_i = \frac{2.51}{\text{Re}_i}
+\end{equation}
+the implicit relation maps to the principal Lambert $W$ function $W_0$. This gives an analytical solution to $u_i$ as
+\begin{equation}
+    u_i = \frac{2}{\ln(10)} \cdot W_0 \left( \frac{\ln(10)}{2 \cdot Y_i} \cdot 10^{\frac{X_i}{Y_i}} \right) - \frac{X_i}{Y_i}
+\end{equation}
+The Darcy friction factor is subsequently recovered directly from the back substitution process
+\begin{equation}
+    f_i = \frac{1}{u_i^2}
+\end{equation}
+
+Major head losses $h_{f,i}$ and the corresponding line pressure drops $\Delta P_{\text{line}, i}$ across a line length $L_i$ are then quantified via the Darcy-Weisbach equation
+\begin{equation}
+    \Delta P_{\text{line}, i} = \rho_i g h_{f,i} = f_i \left(\frac{L_i}{d_i}\right) \left(\frac{\rho_i v_i^2}{2}\right)
+\end{equation}
+where $g$ represents standard gravitational acceleration ($9.8~\text{m}\cdot\text{s}^{-2}$).
+
+Valve flow characteristics are modeled using the industry-standard flow coefficient ($C_v$), defined in US customary units ($\text{gpm}\cdot\text{psi}^{-0.5}$). The volumetric flow rate is converted via a scaling factor $\mathcal{K} \approx 15850.32$ to yield flow in gallons per minute ($Q_{\text{gpm}, i} = \mathcal{K} Q_i$). The resulting component pressure drop is evaluated using the fluid's specific gravity $\text{SG}_i = \rho_i / \rho_{\text{H}_2\text{O}}$ relative to standard water density, $\rho_{\text{H}_2\text{O}}$:
+\begin{equation}
+    \Delta P_{\text{valve}, i} = \frac{\text{SG}_i \cdot Q_{\text{gpm}, i}^2}{C_{v, i}^2} \cdot \beta
+\end{equation}
+where $\beta = 6894.76~\text{Pa}\cdot\text{psi}^{-1}$ is the conversion factor to yield the final pressure drop in Pascals.
+
+The specific physical constants, boundary conditions, and thermodynamic closures utilized in this analysis are shown in Table~\ref{tab:fluid_properties}.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{lcccc}
+\hline
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Fuel ($\text{C}_2\text{H}_5\text{OH}$)} & \textbf{Units} \\
+\hline
+Chamber Pressure       & $P_c$           & \multicolumn{2}{c}{$1.50 \times 10^6$} & $\text{Pa} $ \\
+Initial Temperature   & $T_{\text{init}}$& $273.15$          & $273.15$          & $\text{K}$ \\
+Mass Flow Rate         & $\dot{m}$       & $1.22055$         & $0.43591$         & $\text{kg}\cdot\text{s}^{-1}$ \\
+Fluid Density          & $\rho$          & $1223.85$ & $806.40$  & $\text{kg}\cdot\text{m}^{-3}$ \\
+Dynamic Viscosity      & $\mu$           & $3.237 \times 10^{-3}$ & $1.776 \times 10^{-3}$ & $\text{Pa}\cdot\text{s}$ \\
+Pipe Inner Diameter    & $d$             & $0.0127$          & $0.0127$          & $\text{m}$ \\
+Feed Line Length       & $L$             & $0.80$            & $0.80$            & $\text{m}$ \\
+Surface Roughness      & $\varepsilon$   & \multicolumn{2}{c}{$1.20 \times 10^{-6}$} & $\text{m}$ \\
+Valve Flow Coefficient & $C_v$           & $32.30$           & $32.30$           & $-$ \\
+Injector $\Delta P$     & $\Delta P$             & $3\times10^5$            & $3\times10^5$            & $Pa$ \\
+\hline
+\end{tabular}
+\caption{Feed System Fluid Properties and System Architecture Parameters}
+\label{tab:fluid_properties}
+\end{table}
+
+
+This workflow was executed using the structural and fluid properties outlined previously to determine the pressure distribution across both the oxidizer and fuel feed lines. The quantitative breakdown of velocity regimes, dimensionless flow numbers, and specific pressure drop components is presented in Table~\ref{tab:hydraulic_results}.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabular}{lM{c}M{c}c}
+\hline
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Fuel ($\text{C}_2\text{H}_5\text{OH}$)} & \textbf{Units} \\
+\hline
+Specific Gravity         & $\text{SG}$         & $0.9082$              & $0.8073$              & $-$ \\
+Volumetric Flow Rate     & $Q$                 & $1.346 \times 10^{-3}$& $0.5406 \times 10^{-3}$& $\text{m}^3\cdot\text{s}^{-1}$ \\
+Average Flow Velocity    & $v$                 & $10.62$               & $4.268$               & $\text{m}\cdot\text{s}^{-1}$ \\
+Kinematic Viscosity      & $\nu$               & $3.569 \times 10^{-6}$& $2.255 \times 10^{-6}$& $\text{m}^2\cdot\text{s}^{-1}$ \\
+Reynolds Number          & $\text{Re}$         & $37802$               & $24030$               & $-$ \\
+Darcy Friction Factor    & $f$                 & $0.0223$              & $0.0248$              & $-$ \\
+Major Head Loss          & $h_f$               & $8.088$               & $1.450$               & $\text{m}$ \\
+\hline
+\textbf{Pressure Drops}  &                     &                       &                       & \\
+Injector $\Delta P$           & $\Delta P_{\text{inj}}$  & $3.000 \times 10^5$   & $3.000 \times 10^5$   & $\text{Pa}$ \\
+Feed Line Major Loss   & $\Delta P_{\text{line}}$ & $7.189 \times 10^4$   & $1.146 \times 10^4$   & $\text{Pa}$ \\
+Main Control Valve       & $\Delta P_{\text{valve}}$& $0.3960$              & $0.0568$              & $\text{Pa}$ \\
+\hline
+\textbf{Total System dP}& $\Delta P_{\text{total}}$& $3.719 \times 10^5$   & $3.115 \times 10^5$   & $\text{Pa}$ \\
+\hline
+\end{tabular}
+\caption{Calculated Feed System Properties and Component Pressure Drops}
+\label{tab:hydraulic_results}
+\end{table}
+
+Both propellants exhibit fully turbulent flow regimes with $\text{Re} > 4000$, validating the choice of the Colebrook-White analytical framework. The total system pressure drop on the oxidizer side ($\Delta P_{\text{total, ox}} \approx 3.72 \times 10^5~\text{Pa}$) is higher than that of the fuel side ($\Delta P_{\text{total, fuel}} \approx 3.11 \times 10^5~\text{Pa}$). This difference is primarily driven by the higher mass flow rate required to maintain the design mixture ratio, which increases fluid velocity and expands the major line losses proportionally. For both components, the fixed injector drop accounts for the vast majority of system pressure loss, ensuring adequate feed-system isolation and injector stiffness against combustion coupled instabilities. Minor losses across the high-flow-coefficient ($C_v = 32.30$) main control valves were found to be negligible ($< 1~\text{Pa}$) under these flow conditions.
+
+Therefore, by adding the total system pressure drop $\Delta P_{\text{total}}$ onto the chamber pressure $P_c$, the target tank pressure in both propellant tanks can be found.
+
+\subsection{Tank Volume, Ullage, and Pressure}
+To accommodate an extended steady-state engine burn time of $t = 2.5~\text{s}$ and establish a conservative operating margin during the shutdown transient, the minimum volume of the propellant tanks must be determined. Tank sizing is governed by the required propellant mass flow rate $\dot{m}_i$, the fluid density $\rho_i$, and a component-specific ullage volume allocation factor $\eta_i$ to safeguard against overpressurization and accommodate for the potential thermal expansion especially during the phase transition of nitrous when propellant is being loaded. The net capacity required for a given propellant $i$ in liquid phase $V_i$ is calculated
+\begin{equation}
+    V_i = \frac{\dot{m}_i \cdot t}{\rho_i}
+\end{equation}
+Incorporating the structural ullage overhead $\eta_i$, the total internal volume of the storage tank ($V_{\text{tank}, i}$) can be found.
+\begin{equation}
+    V_{\text{tank}, i} = V_i \cdot (1 + \eta_i)
+\end{equation}
+
+For the fuel system, ethanol ($\text{C}_2\text{H}_5\text{OH}$) is evaluated assuming a conservative $30\%$ ullage factor ($\eta_{\text{fuel}} = 0.30$) to establish a robust gas cushion and to dampen the demand on the nitrogen backpressurization system.
+
+For the oxidizer system, conventions dictate a nitrous oxide ullage factor within the range of $1\%\text{--}10\%$. $\eta_{\text{ox}} = 0.05$ ($5\%$) is selected for this sizing to stay conservatively within the suggested range. While this volume allocation may require optimization during subsequent design phases, the run tank capacity, ullage factor and pressure profile remains dynamically adjustable via the venting valve position and venting duration prior to ignition. 
+
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lM{c}M{c}M{c}c}
+\hline
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Fuel (Ethanol)} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Units} \\
+\hline
+Ullage Factor            & $\eta$          & $0.30$         & $0.05$                           & $-$ \\
+Tank   & $V$             & $2.742 \times 10^{-3}$  & $8.152 \times 10^{-3}$                   & $\text{m}^3$ \\
+\hline
+\textbf{Total Tank Volume}& $V_{\text{tank}}$& $3.564$                 & $8.560$                                  & $\text{L}$ \\
+\hline
+\end{tabular}
+\caption{Tank Sizing Parameters}
+\label{tab:tank_sizing}
+\end{table}
+
+Instead of manufacturing our own propellant tanks, which carry a significant degree of risk, the closest commercial tank sizes to these volumes are selected. Specifically, the internal volume of the 22 cubic feet compressed gas tanks closely matches the oxidizer requirement, while the MD Medical Oxygen tanks closely match the fuel requirement. For the purpose of this project these commercial off the shelf tanks have been modified, with their access valve removed, exposing the SAE Straight Thread underneath. An O-ring Boss (ORB) fitting is then attached in place to interface with the other fluid components, while a National Pipe Thread (NPT) port is tapped into the opposing end tank wall as an entry point for ullage and pressurization gases.
+
+This concludes the sizing of the feed system. The final piping and instrumentation diagram for this system is shown below.
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.5\textwidth]{pid_final.png}
+\caption{Final Cardinal Piping \& Instrumentation Diagram}
+\end{figure}
+
+
+\section{Static Fire Analysis}
+Cardinal performed its first static fire on 17 January 2026 in the Mojave Desert. 2 liters of fuel with 2\% PDMS was loaded, and the pressurization regulator set to 380psi. This is an unfortunate error as the correct value was about 330psi; the value inputted was the pressure for water, not ethanol, which had a lower density.
+Subsequently, the nitrous tank was fully loaded and chilled to 262K to reach the optimum vapor pressure in the tanks, before ignition was commanded. The engine ignited nominally and burned for about 2 seconds, slightly short of the burn time target, before shutting down cleanly. The engine received minimal damage. 
+
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.5\textwidth]{static_fire_plots.png}
+\caption{Pressure, Temperature, and Load Cell Thrust from Static Fire 1}
+\label{sfplots}
+\end{figure}
+
+\subsection{Qualitative Observation}
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=0.5\textwidth]{cardinalchugging.png}
+\caption{Overlay of Two Consecutive Frames from Cardinal's Firing}
+\label{chugging}
+\end{figure}
+Figure ~\ref{chugging} shows two frames in Cardinal's firing, The top being $\frac{1}{30}s$ before the bottom frame. Importantly, the mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, or low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure thus incurring an inrush of propellant and increasing pressure to start the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$. 
+
+Another potential explanation to our chamber pressure instability was our $O/F$ ratio of $1.8$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
+
+\subsection{Thrust Determination}
+Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and were therefore deemed unreliable enough to justify exclusion from performance reconstruction. Consequently, engine thrust was estimated from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
+
+Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark and thus the shutdown of the engine.
+
+From this observation, the initial time of this pressure drop corresponds to the time at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $1L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.78kg/s$. 
+
+The nitrous oxide mass flow rate was reconstructed using a quasi-equilibrium isentropic blowdown model with thermodynamic properties evaluated using \texttt{CoolProp}. The oxidizer tank was modeled as a constant-volume control volume initially containing \(m_1 = 5.0~\si{kg}\) of nitrous oxide at \(T_1 = 262~\si{K}\) in a volume \(V = 0.0058~\si{m^3}\). The initial density was computed as
+
+\begin{equation}
+\rho_1 = \frac{m_1}{V}.
+\end{equation}
+
+The initial thermodynamic state was then obtained from the property pair \((T_1,\rho_1)\),
+
+where P is the pressure, s is the entropy and x is the vapor fraction.
+
+\begin{align}
+P_1 &= P(T_1,\rho_1) = 23.18~\si{bar}, \\
+s_1 &= s(T_1,\rho_1) = 0.6369~\si{kJ\,kg^{-1}\,K^{-1}}, \\
+x_1 &= x(T_1,\rho_1) = 0.0077.
+\end{align}
+
+Following the flow of oxidizer mass \(\Delta m\) into the chamber, the remaining tank mass and density became
+
+\begin{align}
+m_2 &= m_1 - \Delta m = 2.125~\si{kg}, \\
+\rho_2 &= \frac{m_2}{V}.
+\end{align}
+
+Assuming an isentropic blowdown process, where s represents entropy,
+
+\begin{equation}
+s_2 = s_1.
+\end{equation}
+
+The final thermodynamic state was therefore determined from the property pair \((s_1,\rho_2)\),
+
+\begin{align}
+T_2 &= T(s_1,\rho_2) = 251.28~\si{K}, \\
+P_2 &= P(s_1,\rho_2) = 16.99~\si{bar}, \\
+x_2 &= x(s_1,\rho_2) = 0.0800.
+\end{align}
+
+The corresponding tank temperature decrease was
+
+\begin{equation}
+\Delta T = T_1 - T_2 = 10.72~\si{K}.
+\end{equation}
+
+This temperature decrease is very close to the measured value. The burn begun with the oxidizer tank at a stable 262K. After the burn, the oxidizer tank temperature began approaching 251K, which is a 11K temperature decrease. This was correlated to the flowed oxidizer mass,
+
+\begin{equation}
+\Delta m = m_1 - m_2 = 2.875~\si{kg}.
+\end{equation}
+
+For a discharge interval \(\Delta t\), the average measured oxidizer mass flow rate over the course of the static fire was measured as
+
+\begin{equation}
+\dot{m}_{ox} = \frac{\Delta m}{\Delta t}=\frac{2.875}{2}=1.4375kg/s.
+\end{equation}
+
+This gives an actual achieved mixture ratio of
+\begin{equation}
+O/F_{actual} = \frac{\dot{m}_{ox}}{\dot{m}_{f}}=\frac{1.4375}{0.78}=1.82
+\end{equation}
+
+The combustion properties determined by this experimental O/F ratio can then be used to estimate the thrust of the engine. A candidate chamber pressure was assumed and the resulting characteristic velocity \(c^*\) was obtained from equilibrium performance data at the given O/F ratio. Under quasi-one-dimensional isentropic flow assumptions, the required nozzle throat area was then back-calculated from the choked flow relation,
+\begin{equation}
+\dot{m}_{tot} = \frac{P_c A_t}{c^*},
+\end{equation}
+where \(\dot{m}_{tot}\) is the total propellant mass flow rate and \(A_t\) is treated as an inferred parameter. The resulting effective throat area was compared against the actual nozzle geometry to assess consistency between the reconstructed mass flow and the assumed chamber conditions. Agreement within geometric tolerance was used to validate the chosen operating point, while deviations were used to iteratively adjust the assumed chamber pressure until convergence between predicted and physical throat area was achieved. This process is not precise, however, and there is a range of values which are all within the range of plausibility for several parameters, which are indicated with an error range. This analysis was completed in the RPA software, which yielded the following parameters as shown in Table~\ref{tab:staticfire}. 
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Parameter} & \textbf{Achieved} & \textbf{Units} \\
+\hline
+Thrust & $3.34±0.4$ & $kN$ \\
+$P_c$ & $15.5±0.8$ & $bar$ \\
+$O/F$ & $1.82$ & $-$ \\
+Stable burn time & $2.1$ & $s$ \\
+$\dot{m}_{o}$ & $1.4375$ & $kg/s$ \\
+$\dot{m}_{f}$ & $0.78$ & $kg/s$ \\
+$c^*$ efficiency & $0.69$ & $-$ \\
+\hline
+\end{tabular}
+\caption{Cardinal Static Fire Performance}
+\label{tab:staticfire}
+\end{table}
+
+
+Cardinal is currently being reworked and a more efficient injector is in the process of manufacturing. Next fall, this engine will be static fired again for more precise data to quantify its performance.
+
+\section*{Acknowledgments}
+We would like to acknowledge Andrew Barrantes '25, Manas Brahmbhatt '26, and Sage Montgomery '26, former members of our team who have been instrumental to not only the development of this propulsion system but the program as a whole. We would also like to acknowledge the members of MASA, the USC Rocket Propulsion Laboratory, the USC Liquid Propulsion Laboratory, the MIT Rocket Team and many other university rocketry programs who have given us technical guidance throughout this project. Finally, we would like to thank the Webb Schools for supporting Bluebird's mission and operations.
+\bibliography{sample}
+
+\end{document}
