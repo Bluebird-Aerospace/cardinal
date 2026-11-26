@@ -9,5 +9,5 @@
 *.synctex.gz
 *.run.xml
 *-blx.bib
-.DS_Store
+*.DS_Store
 main.pdf
