@@ -1,0 +1,27 @@
+name: Build LaTeX
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'AIAA_CARDINAL/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - 'AIAA_CARDINAL/**'
+  workflow_dispatch:
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: AIAA_CARDINAL
+          root_file: AIAA_CARDINAL/main.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper
+          path: AIAA_CARDINAL/AIAA_CARDINAL.pdf
