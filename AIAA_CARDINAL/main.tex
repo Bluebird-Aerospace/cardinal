@@ -463,6 +463,7 @@ An undersized wall increases the risk of burn-through. Conversely, an excessivel
 Therefore, a thermal analysis on the pintle wall is required to determine an minimum thickness. 
 We represent the wall of the pintle as a radial 1-dimensional approximation between the oxidizer and combustion side.
 
+We implement a semi-analytical Fourier spectral method, where spatial dependence is resolved analytically via eigenfunctions and temporal evolution is computed numerically.
 Consider the one-dimensional heat equation on the spatial domain $x \in (0,L)$ and temporal domain $t$, subject to the initial condition $u(x,0)=f(x)$ and time-dependent boundary conditions
 \begin{equation}
     \frac{\partial u}{\partial t}
@@ -570,11 +571,8 @@ The full solution is reconstructed as
 \end{equation}
 
 
-The spectral solution was evaluated numerically in MATLAB by truncating the Fourier expansion to $M=25$ modes. The spatial domain was discretized using $100$ uniformly spaced nodes, and the temporal evolution was evaluated over $100$ time steps on $t \in [0,10]$~s.
-
-This corresponds to a semi-analytical Fourier spectral method, where spatial dependence is resolved analytically via eigenfunctions and temporal evolution is computed numerically.
-
-The boundary conditions correspond to a transiently heated inner wall at $x=0$ and a constant-temperature hot gas side wall at $x=L$.
+The spectral solution was evaluated numerically in MATLAB by truncating the Fourier expansion to $M=25$ modes. 
+The spatial domain was discretized using $100$ uniformly spaced nodes, and the temporal evolution was evaluated over $100$ time steps on $t \in [0,10]$~s.
 
 The modal coefficients were computed using numerical quadrature (\texttt{integral} in MATLAB), and the truncated series was evaluated over the full space and time domains to reconstruct $u(x,t)$.
 
