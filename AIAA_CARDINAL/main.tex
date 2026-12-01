@@ -1129,20 +1129,20 @@ where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)
 \textbf{Parameter} & \textbf{Nominal} & \textbf{$1\sigma$} & \textbf{Lower} & \textbf{Upper} \\
 \hline
 Fuel $C_d$ & 0.65 & 0.04 & 0.58 & 0.72 \\
-Fuel injector area [mm$^2$] (annulus, $\pm0.005$~in tolerance each diameter) & 28.1 & $\sigma_A$ & $28.1-2\sigma_A$ & $28.1+2\sigma_A$ \\
-Fuel density [kg\,m$^{-3}$] & 806 & 8 & 786 & 826 \\
-Fuel-line reading [bar] ($\pm1.5\,\%$ of 800~psi FS) & 21.7 & 0.41 & 20.9 & 22.5 \\
-Dynamic-head offset at transducer [bar] & 0.4 & 0.3 & 0 & 2.07--2.41 \\
-Throat diameter [mm] (tolerance $\pm0.1$) & 44.2 & 0.05 & 44.1 & 44.3 \\
-Oxidizer tank pressure [bar] ($\pm1.5\,\%$ of 800~psi FS, plus drop over the burn) & 23.5 & 0.8 & 21.9 & 25.1 \\
+Fuel injector area (mm$^2$) (annulus, $\pm0.005$~in tolerance each diameter) & 28.1 & $\sigma_A$ & $28.1-2\sigma_A$ & $28.1+2\sigma_A$ \\
+Fuel density (kg\,m$^{-3}$) & 806 & 8 & 786 & 826 \\
+Fuel-line reading (bar) ($\pm1.5\,\%$ of 800~psi FS) & 21.7 & 0.41 & 20.9 & 22.5 \\
+Dynamic-head offset at transducer (bar) & 0.4 & 0.3 & 0 & 2.07--2.41 \\
+Throat diameter (mm) (tolerance $\pm0.1$) & 44.2 & 0.05 & 44.1 & 44.3 \\
+Oxidizer tank pressure (bar) ($\pm1.5\,\%$ of 800~psi FS, plus drop over the burn) & 23.5 & 0.8 & 21.9 & 25.1 \\
 Oxidizer $C_d$ & 0.61 & 0.04 & 0.50 & 0.72 \\
-Oxidizer area [mm$^2$] & 70.0 & 1.0 & 67.0 & 73.0 \\
+Oxidizer area (mm$^2$) & 70.0 & 1.0 & 67.0 & 73.0 \\
 NHNE kappa & 1.00 & 0.05 & 0.85 & 1.15 \\
 Regulator $C_v$ & 0.060 & \multicolumn{3}{c}{fixed} \\
 Usable capacity fraction $f_u$ & \multicolumn{4}{c}{uniform, 0.60--1.00} \\
-Loaded fuel mass [kg] (1.857~L at 806~kg\,m$^{-3}$) & 1.497 & 0.04 & -- & -- \\
+Loaded fuel mass (kg) (1.857~L at 806~kg\,m$^{-3}$) & 1.497 & 0.04 & -- & -- \\
 Burned fraction $\phi_b$ & \multicolumn{4}{c}{uniform, 0.92--1.00} \\
-Burn time [s] & 2.10 & 0.10 & -- & -- \\
+Burn time (s) & 2.10 & 0.10 & -- & -- \\
 $\eta_{c^*}$ & \multicolumn{4}{c}{uniform, 0.50--1.00} \\
 \hline
 \end{tabular}
@@ -1150,12 +1150,12 @@ $\eta_{c^*}$ & \multicolumn{4}{c}{uniform, 0.50--1.00} \\
 \end{table}
 
 \subsubsection{Reconstruction Results}
-Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and ideal thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution follows the trends of the pressure distribution closely. The two bounds, and the rejection as a function of the solved $P_c$, are shown in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds. Finally, for the expected performance, Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior.
+Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution follows the trends of the pressure distribution closely. The two bounds, and the rejection as a function of the solved $P_c$, are shown in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds. Finally, for the expected performance, Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{pc_thrust.png}
-\caption{Chamber pressure (left) and ideal sea-level thrust (right): all trials (grey) and accepted trials (blue). Solid line: median; dotted lines: 5 and 95\,\%.}\label{fin:pcf}
+\caption{Chamber pressure (left) and thrust (right): all trials (grey) and accepted trials (blue). Solid line: median; dotted lines: 5 and 95\,\%.}\label{fin:pcf}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -1169,7 +1169,7 @@ Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by 
 \centering
 \begin{tabular}{lccc}
 \hline
-{$\eta_{c^*}$ range} & {Accepted trials [\%]} & {$P_c$ [bar]} & {$F_{\mathrm{ideal}}$ [kN]} \\
+{$\eta_{c^*}$ range} & {Accepted trials (\%)} & {$P_c$ (bar)} & {$F$ (kN)} \\
 \hline
 0.5-0.6 & 25 & 8.7 / 10.1 / 11.5 & 1.60 / 1.91 / 2.25 \\
 0.6-0.7 & 29 & 10.1 / 11.5 / 13.0 & 1.93 / 2.25 / 2.59 \\
@@ -1178,7 +1178,7 @@ Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by 
 0.9-1.0 & 6 & 13.1 / 14.4 / 15.7 & 2.67 / 2.95 / 3.25 \\
 \hline
 \end{tabular}
-\caption{Accepted trials grouped by $\eta_{c^*}$: share of the accepted trials, and 5 / 50 / 95 $\%$ of $P_c$ and ideal sea-level thrust in each group.}\label{fin:etapc}
+\caption{Accepted trials grouped by $\eta_{c^*}$: share of the accepted trials, and 5 / 50 / 95 $\%$ of $P_c$ and thrust in each group.}\label{fin:etapc}
 \end{table}
 
 \subsubsection{Conclusion}
@@ -1191,7 +1191,7 @@ The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) 
 \hline
 \textbf{Parameter} & \textbf{Achieved} & \textbf{Units} \\
 \hline
-Thrust (ideal, sea level) & $2.36^{+0.62}_{-0.62}$ & $kN$ \\
+Thrust & $2.36^{+0.62}_{-0.62}$ & $kN$ \\
 $P_c$ & $12.0^{+2.6}_{-2.6}$ & $bar$ \\
 $O/F$ & $1.76^{+0.33}_{-0.29}$ & $-$ \\
 Stable burn time & $2.1$ & $s$ \\
@@ -1211,10 +1211,12 @@ Its limitations helped identify several improvements. For our design scripts, we
 Pintle thermal calculations should account for convective effects for more efficient design. 
 Data acquisition hardware and software underwent significant redesign after the lack of usable data we collected from Cardinal.
 
-This engine has since been retired, but the lessons we learned from it have been instrumental to our team development and design process. Now, Bluebird is developing our next generation bipropellant engine with more than double the nominal thrust of Cardinal. This engine will power Condor, our first bipropellant rocket.
+This engine has since been retired, but the lessons we learned from it have been instrumental to our team development and design process. Now, Bluebird is developing our next generation bipropellant engine with more than double the nominal thrust of Cardinal. This engine will power Condor, our first bipropellant rocket, to an estimated apogee of 60,000ft.
 
 \section*{Acknowledgments}
-We would like to acknowledge Andrew Barrantes '25, Manas Brahmbhatt '26, and Sage Montgomery '26, former members of our team who have been instrumental to not only the development of this propulsion system but the program as a whole. We would also like to acknowledge the members of MASA, the USC Rocket Propulsion Laboratory, the USC Liquid Propulsion Laboratory, the MIT Rocket Team and many other university rocketry programs who have given us technical guidance throughout this project. Finally, we would like to thank the Webb Schools for supporting Bluebird's mission and operations.
+We would like to acknowledge Andrew Barrantes '25, Manas Brahmbhatt '26, Sage Montgomery '26, Kelly Wang '25, and Boyang Li '25, former members of our team who have been instrumental to not only the development of this propulsion system but the program as a whole. We incredibly grateful for all the support from Dr. Mark Dzula, Mr. Luke Raus, and Mr. Brian Kays.
+We would also like to acknowledge the members of MASA at the University of Michigan, the USC Rocket Propulsion Laboratory, the USC Liquid Propulsion Laboratory, the MIT Rocket Team, the Georgia Tech Yellow Jacket Space Program, the University of Waterloo Rocket Team and many other collegiate programs who have given us technical guidance throughout this project. Finally, we would like to thank the Webb Schools for supporting Bluebird's mission and operations.
+
 \bibliography{sample}
 
 \end{document}
