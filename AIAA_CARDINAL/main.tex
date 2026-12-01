@@ -505,7 +505,7 @@ since $\partial^2 r/\partial x^2=0$. The forcing term is
     A'(t)+\frac{x}{L}\bigl(B'(t)-A'(t)\bigr).
 \end{equation}
 
-In the numerical implementation, the oxidizer-side boundary is described as a transient thermal response from initial ambient temperatures,
+From CFD estimates, we define the oxidizer-side boundary as a transient thermal response from initial ambient temperatures,
 \begin{equation}
     A(t)=2800 - 2510 e^{s_{xx} t},
 \end{equation}
@@ -571,23 +571,39 @@ The full solution is reconstructed as
 \end{equation}
 
 
-The spectral solution was evaluated numerically in MATLAB by truncating the Fourier expansion to $M=25$ modes. 
-The spatial domain was discretized using $100$ uniformly spaced nodes, and the temporal evolution was evaluated over $100$ time steps on $t \in [0,10]$~s.
+The spectral solution was evaluated numerically in MATLAB using numerical quadrature (\texttt{integral} in MATLAB). 
+The truncated series was evaluated over the full space and time domains to reconstruct $u(x,t)$.
 
-The modal coefficients were computed using numerical quadrature (\texttt{integral} in MATLAB), and the truncated series was evaluated over the full space and time domains to reconstruct $u(x,t)$.
+Convergence of the spectral approximation was verified by increasing the number of modes $M$ until the $L^2$-difference between successive truncations became negligible.
+The MATLAB program outputs a 3D contour of the evolution of temperature over time and radial position in the pintle walls. 
+A visualization of the heat equation solution is shown in \ref{fig:heatequation}.
 
-Convergence of the spectral approximation was verified by increasing $M$ until the $L^2$-difference between successive truncations became negligible.
-The MATLAB program outputs a 3D contour of the evolution of temperature over time and radial position in the pintle walls. A visualization of the heat equation solution is shown below.
+\begin{figure}[hbt!]
+\centering
+\includegraphics[width=.5\textwidth]{heatflux}
+\caption{Transient 1D pintle wall temperature distribution}
+\label{fig:heatequation}
 
-From the graph, a wall thickness of $5.65mm$ was selected. This roughly corresponds to the point on x where $t=2$ and $u(x,2)=2400K$. When the outer wall is exposed to the temperatures seen in the combustion chamber for 2 seconds, the pintle is thick enough in the $x$ value selected such that the inner wall does not become hot enough to significantly impact nitrous flow. Therefore, the burn time of the engine will also be limited to 2 seconds to accommodate for this pintle thickness restriction.
+\vspace{0.5em}
+\footnotesize This simulation was discretized to $M=200$ Fourier expansion modes, $100$ uniformly spaced spatial nodes, and $100$ time steps over $t \in [0,10]$~s.
+\end{figure}
 
-This heat equation model has its limitations, with the 1D uniform heat assumption being made. It also does not consider other forms of heat transfer such as radiative and convective, which would result in nitrous taking away the heat inside the pintle and turbulence in the combustion chamber, causing uneven heat distribution along the pintle wall axis.
+From the graph, a wall thickness of $5.65mm$ was selected. 
+This roughly corresponds to the point on x where $t=2$ and $u(x,2)=2400K$. 
+When the outer wall is exposed to the temperatures seen in the combustion chamber for 2 seconds, the pintle is thick enough to resist thermal impact on nitrous flow. 
+Therefore, the burn time of the engine will also be limited to 2 seconds to accommodate for this pintle thickness restriction.
+
+This heat equation model has its limitations, the mainly the assumption of 1D uniform heat transfer. 
+Notably, it also does not consider radiative or convective heat transfer, both from the turbulence in the combustion chamber and the cooling effect of the nitrous inside the pintle.
+It is likely that the actual pintle wall will experience lower temperatures at the conservative sizing this model suggest.
 
 With the wall thickness, the remaining elements of overall geometry can be sized. This includes the annular gap, orifices, and the skip distance.
 
-The skip distance of the injector, or the distance from the first row of injector orifices on the pintle itself to the annulus exit plane, can be found. Son et al. suggest that this should be equivalent to the outer diameter of the pintle ~\cite{son}.
+The skip distance of the injector, or the distance from the first row of injector orifices on the pintle itself to the annulus exit plane, can be found. 
+Son et al. suggest that this should be equivalent to the outer diameter of the pintle ~\cite{son}.
 
-Next, the actual orifices may be sized. Pintle injectors have two types of orifices, the first being groups of small holes, slots, or channels on the pintle itself, and the second being the annulus gap where the fluid in the annulus will exit. 
+Next, the actual orifices may be sized.
+Pintle injectors have two types of orifices, the first being groups of small holes, slots, or channels on the pintle itself, and the second being the annular gap where our fuel will exit. 
 
 The analysis of the injector flow field begins with the extended Bernoulli equation,
 
@@ -597,7 +613,16 @@ The analysis of the injector flow field begins with the extended Bernoulli equat
     \frac{P_2}{\rho g} + \frac{v_2^2}{2g} + z_2 + h_L,
 \end{equation}
 
-where $P$ denotes pressure, $\rho$ density, $v$ velocity, $g$ gravitational acceleration, $z$ elevation head, and $h_L$ total head loss. Due to the short axial length of the injector and its horizontal orientation during operation, the elevation term is negligible ($z_1 \approx z_2$). In addition, the upstream and downstream kinetic energy terms are small relative to the dominant pressure levels in the system and are neglected in the first-order model. The governing relation therefore reduces to a balance between pressure drop and irreversible losses across the injector element.
+where $P$ denotes pressure, $\rho$ density, $v$ velocity, $g$ gravitational acceleration, $z$ elevation head, and $h_L$ total head loss. 
+Due the pintle's horizontal orientation during operation, the elevation term is negligible ($z_1 \approx z_2$). 
+In addition, the upstream and downstream kinetic energy terms are small relative to the dominant pressure levels in the system and are neglected as a first-order approximation. 
+The governing relation therefore reduces to a balance between pressure drop and head loss across the injector element
+
+\begin{equation}
+    \frac{P_1}{\rho g}
+    =
+    \frac{P_2}{\rho g} + h_L.
+\end{equation}
 
 For the injector analysis, the flow is modeled using the single-phase incompressible energy equation in terms of pressure drop,
 \begin{equation}
@@ -605,28 +630,41 @@ For the injector analysis, the flow is modeled using the single-phase incompress
 \end{equation}
 or equivalently,
 \begin{equation}
-    \dot{m} = C_d A \sqrt{2 \rho \Delta P},
+\label{eq:spi}
+\dot{m} = \rho A v = C_d A \sqrt{2 \rho \Delta P},
 \end{equation}
-where $C_d$ is the discharge coefficient and $A$ is the geometric flow area. This form is used directly through both the pintle and annulus discharge area.
-
-A preliminary estimate of the required orifice area is obtained by rearranging the mass flow relation and assuming a typical initial value of $C_d = 0.7$. This provides a first-order geometry that is subsequently refined through iteration.
-
-Because the discharge coefficient is not known a priori for the full injector geometry, an experimental calibration is required. The discharge coefficient is defined from the incompressible flow relation as
+also written in terms of $C_d$,
 \begin{equation}
-    C_d = \frac{\dot{m}}{A \sqrt{2 \rho \Delta P}}.
+\label{eq:spi_cd}
+C_d = \frac{\dot{m}}{A \sqrt{2 \rho \Delta P}}.
+
 \end{equation}
+$C_d$ is the discharge coefficient and $A$ is the geometric flow area. 
+This form is used directly through both the pintle and annulus discharge area.
 
-To determine this quantity experimentally, a geometrically representative injector analogue is fabricated using 3D-printed polylactic acid (PLA) and assembled as a sealed flow element. While the surface finish differs from the final metallic component, the dominant flow behavior is governed primarily by the injector geometry and contraction losses, allowing the printed analogue to provide a reasonable first-order estimate of discharge performance. Water is used as the working fluid due to safety and availability. The inlet pressure is regulated to match the target injector pressure drop range, and the water is discharged to atmosphere. Pressure is measured upstream of the injector, while mass flow rate is determined gravimetrically by collecting the discharged water over a fixed time interval.
+Because the discharge coefficient is not known a priori for the full injector geometry, an empirical calibration of upstream pressure is required. 
+We start with a preliminary estimate of the required orifice area using a typical $C_d = 0.7$. 
 
-The geometric flow area is measured using gauge pins, enabling direct evaluation of the experimental discharge coefficient. This experimentally determined $C_d$ is then substituted back into the incompressible flow relation to update the injector geometry. The updated design can be fabricated into a new water flow test article; the process is iterated until convergence of $C_d$ is achieved. 
+We then refine this estimate with testing using a geometrically identical injector analogue fabricated from 3D-printed polylactic acid (PLA).
+While the PLA and copper have different surface roughness, the dominant flow behavior is governed primarily by the injector geometry and contraction losses, allowing the printed analogue to provide a reasonable estimate of our true $C_d$. 
+Water is used as the working fluid due to safety and availability. 
+The inlet pressure is regulated to match the target injector pressure drop range, and the water is discharged to atmosphere. 
+Pressure is measured upstream of the injector, while mass flow rate is calculated gravimetricallyby $\frac{\text{mass}}{\text{time}}$.
+The geometric flow area is measured using gauge pins.
+
+From these experimentally determined values, we use \eqref{eq:spi_cd} to calculate $C_d$ and then substitute back into \eqref{eq:spi} to update the injector geometry. 
+This updated design is fabricated into a new PLA test article; the process is iterated until the target $\dot m$ is achieved. 
 
 From this water flow analysis, two sets of $C_d$ values can be found. The annulus flow path had $C_d = 0.69$, and the pintle flow path had $C_d = 0.63$.
 
-For the annular fuel flow, which is treated as a single-phase incompressible stream, the final area can be directly obtained through the output of the SPI model. The exit velocity is also obtained from
+Since fuel flow, can be reliably treated as a single-phase incompressible stream, we can use the annulus flow path $C_d$.
+We obtain the exit velocity from
 \begin{equation}
     v_f = C_{d,f} \sqrt{\frac{2 \Delta P_f}{\rho_f}},
 \end{equation}
-where the subscript $f$ denotes the fuel stream. Because $C_d$ also accounts for contraction of the jet, this is the mean velocity over the geometric area and a lower bound on the true jet velocity. This exit velocity is subsequently used in the final injector optimization to evaluate momentum ratios and overall mixing performance.
+where the subscript $f$ denotes the fuel stream. 
+Because $C_d$ also accounts for contraction of the jet, this is the mean velocity over the geometric area and a lower bound on the true jet velocity. 
+This exit velocity is subsequently used in the final injector optimization to evaluate momentum ratios and overall mixing performance.
 
 This iteration process is sufficient to produce an optimal exit area for the fuel, ethanol, which exists throughout the flowpath as an almost incompressible liquid. However, in this design nitrous oxide is being used as the oxidizer. Nitrous oxide is stored in the tank as a saturated liquid–vapor mixture. As flow is initiated and the fluid experiences a pressure drop through the feed system and injector passages, the local static pressure may fall below the saturation pressure, causing partial vaporization of the liquid phase. This flashing process produces a two-phase flow consisting of liquid nitrous oxide and bubbles of nitrous oxide vapor.
 
