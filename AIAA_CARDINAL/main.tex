@@ -657,7 +657,7 @@ This updated design is fabricated into a new PLA test article; the process is it
 
 From this water flow analysis, two sets of $C_d$ values can be found. The annulus flow path had $C_d = 0.69$, and the pintle flow path had $C_d = 0.63$.
 
-Since fuel flow, can be reliably treated as a single-phase incompressible stream, we can use the annulus flow path $C_d$.
+Since ethanol flow can be reliably treated as a single-phase incompressible stream, we can use the corresponding annular flow path $C_d$.
 We obtain the exit velocity from
 \begin{equation}
     v_f = C_{d,f} \sqrt{\frac{2 \Delta P_f}{\rho_f}},
@@ -666,19 +666,29 @@ where the subscript $f$ denotes the fuel stream.
 Because $C_d$ also accounts for contraction of the jet, this is the mean velocity over the geometric area and a lower bound on the true jet velocity. 
 This exit velocity is subsequently used in the final injector optimization to evaluate momentum ratios and overall mixing performance.
 
-This iteration process is sufficient to produce an optimal exit area for the fuel, ethanol, which exists throughout the flowpath as an almost incompressible liquid. However, in this design nitrous oxide is being used as the oxidizer. Nitrous oxide is stored in the tank as a saturated liquid–vapor mixture. As flow is initiated and the fluid experiences a pressure drop through the feed system and injector passages, the local static pressure may fall below the saturation pressure, causing partial vaporization of the liquid phase. This flashing process produces a two-phase flow consisting of liquid nitrous oxide and bubbles of nitrous oxide vapor.
+However, we cannot use purely the single phase incompressible model for our oxidizer since nitrous oxide is a saturated liquid–vapor mixture. 
+This is because as the fluid flows through pressure drops in the feed system and injector passages, the local static pressure may fall below the saturation pressure, causing partial vaporization. 
+This "flashing" produces a two-phase flow consisting of liquid nitrous oxide and bubbles of nitrous oxide vapor.
 
-To size the injector orifices for nitrous oxide, these two-phase flashing effects must be considered. The baseline model is the Homogeneous Equilibrium Model (HEM), which assumes instantaneous thermodynamic and mechanical equilibrium between liquid and vapor phases. Under this assumption, the flow is treated as a saturated pseudo-single-phase mixture with common velocity and temperature fields and thermodynamically consistent mixture properties.
+To size the injector orifices for nitrous oxide, these two-phase effects must be considered. 
+The baseline model is the Homogeneous Equilibrium Model (HEM), which assumes instantaneous thermodynamic and mechanical equilibrium between liquid and vapor phases. 
+Under this assumption, the flow is treated as a saturated pseudo-single-phase mixture with common velocity and temperature fields and thermodynamically consistent mixture properties.
 
 The HEM mass flow rate is given by~\cite{waxman}:
 \begin{equation}
     \dot{m}_{\text{HEM}} = C_d A_c \rho_2 \sqrt{2(h_1 - h_2)},
 \end{equation}
-where $C_d$ is the discharge coefficient, $A_c$ is the total flow area, $\rho_2$ is the downstream mixture density, and $h$ is specific enthalpy. The downstream state is evaluated isentropically, at the chamber pressure $P_2$ and the upstream entropy ($s_2 = s_1$). The required orifice area was obtained numerically using a Python implementation with the \texttt{CoolProp} thermophysical property library. The output of this program is then cross-checked with a similar tool from the University of Sheffield.
+where $C_d$ is the discharge coefficient, $A_c$ is the total flow area, $\rho_2$ is the downstream mixture density, and $h$ is specific enthalpy. 
+The downstream state is evaluated isentropically, at the chamber pressure $P_2$ and the upstream entropy ($s_2 = s_1$). 
+We obtain the required orifice area numerically from a Python implementation with the \texttt{CoolProp} thermophysical property library. 
+The output of this program is then cross-checked with a similar tool from the University of Sheffield.
 
-In practice, nitrous oxide flow through injector orifices is non-equilibrium due to finite-rate phase change during flashing. As the local pressure drops below the saturation pressure $P_v$, metastable liquid conditions lead to delayed bubble nucleation and growth. This introduces thermal non-equilibrium between phases and velocity slip effects associated with the liquid–vapor density ratio, which are not captured by the HEM model.
+In practice, nitrous oxide is constrained by finite-rate phase change during flashing. 
+As the local pressure drops below the saturation pressure $P_v$, metastable liquid conditions lead to delayed bubble nucleation and growth. 
+This introduces thermal non-equilibrium between phases and velocity slip effects associated with the liquid–vapor density ratio, which are not captured by the HEM model.
 
-To characterize the degree of two-phase development, two competing time scales are introduced. The bubble growth time scale is approximated using a Rayleigh-type scaling:
+To characterize the degree of two-phase development, two competing time scales are introduced. 
+The bubble growth time scale is approximated using a Rayleigh-type scaling:
 \begin{equation}
     \tau_b \equiv \sqrt{\frac{\rho_l}{P_v - P_2}},
 \end{equation}
@@ -693,9 +703,13 @@ The relative importance of these effects is captured by a non-dimensional parame
     \kappa = \sqrt{\frac{P_1 - P_2}{P_v - P_2}} \;\;\propto\;\; \frac{\tau_b}{\tau_r}.
 \end{equation}
 
-The parameter $\kappa$ defines three limiting regimes. For $\kappa \gg 1$, residence time is short relative to bubble growth time and flashing is limited, resulting in frozen, single-phase-like behavior. For $\kappa \ll 1$, bubble growth is rapid and the flow approaches thermodynamic equilibrium consistent with a homogeneous mixture equilibrium. For $\kappa \approx 1$, the flow is partially developed and non-equilibrium effects are significant.
+The parameter $\kappa$ defines three limiting regimes. 
+For $\kappa \gg 1$, residence time is short relative to bubble growth time and flashing is limited, resulting in single-phase-like behavior.
+For $\kappa \ll 1$, bubble growth is rapid and the flow approaches thermodynamic equilibrium consistent with a homogeneous equilibrium mixture. 
+For $\kappa \approx 1$, the flow is partially developed and non-equilibrium effects are significant.
 
-The Non-Homogeneous Non-Equilibrium (\text{NHNE}) model as proposed by Dyer~\cite{dyer} and Solomon~\cite{solomon} is used to interpolate between these limits. The model represents a weighted average of the SPI and HEM mass flow predictions as a function of $\kappa$:
+The Non-Homogeneous Non-Equilibrium (\text{NHNE}) model as proposed by Dyer~\cite{dyer} and Solomon~\cite{solomon} is used to interpolate between these limits. 
+The model represents a weighted average of the SPI and HEM mass flow predictions as a function of $\kappa$:
 \begin{equation}
     \dot{m}_{\text{NHNE}} =
     \left[
@@ -704,7 +718,9 @@ The Non-Homogeneous Non-Equilibrium (\text{NHNE}) model as proposed by Dyer~\cit
     \right].
 \end{equation}
 
-This ensures the correct asymptotic behavior, recovering the HEM boundary as $\kappa \rightarrow 0$, yielding fully developed two phase flow; and the SPI boundary as $\kappa \rightarrow \infty$, representing initial bubble development when the flow still resembles SPI. For a self-pressurizing nitrous oxide system operating near saturation conditions, the flow is expected to remain in a transitional regime, and $\kappa \approx 1$ is assumed for sizing purposes. Therefore, the total flow area was determined by solving the NHNE model using the SPI and HEM boundary mass flow rates, and setting the NHNE mass flow rate to the target for the oxidizer flow path.
+This ensures the correct asymptotic behavior, with the HEM boundary as $\kappa \rightarrow 0$, and the SPI boundary as $\kappa \rightarrow \infty$. 
+For a self-pressurizing nitrous oxide system operating near saturation conditions, with the flow is expected to remain in a transitional regime, $\kappa \approx 1$ is a reasonable middleground \cite{solomon}. 
+Therefore, the total flow area was determined by solving the NHNE model using the SPI and HEM boundary mass flow rates, and setting the NHNE mass flow rate to the target for the oxidizer flow path.
 
 The final injector discharge areas are shown in Table~\ref{tab:injector_sizing}. The fuel discharge area is derived from the SPI model while the oxidizer area from the NHNE model.
 
