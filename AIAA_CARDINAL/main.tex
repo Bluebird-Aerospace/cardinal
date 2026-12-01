@@ -985,9 +985,11 @@ Figure ~\ref{chugging} shows two frames in Cardinal's firing, the top being $\fr
 Another potential explanation to our chamber pressure instability was our $O/F$ ratio of about $1.9$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
 \subsection{Thrust Determination}
-\subsubsection{First-Pass Analysis}
-Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. Consequently, a first-pass estimate of the engine thrust was made from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
+Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. 
+Consequently, a first-pass estimate of the engine thrust was made from the propellant feed system mass flow rates and the known nozzle geometry and dimensions. We identified several inconsistencies with this model. Therefore, a new Monte Carlo sampling model was implemented with bounds on the chamber pressure values to address these shortfalls to produce a more effective determination.
 
+
+\subsubsection{First-Pass Analysis}
 Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
 
 The initial time of this observed pressure drop corresponds to the rate at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $0.929L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.742kg/s$. 
@@ -1100,7 +1102,7 @@ Since the $P_c$ is not very well recorded, flow rates that come from the depleti
 
 Therefore, we change the analysis approach. Instead of assuming a single $P_c$ and finding a model that converges onto it, we use the fuel hydraulics and measured pressures to set a range of $P_c$ that is physically possible. The chamber pressure is then found from a mass balance for each possible combination of inputs.
 
-\paragraph{Fuel injector dP limit (Upper Bound).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, where $m_{f,0}$ is the loaded mass, $\phi_b$ the burned fraction and $t_b$ the burn time. With $P_{\mathrm{feed}}$ as the injector inlet pressure, the SPI relation gives
+\paragraph{Fuel injector dP limit (Upper Bound).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, where $m_{f,0}$ is the loaded mass, $\phi_b$ the burned fraction and $t_b$ the burn time. With $P_{\mathrm{feed}}$ as the injector inlet pressure, there thus is
 \begin{equation}
 P_c\le P_{c,\mathrm{ceil}}=P_{\mathrm{feed}}-\Delta P_{f,\mathrm{req}}(\dot m_{f,\mathrm{bud}}).\label{fin:ceil}
 \end{equation}
