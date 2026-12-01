@@ -905,7 +905,8 @@ Figure ~\ref{chugging} shows two frames in Cardinal's firing, the top being $\fr
 Another potential explanation to our chamber pressure instability was our $O/F$ ratio of about $1.9$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
 \subsection{Thrust Determination}
-Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. Consequently, engine thrust was estimated from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
+\subsubsection{First-Pass Analysis}
+Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. Consequently, a first-pass estimate of the engine thrust was made from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
 
 Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
 
@@ -975,7 +976,7 @@ The combustion properties determined by this experimental O/F ratio can then be 
 \begin{equation}
 \dot{m}_{tot} = \frac{P_c A_t}{c^*},
 \end{equation}
-where \(\dot{m}_{tot}\) is the total propellant mass flow rate and \(A_t\) is treated as an inferred parameter. The resulting effective throat area was compared against the actual nozzle geometry to assess consistency between the reconstructed mass flow and the assumed chamber conditions. Agreement within geometric tolerance was used to validate the chosen operating point, while deviations were used to iteratively adjust the assumed chamber pressure until convergence between predicted and physical throat area was achieved. This process is not precise, however, and there is a range of values which are all within the range of plausibility for several parameters, which are indicated with an error range. This analysis was completed in the RPA software, which yielded the following parameters as shown in Table~\ref{tab:staticfire}. 
+where \(\dot{m}_{tot}\) is the total propellant mass flow rate and \(A_t\) is treated as an inferred parameter. The resulting effective throat area was compared against the actual nozzle geometry to assess consistency between the reconstructed mass flow and the assumed chamber conditions. Agreement within geometric tolerance was used to validate the chosen operating point, while deviations were used to iteratively adjust the assumed chamber pressure until convergence between predicted and physical throat area was achieved. This process is not precise, however, and there is a range of values which are all within the range of plausibility for several parameters, which are indicated with an error range. This first-pass analysis was completed in the RPA software, which yielded the following parameters as shown in Table~\ref{tab:staticfire}. 
 
 \begin{table}[htbp]
 \centering
@@ -991,8 +992,7 @@ $\dot{m}_{o}$ & $1.4375$ & $kg/s$ \\
 $\dot{m}_{f}$ & $0.742$ & $kg/s$ \\
 \hline
 \end{tabular}
-\caption{Cardinal Static Fire Performance}
-\label{tab:staticfire}
+\caption{First-pass operating point of the static fire from the propellant mass flow rates (RPA).}\label{tab:staticfire}
 \end{table}
 
 
