@@ -49,45 +49,50 @@ $\text{Re}$ & Reynolds number \\
 \section{Introduction}
 \lettrine{B}{luebird} is a high school rocketry team based out of the Webb Schools in Claremont, CA. We are a student initiated program, and one of the first high school teams to ever fire a self-developed liquid bipropellant rocket engine. Our current design, Cardinal, is the most powerful high school designed rocket engine in the United States. 
 
-Working towards this goal, we applied thermodynamics principles, CAD, CFD in ANSYS, and CNC skills, which has allowed us to move from mathematical sizing to full scale hardware integration in less than six months. The following is a detailed account of the design process of our engine and the experimentation that was conducted for our first static fire. 
+Working towards this goal, we applied thermodynamics principles, modeled in both our own design scripts and with CFD, and CNC skills, moving from theoretical sizing to full scale hardware integration in less than six months.
+The following is a detailed account of the design process of our engine and experimentation of our first static fire.
 
 \section{Engine Design}
 
 \subsection{Requirements}
-As the first large liquid engine made by Bluebird, this project is an initial step that aims to give the program experience in designing and operating at higher thrusts. This engine is expected to fire statically on the ground. 
-
-To manage risk, conservative measures are taken throughout the design process. This engine is a demonstrator, built for robustness over performance. Major design decisions were aimed at preserving the scale of the engine while reducing the probability of major malfunction. Simplicity is also another major goal, with some advanced processes being limited in order to first gain foundational experience.
-
-According to these objectives, the following design constraints were then developed:
+As the first large liquid engine made by Bluebird, this project aims to give the program experience in designing and operating at higher thrusts. 
+This engine is a demonstrator, built for robustness over performance. All major design decisions prioritized simplicity to reduce the probability of major malfunctions. 
+As it is a test engine, it will fire statically on the ground. According to these objectives, the following design constraints were then developed:
 
 \begin{itemize}
-    \item Liquid bipropellant
+    \item \textbf{Liquid bipropellant}
     
     The goal of Bluebird is to develop a liquid-fueled rocket. Bipropellant combinations deliver higher energy density and exhaust velocity compared to monopropellant systems without combustion reactions.
 
-    \item Thrust: ~ 3kN
+    \item \textbf{Thrust: $\approx{3}$kN}
 
     A thrust level of 3kN $\approx 675$lbf was selected. This scale balances the size needed to develop experience designing high powered engines with the risk inherent to large motors.
 
-    \item Chamber pressure: 15 bars
+    \item \textbf{Chamber pressure: 15 bars}
 
-    Since the engine is at an unprecedented size for the high school level, a lower chamber pressure was selected to reduce risk. This also helps reduce the cost of components and the overall hoop stress.
+    Since the engine is at an unprecedented size for the high school level, a lower chamber pressure was selected to reduce risk. This also reduces the cost of components and the thermal requirements.
 
-    \item In-house manufacturability
+    \item \textbf{In-house manufacturability}
 
-    Due to the limited resources available as a high school team, ease of manufacturing must be a priority during the design process. Simple geometry and one-piece hardware will be preferred over complex parts or additively manufactured processes. This includes minimizing the need for 5-axis CNC machines. We wish to have the capability to fix or make any and all parts ourselves should the need arise. 
+    Due to the limited resources available as a high school team, ease of manufacturing must be a priority during the design process.
+    Simple geometry and one-piece hardware will be preferred over complex parts or additively manufactured processes. 
+    This includes minimizing the need for 5-axis CNC machines. We wish to have the capability to fix or make any and all parts ourselves should the need arise. 
 
     
 \end{itemize}
 
-Next, the propellant combination is chosen. Organic alcohols were selected as the primary fuel due to their handling advantages; they eliminate both the intensive cleanup potentially associated with kerosene-based systems and the cryogenic infrastructure required for liquid methane. Specifically, \textbf{ethanol (\ce{C_{2}H_{5}OH})} was chosen for local availability. Alternatively, isopropyl alcohol (\ce{C_{3}H_{8}O}) remains a viable substitute.
+Next, the propellant combination is chosen. 
+Organic alcohols were selected as the primary fuel due to their handling advantages; they eliminate both the intensive cleanup associated with kerosene-based systems and the cryogenic infrastructure required for liquid methane. 
+Specifically, \textbf{ethanol (\ce{C_{2}H_{5}OH})} was chosen for local availability. Alternatively, isopropyl alcohol (\ce{C_{3}H_{8}O}) remains a viable substitute.
 
-\textbf{Liquid nitrous oxide (\ce{N_{2}O} (L))} was selected as oxidizer, for its relative safety and low cost compared to other liquid oxidizers. The low cost mainly comes from the less stringent cleaning required, and its relatively high temperature compared to other oxidizers. Nitrous oxide also has a relatively high vapor pressure and thus has the capability to support a VaPaK self-pressurizing tank, which eliminates the need of a separate pressurization system on the oxidizer side.
+\textbf{Liquid nitrous oxide (\ce{N_{2}O} (L))} was selected as oxidizer, for its relative safety and low cost compared to other liquid oxidizers.
 
-Finally, a feed system architecture is selected. Turbopumps introduce a high degree of complexity that is unsuitable for this project. Therefore, both tanks will be pressure fed, with the fuel tank back pressurized with nitrogen gas in a regulated blow-down. Since nitrous oxide is selected as the oxidizer, the oxidizer tank will be vapor pressurized.
+Finally, a feed system architecture is selected. Therefore, both tanks will be pressure fed. The fuel tank is back pressurized with nitrogen gas in a regulated blow-down.
+Nitrous oxide's high vapor pressure enables us to use vapor self-pressurization, eliminating the need for an external pressurization system on the oxidizer side. 
 
 \subsection{Nozzle Geometry}
-The propellant mixture ratio was selected based on the tradeoff between combustion temperature and engine performance. Initial estimates of the adiabatic flame temperature were obtained using a constant-pressure energy balance,
+The propellant mixture ratio reflects the tradeoff between combustion temperature and engine performance. 
+Initial estimates of the adiabatic flame temperature were obtained using a constant-pressure energy balance,
 
 \begin{equation}
 \Delta H_{rxn}^{\circ}
