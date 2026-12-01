@@ -432,7 +432,7 @@ An oxidizer centered pintle injector design was chosen for the engine. The mixtu
 
 Then, the actual injector geometry needs to be designed. Some critical parameters includes hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
 
-We choose an injector stiffness $\Delta P = 0.20\times P_c$. This is a recommended value from previous research for relatively stable combustion with controlled exit velocities. With the $P_c = 15$ bars requirement, the $\Delta P$ over the injector is therefore around $3$ bar.
+We choose an injector stiffness $\Delta P = 0.33\times P_c$. This is a recommended value from previous research for relatively stable combustion with controlled exit velocities. With the $P_c = 15$ bars requirement, the $\Delta P$ over the injector is therefore around $5$ bar.
 
 Before beginning to size the actual orifices, the overall dimensions of the pintle must be calculated. First, we select the blockage factor of the pintle. The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. This is important because it describes the relative amount of area for radial jet to axial sheet interactions to happen. This corresponds to the percentage of the circumference in which mixing will happen. Too large of a blockage ratio results in inadequate fluid film breakup. Too small of a blockage ratio gives plenty of slot length to shear fuel, but may result in the fuel being too far away from the streams to effectively shear. Literature suggests that a blockage ratio of $0.3 - 0.7$ is optimal~\cite{freeberg}. For this injector, we have chosen a blockage ratio of $0.5$ to be conservatively placed in that range. 
 
@@ -771,15 +771,15 @@ The specific physical constants, boundary conditions, and thermodynamic closures
 \textbf{Parameter} & \textbf{Symbol} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Fuel ($\text{C}_2\text{H}_5\text{OH}$)} & \textbf{Units} \\
 \hline
 Chamber Pressure       & $P_c$           & \multicolumn{2}{c}{$1.50 \times 10^6$} & $\text{Pa} $ \\
-Initial Temperature   & $T_{\text{init}}$& $268.71$          & $293.15$          & $\text{K}$ \\
+Initial Temperature   & $T_{\text{init}}$& $258.15$          & $293.15$          & $\text{K}$ \\
 Mass Flow Rate         & $\dot{m}$       & $1.21134$         & $0.43262$         & $\text{kg}\cdot\text{s}^{-1}$ \\
-Fluid Density          & $\rho$          & $907.06$ & $806.40$  & $\text{kg}\cdot\text{m}^{-3}$ \\
-Dynamic Viscosity      & $\mu$           & $3.237 \times 10^{-3}$ & $1.776 \times 10^{-3}$ & $\text{Pa}\cdot\text{s}$ \\
+Fluid Density          & $\rho$          & $977.0$ & $806.3$  & $\text{kg}\cdot\text{m}^{-3}$ \\
+Dynamic Viscosity      & $\mu$           & $3.237 \times 10^{-3}$ & $1.819 \times 10^{-3}$ & $\text{Pa}\cdot\text{s}$ \\
 Pipe Inner Diameter    & $d$             & $0.0127$          & $0.0127$          & $\text{m}$ \\
 Feed Line Length       & $L$             & $0.80$            & $0.80$            & $\text{m}$ \\
 Surface Roughness      & $\varepsilon$   & \multicolumn{2}{c}{$1.20 \times 10^{-6}$} & $\text{m}$ \\
 Valve Flow Coefficient & $C_v$           & $32.30$           & $32.30$           & $-$ \\
-Injector $\Delta P$     & $\Delta P$             & $3\times10^5$            & $3\times10^5$            & $Pa$ \\
+Injector $\Delta P$     & $\Delta P$             & $5\times10^5$            & $5\times10^5$            & $Pa$ \\
 \hline
 \end{tabular}
 \caption{Feed System Fluid Properties and System Architecture Parameters}
@@ -795,20 +795,20 @@ This workflow was executed using the structural and fluid properties outlined pr
 \hline
 \textbf{Parameter} & \textbf{Symbol} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Fuel ($\text{C}_2\text{H}_5\text{OH}$)} & \textbf{Units} \\
 \hline
-Specific Gravity         & $\text{SG}$         & $0.9082$              & $0.8073$              & $-$ \\
-Volumetric Flow Rate     & $Q$                 & $1.346 \times 10^{-3}$& $5.4056 \times 10^{-4}$& $\text{m}^3\cdot\text{s}^{-1}$ \\
-Average Flow Velocity    & $v$                 & $10.62$               & $4.268$               & $\text{m}\cdot\text{s}^{-1}$ \\
-Kinematic Viscosity      & $\nu$               & $3.569 \times 10^{-6}$& $2.255 \times 10^{-6}$& $\text{m}^2\cdot\text{s}^{-1}$ \\
-Reynolds Number          & $\text{Re}$         & $37802$               & $24030$               & $-$ \\
-Darcy Friction Factor    & $f$                 & $0.0223$              & $0.0248$              & $-$ \\
-Major Head Loss          & $h_f$               & $8.088$               & $1.450$               & $\text{m}$ \\
+Specific Gravity         & $\text{SG}$         & $0.9782$              & $0.8073$              & $-$ \\
+Volumetric Flow Rate     & $Q$                 & $1.240 \times 10^{-3}$& $5.3653 \times 10^{-4}$& $\text{m}^3\cdot\text{s}^{-1}$ \\
+Average Flow Velocity    & $v$                 & $9.788$               & $4.235$               & $\text{m}\cdot\text{s}^{-1}$ \\
+Kinematic Viscosity      & $\nu$               & $3.313 \times 10^{-6}$& $2.255 \times 10^{-6}$& $\text{m}^2\cdot\text{s}^{-1}$ \\
+Reynolds Number          & $\text{Re}$         & $37517$               & $23848$               & $-$ \\
+Darcy Friction Factor    & $f$                 & $0.0223$              & $0.025$              & $-$ \\
+Major Head Loss          & $h_f$               & $6.952$               & $1.443$               & $\text{m}$ \\
 \hline
 \textbf{Pressure Drops}  &                     &                       &                       & \\
-Injector $\Delta P$           & $\Delta P_{\text{inj}}$  & $3.000 \times 10^5$   & $3.000 \times 10^5$   & $\text{Pa}$ \\
-Feed Line Major Loss   & $\Delta P_{\text{line}}$ & $7.189 \times 10^4$   & $1.146 \times 10^4$   & $\text{Pa}$ \\
-Main Control Valve       & $\Delta P_{\text{valve}}$& $2730.32$              & $391.62$              & $\text{Pa}$ \\
+Injector $\Delta P$           & $\Delta P_{\text{inj}}$  & $5.000 \times 10^5$   & $5.000 \times 10^5$   & $\text{Pa}$ \\
+Feed Line Major Loss   & $\Delta P_{\text{line}}$ & $6.656 \times 10^4$   & $1.140 \times 10^4$   & $\text{Pa}$ \\
+Main Control Valve       & $\Delta P_{\text{valve}}$& $2469.59$              & $385.84$              & $\text{Pa}$ \\
 \hline
-\textbf{Total System dP}& $\Delta P_{\text{total}}$& $3.719 \times 10^5$   & $3.115 \times 10^5$   & $\text{Pa}$ \\
+\textbf{Total System dP}& $\Delta P_{\text{total}}$& $5.641 \times 10^5$   & $5.067 \times 10^5$   & $\text{Pa}$ \\
 \hline
 \end{tabular}
 \caption{Calculated Feed System Properties and Component Pressure Drops}
