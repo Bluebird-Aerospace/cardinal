@@ -134,21 +134,24 @@ A first-pass nozzle design was developed using one-dimensional isentropic flow r
 
 Where \(\gamma\) is the constant specific heat ratio, $A$ is the local flow area, and $A^*$ is the throat sonic area. The local thermodynamic properties were computed from the isentropic relations
 
-\begin{equation} \label{eq:tempisentropic}
+\begin{equation}
+\label{eq:tempisentropic}
 \frac{T}{T_0}=
 \left(
 1+\frac{\gamma-1}{2}M^2
 \right)^{-1}
 \end{equation}
 
-\begin{equation} \label{eq:pressisentropic}
+\begin{equation}
+\label{eq:pressisentropic}
 \frac{P}{P_0}=
 \left(
 1+\frac{\gamma-1}{2}M^2
 \right)^{-\frac{\gamma}{\gamma-1}}
 \end{equation}
 
-\begin{equation} \label{eq:rhoisentropic}
+\begin{equation}
+\label{eq:rhoisentropic}
 \frac{\rho}{\rho_0}=
 \left(
 1+\frac{\gamma-1}{2}M^2
@@ -209,7 +212,7 @@ The design process was automated using MATLAB in conjunction with Rocket Propuls
 \textbf{Parameter} & \textbf{Injector} & \textbf{Nozzle Inlet} & \textbf{Nozzle Throat} & \textbf{Nozzle Exit} & \textbf{Units} \\
 \hline
 Pressure        & 1.5  & 1.5   & 0.83                 & 0.081                & $\text{MPa}$ \\
-Temperature     & 2.4 \times 10^{3} & 2.4 \times 10^{3} & 2.2 \times 10^{3} & 1.4 \times 10^{3}                 & $\text{K}$ \\
+Temperature     & 2.4 \times 10^{3} & 2.4 \times 10^{3} & 2.2 \times 10^{3} & 1.4 \times 10^{3} & $\text{K}$ \\
 Gamma           & 1.2  & 1.2   & 1.2                  & 1.3                  & $-$ \\
 Density         & 1.7  & 1.6   & 1.0                  & 0.16                 & $\text{kg/m}^3$ \\
 Sonic Velocity  & 1.1 \times 10^{3} & 1.1 \times 10^{3}  & $1.0 \times 10^{3}$  & $8.0 \times 10^{2}$ & $\text{m/s}$ \\
