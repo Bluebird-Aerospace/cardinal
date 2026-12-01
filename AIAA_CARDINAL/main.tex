@@ -328,7 +328,7 @@ The Reynolds number is expressed in terms of the mass flow rate as
 Re(x) = \frac{4\dot{m}}{\pi \mu D_h(x)},
 \end{equation}
 where $\dot{m}$ is the total mass flow rate, $\mu$ is the dynamic viscosity, and $D_h(x)$ is the local hydraulic diameter. 
-Equations \eqref{eq:dittusboelter}, \eqref{eq:convectioncoefficient}, and \eqref{eq:reynoldsnumber} are provided by Incropera et al.~\cite{incropera}.
+Equations \eqref{eq:dittusboelter}, \eqref{eq:convectioncoefficient}, and \eqref{eq:reynoldsnumber} are provided by Incropera et al.~\cite{incropera_fundamentals_2007}.
 By applying Newton's Law of Cooling, we can model the convective heat flow as
 \begin{equation}
 \dot{q}''(x) = h(x)\left(T_g(x) - T_w(x)\right).
@@ -337,12 +337,10 @@ The solid wall is modeled as a homogeneous isotropic material with constant dens
 \begin{equation}
 \rho c_p V_i \frac{dT_i}{dt} = \dot{Q}_{in} - \dot{Q}_{out} + \dot{Q}_{conv}.
 \end{equation}
-Conduction between adjacent volumes radially is modeled by Fourier’s Law of Heat Conductions:
+Conduction between adjacent volumes radially is modeled by Fourier’s Law of Heat Conduction
 \begin{equation}
 \dot{Q}_{cond} = -k \frac{A}{\Delta r}(T_i - T_j),
 \end{equation}
-while convection from the gas phase is imposed at the inner boundary using Newton’s law of cooling.
-
 Assembling all radial volumes yields a linear system of ordinary differential equations of the form
 \begin{equation}
 \mathbf{C}\frac{d\mathbf{T}}{dt} = \mathbf{G}\mathbf{T} + \mathbf{Q},
