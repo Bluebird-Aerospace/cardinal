@@ -69,7 +69,7 @@ As it is a test engine, it will fire statically on the ground. According to thes
 
     A thrust level of $3\text{ kN} \approx 675\text{ lbf}$ was selected. This scale balances the size needed to develop experience designing high powered engines with the risk inherent to large motors.
 
-    \item \textbf{Chamber pressure: 15 bars}
+    \item \textbf{Chamber pressure: 15 bar}
 
     Since the engine is at an unprecedented size for the high school level, a lower chamber pressure was selected to reduce risk. This also reduces the cost of components and the thermal requirements.
 
@@ -86,7 +86,7 @@ Specifically, \textbf{ethanol (\ce{C_{2}H_{5}OH})} was chosen for local availabi
 
 \textbf{Liquid nitrous oxide (\ce{N_{2}O} (L))} was selected as oxidizer, for its relative safety and low cost compared to other liquid oxidizers.
 
-Finally, a feed system architecture is selected. Therefore, both tanks will be pressure fed. The fuel tank is back pressurized with nitrogen gas in a regulated blow-down.
+Finally, a feed system architecture is selected. Both tanks will be pressure fed. The fuel tank is back pressurized with nitrogen gas in a regulated blow-down.
 Nitrous oxide's high vapor pressure enables us to use vapor self-pressurization, eliminating the need for an external pressurization system on the oxidizer side. 
 
 \subsection{Nozzle Geometry}
@@ -112,7 +112,7 @@ with standard enthalpies of formation taken from thermochemical data tables ~\ci
 
 using temperature-dependent specific heat values at the chamber pressure.
 
-To account for high-temperature dissociation effects, equilibrium combustion calculations were performed using Chemical Equilibrium with Applications (CEA), an open source thermodynamics library from the NASA Glenn Space Flight Center (GSFC); and Rocket Propulsion Analysis (RPA), a thermochemical rocket engine analysis software package. 
+To account for high-temperature dissociation effects, equilibrium combustion calculations were performed using Chemical Equilibrium with Applications (CEA), an open source thermodynamics library from the NASA Glenn Research Center (GRC); and Rocket Propulsion Analysis (RPA), a thermochemical rocket engine analysis software package. 
 These calculations ruled out mixture ratios above $\approx 4$, as simulated combustion temperatures of \(3000~\mathrm{K}\) or more would substantially increase cooling complexity and reduce allowable engine runtime.
 
 The final oxidizer-to-fuel ratio of \(O/F = 2.8\) was selected as a compromise between specific impulse and thermal constraints. This target limits the predicted chamber temperature to approximately \(2400~\mathrm{K}\), enabling us to use an ablative setup in lieu of regenerative cooling for extended burns.
@@ -132,7 +132,7 @@ A first-pass nozzle design was developed using one-dimensional isentropic flow r
 \right]^{\frac{\gamma+1}{2(\gamma-1)}}
 \end{equation}
 
-Where \(\gamma\) is the constant specific heat ratio, $A$ is the local flow area, and $A^*$ is the throat sonic area. The local thermodynamic properties were computed from the isentropic relations
+where \(\gamma\) is the constant specific heat ratio, $A$ is the local flow area, and $A^*$ is the throat sonic area. The local thermodynamic properties were computed from the isentropic relations
 
 \begin{equation}
 \label{eq:tempisentropic}
@@ -201,7 +201,7 @@ V_e=
 
 A conical nozzle shape with a typical half angle of $15$ degrees is chosen. Although liquid bipropellant engines tend to perform better with parabolic nozzles, they are significantly more difficult to manufacture.
 
-A 45-degree contraction angle was selected from the combustion chamber to reduce the engine height and therefore optimize mass. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang~\cite{huzel} to minimize engine length and mass.
+A 45-degree contraction angle was selected for the converging section to reduce engine height and mass; this is the upper limit recommended by Huzel and Huang~\cite{huzel}.
 
 The design process was automated using MATLAB in conjunction with Rocket Propulsion Analysis (RPA). The mass flow rate was iteratively adjusted until a target sea-level thrust of \(3~\mathrm{kN}\) was achieved. Thermodynamic properties were evaluated at the injector, nozzle inlet, throat, and nozzle exit stations. The fluid velocities at these stations are shown in Table~\ref{tab:nozzle_properties}.
 
@@ -224,7 +224,7 @@ Mach Number     & 0.0  & 0.066 & 1.0                  & 2.5                  & $
 \label{tab:nozzle_properties}
 \end{table}
 
-The expected Mach number at the nozzle exit was $2.51$ at optimum, corresponding to about $3.08kN$ of expected thrust, with an ISP of $191.6s$. 
+The expected Mach number at the nozzle exit was $2.51$ at optimum, corresponding to about $3.08kN$ of expected thrust, with an $I_{sp}$ of $191.6s$. 
 The final mass flow rates are shown in Table~\ref{tab:massflow}.
 
 \begin{table}[h!]
@@ -258,7 +258,7 @@ Next, the contraction ratio is needed to fully define the shape of the chamber. 
     \epsilon_c = \frac{A_{chamber}}{A_t}
 \end{equation}
 
-Although a long and narrow chamber has faster gas flow, heat transfer to the chamber walls is increased since due to the higher the surface area to volume ratio, requiring more cooling.
+Although a long and narrow chamber has faster gas flow, heat transfer to the chamber walls is increased since the higher surface-area-to-volume ratio requires more cooling.
 On the other hand, a shorter and wider chamber requires more structural support due to a higher hoop stress on the walls. Injector design is also a critical aspect of selecting the contraction ratio. 
 Injectors that have radial momentum, such as ones which generate spray cones, benefit from shorter and wider chambers; injectors that mostly spray axially, such as impingers, benefit from longer and narrower chambers.
 
@@ -266,7 +266,7 @@ For Cardinal, a contraction ratio $\epsilon_c = 9$ was chosen. This was primaril
 A wider chamber does result in increased overall engine mass and additional surface areas for heat transfer. 
 However, since this is a test engine, those concerns were not prioritized.
 
-With the contraction ratio selected, the overall contour of the nozzle and chamber is complete. The dimensions of the chamber are mapped out in Figure~\ref{fig:nozzle_contour}.
+With the contraction ratio selected, the overall contour of the nozzle and chamber is complete. The dimensions of the chamber are mapped out in Fig.~\ref{fig:nozzle_contour}.
 
 \begin{figure}[hbt!]
 \centering
@@ -292,7 +292,7 @@ However, aluminum suffers from a lower melting point and lower yield strength, m
 \footnotesize \textit{Note:} This simulation was done with an initial thin wall and is not representative of the final wall thickness configuration.
 \end{figure}
 
-Graph~\ref{fig:heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. 
+Fig.~\ref{fig:heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. 
 Aluminum cannot tolerate these conditions.
 To address this problem, we introduce a copper throat insert that distributes heat away from the core throat area.
 Copper is selected due to its excellent thermal conductivity and higher melting point. 
@@ -312,7 +312,7 @@ The hot-gas environment is defined from Rocket Propulsion Analysis simulations a
 Gas temperature $T_g(x)$ and thermophysical properties, including Prandtl number $Pr(x)$ and thermal conductivity $k_g(x)$, are specified at discrete axial locations and interpolated using piecewise cubic Hermite interpolation (PCHIP). 
 Critically, we do not solve for the gas phase here. It is simply a reduced-order forcing function that drives wall heating.
 
-Via the Dittus Boelter correlation, the Nusselt number is given by
+Via the Dittus--Boelter correlation, the Nusselt number is given by
 \begin{equation}
 \label{eq:dittusboelter}
 Nu = 0.023 Re^{0.8} Pr^{n},
@@ -354,7 +354,7 @@ where $\mathbf{A} = \mathbf{C}^{-1}\mathbf{G}$ and $\mathbf{b} = \mathbf{C}^{-1}
 \begin{equation}
 \mathbf{T}(t) = e^{\mathbf{A}t}\mathbf{T}_0 + \mathbf{A}^{-1}\left(e^{\mathbf{A}t} - \mathbf{I}\right)\mathbf{b}.
 \end{equation}
-The matrix exponential is evaluated numerically. Because we obtain an exact analytical solution we eliminate time-stepping errors, ensuring constant system properties within each piece.
+The matrix exponential is evaluated numerically. Because we obtain an exact analytical solution, we eliminate time-stepping errors, assuming constant system properties within each piece.
 
 A local Biot number is computed for each volume from Incropera et al. \cite{incropera_fundamentals_2007}.
 \begin{equation}
@@ -364,7 +364,7 @@ where $L_c$ is taken as the characteristic radial length of each volume.
 We discretize until 95$\%$ of volumes have a local Biot number $Bi < 0.1$, indicating negligible internal conduction resistance \cite{incropera_fundamentals_2007}. 
 In other words, until temperature gradients are insignificant in 95$\%$ of cells.
 
-To provide an independent verification of the model, another reduced dimension lumped mass capacitance model is also implemented. In this model, the chamber wall is assumed to be a single thermally uniform mass, neglecting spatial temperature gradients within the wall. The total thermal capacitance is given by
+To provide an independent verification of the model, another reduced-order lumped-capacitance model is also implemented. In this model, the chamber wall is assumed to be a single thermally uniform mass, neglecting spatial temperature gradients within the wall. The total thermal capacitance is given by
 
 \begin{equation}
 C_{th} = m c_p = \rho \pi (r_o^2 - r_i^2)L c_p,
@@ -416,14 +416,14 @@ Flange design follows standard fastener spacing guidelines, with a recommended p
 
 The injector-side (pintle) flange is designed using the same geometric criteria. A 1/4-inch fastener size is used with six bolts distributed uniformly around the circumference, resulting in a pitch of approximately 5.09 bolt diameters.
 
-The seals located at the interface of each component of the combustion chamber are O rings. Two -352 high temperature silicone O rings were placed as static radial seals between the nozzle insert and the chamber wall. These O rings function to keep the nozzle insert in place and prevent bypass hot gas flow in the gap. The O ring glands were sized according to guidelines given by the Parker O ring handbook~\cite{parker}.
+The seals located at the interface of each component of the combustion chamber are O-rings. Two -352 high temperature silicone O-rings were placed as static radial seals between the nozzle insert and the chamber wall. These O-rings function to keep the nozzle insert in place and prevent bypass hot gas flow in the gap. The O-ring glands were sized according to guidelines given by the Parker O-ring handbook~\cite{parker}.
 
-A face seal -360 nominal size O ring is present at the chamber flange, and a -134 nominal size O ring is present at the pintle flange, which seals the pressure within the combustion chamber and the annulus flow channel respectively. The flange O rings are nitrile to ensure compatibility with nitrous oxide.
+A face seal -360 nominal size O-ring is present at the chamber flange, and a -134 nominal size O-ring is present at the pintle flange, which seals the pressure within the combustion chamber and the annulus flow channel respectively. The flange O-rings are nitrile to ensure compatibility with nitrous oxide.
 
 \subsection{Injector}
 
 Design of the injector components also involve balancing trade-offs. 
-As with all rocket engines, injector atomization is critical to combustion performance, especially maintain a nominal $c^{*}$ efficiency.
+As with all rocket engines, injector atomization is critical to combustion performance, especially for maintaining a nominal $c^{*}$ efficiency.
 
 However, performance is not the only parameter for an injector. Stability is another highly desired characteristic. 
 Combustion instability, a rapid oscillation in chamber pressure, occurs in rocket engines due to improper propellant mixing. 
@@ -433,7 +433,7 @@ Finally, any design that is selected needs to be manufacturable.
 As a high school team, we have limited resources for machining and thus designs that minimize the number of components and manufacturing constraints are preferred.
 
 A pintle injector is chosen due to its stellar atomization and inherent stability due to the recirculation zones it establishes. 
-Importantly, pintle injectors can be made in one piece which thus simplifies the manufacturing process. 
+Importantly, pintle injectors can be made in one piece, which simplifies the manufacturing process. 
 However, pintle injectors do suffer from strict tolerances in the annular gap and increased thermal loads on wall impingement points~\cite{dressler}.
 
 An oxidizer centered pintle injector design was chosen for the engine. 
@@ -442,7 +442,7 @@ Therefore, a fuel centered pintle will lead to unreliable atomization as the fue
 An oxidizer centered pintle, on the other hand, forces all propellant towards the wall, which improves propellant residence time and thus combustion completeness. 
 
 Then, the actual injector geometry needs to be designed. 
-Some critical parameters includes hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. 
+Some critical parameters include hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. 
 To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
 
 We choose an injector stiffness $\Delta P = 0.33\times P_c$.
@@ -452,15 +452,15 @@ We choose an injector stiffness $\Delta P = 0.33\times P_c$.
 Next, we determine the blockage factor of the pintle. 
 The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. 
 Importantly, it describes the relative amount of area for radial jet to axial sheet interactions to happen, which corresponds to the percentage of the circumference in which mixing will happen. 
-Too large of a blockage ratio results in inadequate fluid film breakup. 
+Too large of a blockage factor results in inadequate fluid film breakup. 
 Too small, and the fuel might be too far away from most of the stream to effectively shear. 
-Literature suggests that a blockage ratio between $0.3 - 0.7$ is optimal~\cite{freeberg}. 
-For this injector, we have chosen a blockage ratio of $0.5$.
+Literature suggests that a blockage factor between $0.3 - 0.7$ is optimal~\cite{freeberg}. 
+For this injector, we have chosen a blockage factor of $0.5$.
 
 Although the wall thickness has a negligible influence on the internal fluid dynamics, as the sidewalls are too short to viscously affect the flow in the radial exit channels, it is a critical parameter from a thermal and structural perspective. 
 An undersized wall increases the risk of burn-through. Conversely, an excessively thick wall demands an even thinner annular gap—eventually, fabrication tolerances become impractical. 
 
-Therefore, a thermal analysis on the pintle wall is required to determine an minimum thickness. 
+Therefore, a thermal analysis on the pintle wall is required to determine a minimum thickness. 
 We represent the wall of the pintle as a radial 1-dimensional approximation between the oxidizer and combustion side.
 
 We implement a semi-analytical Fourier spectral method, where spatial dependence is resolved analytically via eigenfunctions and temporal evolution is computed numerically.
@@ -576,7 +576,7 @@ The truncated series was evaluated over the full space and time domains to recon
 
 Convergence of the spectral approximation was verified by increasing the number of modes $M$ until the $L^2$-difference between successive truncations became negligible.
 The MATLAB program outputs a 3D contour of the evolution of temperature over time and radial position in the pintle walls. 
-A visualization of the heat equation solution is shown in \ref{fig:heatequation}.
+A visualization of the heat equation solution is shown in Fig.~\ref{fig:heatequation}.
 
 \begin{figure}[hbt!]
 \centering
@@ -593,7 +593,7 @@ This roughly corresponds to the point on x where $t=2$ and $u(x,2)=2400K$.
 When the outer wall is exposed to the temperatures seen in the combustion chamber for 2 seconds, the pintle is thick enough to resist thermal impact on nitrous flow. 
 Therefore, the burn time of the engine will also be limited to 2 seconds to accommodate for this pintle thickness restriction.
 
-This heat equation model has its limitations, the mainly the assumption of 1D uniform heat transfer. 
+This heat equation model has its limitations, mainly the assumption of 1D uniform heat transfer. 
 Notably, it also does not consider radiative or convective heat transfer, both from the turbulence in the combustion chamber and the cooling effect of the nitrous inside the pintle.
 It is likely that the actual pintle wall will experience lower temperatures at the conservative sizing this model suggest.
 
@@ -756,7 +756,7 @@ The outlet was defined as a pressure outlet with a static gauge pressure of 81,1
 Backflow turbulence parameters were set to a turbulent intensity of 5\% and a turbulent viscosity ratio of 10.
 The solution was initialized using standard initialization with reference values obtained from the inlet boundary condition.
 
-A separate transient combustion simulation was performed using a probability density function (PDF) combustion model in ANSYS for the reaction between 20 chemical species of nitrous oxide (\ce{N_{2}O}) and ethanol (\ce{C_{2}H_{5}OH}). 
+A separate transient combustion simulation was performed using a probability density function (PDF) combustion model in ANSYS using a 20-species mechanism for nitrous oxide (\ce{N_{2}O}) and ethanol (\ce{C_{2}H_{5}OH}). 
 Oxidizer and fuel streams were assigned to the pintle and annular injector flow paths, respectively. Initial conditions were specified based on upstream thermodynamic and flow condition variables found during the design process. 
 The transient solution was advanced using a time step of 4ms over a total simulated duration of 2s.
 
@@ -920,7 +920,7 @@ Therefore, by adding the total system pressure drop $\Delta P_{\text{total}}$ on
 \subsection{Tank Volume, Ullage, and Pressure}
 To accommodate an extended steady-state engine burn time of $t = 2.5~\text{s}$ and establish a conservative operating margin during the shutdown transient, the minimum volume of the propellant tanks must be determined. 
 Tank sizing is governed by the required propellant mass flow rate $\dot{m}_i$, the fluid density $\rho_i$ at a given temperature, and a component-specific ullage volume allocation factor $\eta_i$ to safeguard against overpressurization from potential thermal expansion, especially at phase-unstable load time. 
-The net capacity required for a given propellant $i$ in liquid phase $V_i$ is calculated
+The net capacity required for a given propellant $i$ in liquid phase $V_i$ is calculated as
 \begin{equation}
     V_i = \frac{\dot{m}_i \cdot t}{\rho_i}
 \end{equation}
@@ -931,7 +931,7 @@ Incorporating the structural ullage overhead $\eta_i$, the total internal volume
 
 For the fuel system, ethanol ($\text{C}_2\text{H}_5\text{OH}$) is evaluated assuming a conservative $30\%$ ullage factor ($\eta_{\text{fuel}} = 0.30$) to establish a robust gas cushion and to dampen the demand on the nitrogen backpressurization system.
 
-For the oxidizer system, conventions dictate a nitrous oxide ullage factor within the range of $1\%\text{--}10\%$. $\eta_{\text{ox}} = 0.05$ ($5\%$) is selected for this sizing to stay conservatively within the suggested range. While this volume allocation may require optimization during subsequent design phases, the run tank capacity, ullage factor and pressure profile remains dynamically adjustable via the venting valve position and venting duration prior to ignition. 
+For the oxidizer system, conventions dictate a nitrous oxide ullage factor within the range of $1\%\text{--}10\%$. $\eta_{\text{ox}} = 0.05$ ($5\%$) is selected for this sizing to stay conservatively within the suggested range. While this volume allocation may require optimization during subsequent design phases, the run tank capacity, ullage factor and pressure profile remain dynamically adjustable via the venting valve position and venting duration prior to ignition. 
 
 
 
@@ -951,7 +951,7 @@ Tank   & $V$             & $2.742 \times 10^{-3}$  & $8.152 \times 10^{-3}$     
 \label{tab:tank_sizing}
 \end{table}
 
-Instead of manufacturing our own propellant tanks, which carry a significant degree of risk, the closest commercial tank sizes to these volumes are selected. Specifically, the internal volume of the 22 cubic feet compressed gas tanks closely matches the oxidizer requirement, while the MD Medical Oxygen tanks closely match the fuel requirement. For the purpose of this project these commercial off the shelf tanks have been modified, with their access valve removed, exposing the SAE Straight Thread underneath. An O-ring Boss (ORB) fitting is then attached in place to interface with the other fluid components, while a National Pipe Thread (NPT) port is tapped into the opposing end tank wall as an entry point for ullage and pressurization gases.
+Instead of manufacturing our own propellant tanks, which carry a significant degree of risk, the closest commercial tank sizes to these volumes are selected. Specifically, the internal volume of the 22-cubic-foot compressed gas tanks closely matches the oxidizer requirement, while the MD Medical Oxygen tanks closely match the fuel requirement. For the purpose of this project these commercial off-the-shelf tanks have been modified, with their access valve removed, exposing the SAE Straight Thread underneath. An O-ring Boss (ORB) fitting is then attached in place to interface with the other fluid components, while a National Pipe Thread (NPT) port is tapped into the opposing end tank wall as an entry point for ullage and pressurization gases.
 
 This concludes the sizing of the feed system. The final piping and instrumentation diagram for this system is shown below.
 
@@ -963,7 +963,7 @@ This concludes the sizing of the feed system. The final piping and instrumentati
 
 
 \section{Static Fire Analysis}
-Cardinal performed its first static fire on 17 January 2026 in the Mojave Desert. 2 liters of fuel with 2\% PDMS was loaded. However, about 0.143L was lost during the load process and vented out the lines, giving a total fuel load of $1.857L$. The pressurization regulator was set to $380psi$. This is an unfortunate error as the correct value was about $330psi$; the value inputted was the pressure for water, not ethanol, which had a lower density.
+Cardinal performed its first static fire on 17 January 2026 in the Mojave Desert. 2 liters of fuel with 2\% PDMS was loaded. However, about 0.143L was lost during the load process and vented out the lines, giving a total fuel load of $1.857L$. The pressurization regulator was set to $380psi$. This is an unfortunate error as the correct value was about $330psi$; the value input was the pressure for water, not ethanol, which had a lower density.
 Subsequently, the nitrous tank was fully loaded and chilled to 262K to reach the optimum vapor pressure in the tanks, before ignition was commanded. The engine ignited nominally and burned for about 2 seconds, slightly short of the burn time target, before shutting down cleanly. The engine received minimal damage. 
 
 \begin{figure}[hbt!]
@@ -980,7 +980,7 @@ Subsequently, the nitrous tank was fully loaded and chilled to 262K to reach the
 \caption{Overlay of Two Consecutive Frames from Cardinal's Firing}
 \label{chugging}
 \end{figure}
-Figure ~\ref{chugging} shows two frames in Cardinal's firing, the top being $\frac{1}{30}s$ before the bottom frame. Notably, the mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure. This incurs an inrush of propellant, increasing pressure and starting the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$ in order to mitigate this issue. 
+Fig.~\ref{chugging} shows two frames in Cardinal's firing, the top being $\frac{1}{30}s$ before the bottom frame. Notably, the Mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these Mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure. This incurs an inrush of propellant, increasing pressure and starting the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$ in order to mitigate this issue. 
 
 Another potential explanation to our chamber pressure instability was our $O/F$ ratio of about $1.9$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
@@ -992,7 +992,7 @@ Consequently, a first-pass estimate of the engine thrust was made from the prope
 \subsubsection{First-Pass Analysis}
 Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors gives us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
 
-The initial time of this observed pressure drop corresponds to the rate at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $0.929L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.742kg/s$. 
+The onset of this observed pressure drop corresponds to the time at which the fuel in the tanks was depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $0.929L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.742kg/s$. 
 
 The nitrous oxide mass flow rate was reconstructed using a quasi-equilibrium isentropic blowdown model with thermodynamic properties evaluated using \texttt{CoolProp}. The oxidizer tank was modeled as a constant volume initially containing \(m_1 = 5.0~\si{kg}\) of nitrous oxide at \(T_1 = 262~\si{K}\) in a volume \(V = 0.0058~\si{m^3}\). The initial density was computed as
 
@@ -1098,7 +1098,7 @@ Therefore, the required dP for the measured fuel mass flow rate bounds the chamb
 
 \subsubsection{Motivation for bounds on the chamber pressure}
 The check shows that the first-pass fuel flow, the first-pass $P_c$ and the measured fuel-side pressures cannot all be taken at face value. The fuel hydraulics and the measured pressures only agree with the first-pass fuel flow up to a chamber pressure of about 13.87 bar. The check, however, does not tell us which input is wrong. 
-Since the $P_c$ is not very well recorded, flow rates that come from the depletion of the tanks and are the better known quantities.
+Since $P_c$ is not well recorded, the flow rates, which come from tank depletion, are the better-known quantities.
 
 Therefore, we change the analysis approach. Instead of assuming a single $P_c$ and finding a model that converges onto it, we use the fuel hydraulics and measured pressures to set a range of $P_c$ that is physically possible. The chamber pressure is then found from a mass balance for each possible combination of inputs.
 
@@ -1184,7 +1184,7 @@ Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by 
 \subsubsection{Conclusion}
 The bounded analysis gives our operating conditions as Table~\ref{fin:concl}. The propellant flows and the mixture ratio of the first-pass analysis are all inside this range. The accepted fuel flow is 0.74 kg/s (0.65-0.84) against 0.742 in the first-pass analysis, the oxidizer flow is 1.30 kg/s (1.13-1.49) against 1.4375, and the O/F is 1.76 (1.47-2.09) against 1.94. The $c^*$ efficiency, which was not measured, comes out of the analysis as $\eta_{c^*}=0.69$ (0.52-0.91). This is roughly the expected value for the injector configuration, as collegiate teams firing similar systems have reported results in this range.
 
-The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) are in the upper end of the accepted distribution ($P_c=12.0$ bar, 9.3-14.6; $F=2.36$ kN, 1.74-2.98), at and beyond its 95th percentile. The lower edges of the first-pass ranges, 14.7~bar and 2.94~kN, are reached by 3.5\,\% and 6.0\,\% of the accepted trials, and the nominal values of 15.5~bar and 3.34~kN by 0.4\,\% and 0.04\,\%. The first-pass result is therefore less likely in the sampled model with the fuel bounds, but it is not ruled out, especially with the large uncertainties in the system. Further, the accepted trials that reach about 2.94~kN have $\eta_{c^*}=0.92$ (5--95\,\%: 0.81--0.99). This efficiency is rather untenable with our injector design, making the sampling model also more likely. Ultimately, these probabilities depend on the input widths in Table~\ref{fin:inputs}, many of which are only estimates due to the quality of Cardinal's DAQ system. Further testing and revisions to the DAQ system is needed to pinpoint the thrust with certainty.
+The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) are in the upper end of the accepted distribution ($P_c=12.0$ bar, 9.3-14.6; $F=2.36$ kN, 1.74-2.98), at and beyond its 95th percentile. The lower edges of the first-pass ranges, 14.7~bar and 2.94~kN, are reached by 3.5\,\% and 6.0\,\% of the accepted trials, and the nominal values of 15.5~bar and 3.34~kN by 0.4\,\% and 0.04\,\%. The first-pass result is therefore less likely in the sampled model with the fuel bounds, but it is not ruled out, especially with the large uncertainties in the system. Further, the accepted trials that reach about 2.94~kN have $\eta_{c^*}=0.92$ (5--95\,\%: 0.81--0.99). This efficiency is rather untenable with our injector design, making the sampling model also more likely. Ultimately, these probabilities depend on the input widths in Table~\ref{fin:inputs}, many of which are only estimates due to the quality of Cardinal's DAQ system. Further testing and revisions to the DAQ system are needed to pinpoint the thrust with certainty.
 \begin{table}[!htbp]
 \centering
 \begin{tabular}{lcc}
@@ -1206,8 +1206,8 @@ $c^*$ efficiency & $0.69^{+0.23}_{-0.16}$ & $-$ \\
 
 \subsection{Future Work}
 
-Cardinal has been an invaluable platform for Bluebird. It provided manufacturing, modelling, and testing experience.
-Its limitations helped identify several improvements. For our design scripts, we added transient modelling and choking models to our pintle geometry sizing for better accuracy.
+Cardinal has been an invaluable platform for Bluebird. It provided manufacturing, modeling, and testing experience.
+Its limitations helped identify several improvements. For our design scripts, we added transient modeling and choking models to our pintle geometry sizing for better accuracy.
 Pintle thermal calculations should account for convective effects for more efficient design. 
 Data acquisition hardware and software underwent significant redesign after the lack of usable data we collected from Cardinal.
 
