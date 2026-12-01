@@ -289,7 +289,12 @@ However, aluminum suffers from a lower melting point and lower yield strength, m
 
 Note that this simulation was done with an initial thin wall and is not representative of the final wall thickness configuration. 
 
-Graph~\ref{fig:heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. Aluminum cannot tolerate these conditions, which means a throat insert is needed. To address this problem, we introduce a copper throat insert that can safely take in and conduct the heat away from the hotter throat area, and redistribute it to other, colder areas. Copper is selected for this purpose primarily due to its excellent thermal conductivity and higher melting point. The throat insert will be designed conservatively as well, covering the section of the combustion chamber from the beginning of the converging section till where the heat flux drops back down in the diverging section. A significant, solid section of copper will provide adequate thermal mass to manage this heating.
+Graph~\ref{fig:heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. 
+Aluminum cannot tolerate these conditions, which means a throat insert is needed. 
+To address this problem, we introduce a copper throat insert that distributes heat away from the core throat area.
+Copper is selected due to its excellent thermal conductivity and higher melting point. 
+The throat insert will be designed conservatively as well, covering all areas where the heat flux spikes. 
+This large chunk of copper will provide adequate thermal mass to absorb heat.
 
 The thermal response of the combustion chamber and nozzle wall is evaluated using a hierarchical modeling framework consisting of a high-fidelity quasi-two-dimensional conjugate heat transfer model and a reduced-order lumped-capacitance model used for independent verification. Both forms share identical geometric and material definitions and are driven by the same gas-side boundary conditions, but differ in their treatment of spatial gradients and modeling assumptions.
 
