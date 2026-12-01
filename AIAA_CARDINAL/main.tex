@@ -997,6 +997,16 @@ $c^*$ efficiency & $0.69$ & $-$ \\
 \end{table}
 
 
+\subsection{Motivation for bounds on the chamber pressure}
+The check shows that the reconstructed fuel flow, the reconstructed $\Pc$ and the measured fuel-side pressures cannot all be correct, and it does not say which is wrong. The flows themselves come from the depletion of the tanks and are the better-determined quantities; $\Pc$ is the quantity that has to be found by iteration and has no direct measurement. The approach is therefore changed. No single $\Pc$ is assumed. The measured fuel hydraulics are instead used to fix the range of $\Pc$ that is physically possible, with an upper and a lower bound, and the chamber pressure is then found from a mass balance for each admissible combination of inputs.
+
+\paragraph{Upper bound (fuel injector dP).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, with loaded mass $m_{f,0}$, burned fraction $\phi_b$ and burn time $t_b$. With $P_{\mathrm{feed}}$ the injector inlet pressure, Eq.~\eqref{fin:dp} gives
+\begin{equation}
+\Pc\le P_{c,\mathrm{ceil}}=P_{\mathrm{feed}}-\Delta P_{f,\mathrm{req}}(\dot m_{f,\mathrm{bud}}).\label{fin:ceil}
+\end{equation}
+A trial for which the solved $\Pc$ exceeds this value leaves too little pressure drop for the fuel to have flowed, and is rejected. This is the check of the previous subsection applied to every trial instead of to one operating point.
+
+
 Cardinal is currently being reworked and a more efficient injector is in the process of manufacturing. Next fall, this engine will be static fired again for more precise data to quantify its performance.
 
 \section*{Acknowledgments}
