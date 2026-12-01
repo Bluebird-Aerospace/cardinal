@@ -209,13 +209,13 @@ The design process was automated using MATLAB in conjunction with Rocket Propuls
 \hline
 \textbf{Parameter} & \textbf{Injector} & \textbf{Nozzle Inlet} & \textbf{Nozzle Throat} & \textbf{Nozzle Exit} & \textbf{Units} \\
 \hline
-Pressure     & 1.5  & 1.49 & 0.83 & 0.08 & $\text{MPa}$ \\
-Temperature     & 2446  & 2443 & 2185 & 1361 & $\text{K}$ \\
-Gamma     & 1.2345  & 1.2344 & 1.2452 & 1.2611 & $\text{-}$ \\
-Density     & 1.6513  & 1.6433 & 1.0252 & 0.1606 & $\text{-}$ \\
-Sonic Velocity    & 1058.6 & 1058.3 & 1004.7 & 797.8 & $\text{m/s}$ \\
-Velocity      & 0  & 69.6 & 1004.7 & 2005.3 & $\text{m}$ \\
-Mach Number      & 0  & 0.66 & 1 & 2.51 & $\text{m}$ \\
+Pressure     & 1.5  & 1.5 & 0.83 & 0.081 & $\text{MPa}$ \\
+Temperature     & 2400  & 2400 & 2200 & 1400 & $\text{K}$ \\
+Gamma     & 1.2  & 1.2 & 1.2 & 1.3 & $\text{-}$ \\
+Density     & 1.7  & 1.6 & 1.0 & 0.16 & $\text{kg/m}^3$ \\
+Sonic Velocity    & 1100 & 1100 & 1000 & 800 & $\text{m/s}$ \\
+Velocity      & 0  & 70 & 1000 & 2000 & $\text{m/s}$ \\
+Mach Number      & 0  & 0.066 & 1.0 & 2.5 & $\text{-}$ \\
 \hline
 \end{tabular}
 \caption{Nozzle thermodynamic properties}
@@ -604,7 +604,7 @@ where $L$ is the characteristic orifice length and $u$ is the mean flow velocity
 
 The relative importance of these effects is captured by a non-dimensional parameter:
 \begin{equation}
-    \kappa = \sqrt{\frac{P_1 - P_2}{P_v - P_2}} \;\;\propto\;\; \frac{\tau_r}{\tau_b}.
+    \kappa = \sqrt{\frac{P_v - P_2}{P_1 - P_2}} \;\;\propto\;\; \frac{\tau_r}{\tau_b}.
 \end{equation}
 
 The parameter $\kappa$ defines three limiting regimes. For $\kappa \gg 1$, residence time is short relative to bubble growth time and flashing is limited, resulting in frozen and hence single phase alike behavior. For $\kappa \ll 1$, bubble growth is rapid and the flow approaches thermodynamic equilibrium consistent with a homogeneous mixture equilibrium. For $\kappa \approx 1$, the flow is partially developed and non-equilibrium effects are significant.
@@ -612,7 +612,7 @@ The parameter $\kappa$ defines three limiting regimes. For $\kappa \gg 1$, resid
 The Non-Homogeneous Non-Equilibrium (\text{NHNE}) model as proposed by Dyer~\cite{dyer} and Solomon~\cite{solomon} is used to interpolate between these limits. The model represents a weighted average of the SPI and HEM mass flow predictions as a function of $\kappa$:
 \begin{equation}
     \dot{m}_{\text{NHNE}} =
-    C_d A_c \left[
+    \left[
         \frac{\kappa}{1+\kappa}\dot{m}_{\text{SPI}}
         + \frac{1}{1+\kappa}\dot{m}_{\text{HEM}}
     \right].
@@ -628,7 +628,7 @@ The final injector discharge areas are shown in Table~\ref{tab:injector_sizing}.
 \hline
 \textbf{Parameter} & \textbf{Symbol} & \textbf{Fuel (Ethanol)} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Units} \\
 \hline
-Discharge Area            & $A_c$          & $28.05$         & $70.07$                           & $\text{mm}^2$ \\
+Discharge Area            & $A_c$          & $28.50$         & $70.07$                           & $\text{mm}^2$ \\
 \hline
 \end{tabular}
 \caption{Injector Sizing Parameters}
@@ -855,11 +855,11 @@ Figure ~\ref{chugging} shows two frames in Cardinal's firing, the top being $\fr
 Another potential explanation to our chamber pressure instability was our $O/F$ ratio of $1.8$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
 \subsection{Thrust Determination}
-Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and were therefore deemed unreliable enough to justify exclusion from performance reconstruction. Consequently, engine thrust was estimated from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
+Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. Consequently, engine thrust was estimated from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
 
-Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark and thus the shutdown of the engine.
+Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
 
-From this observation, the initial time of this pressure drop corresponds to the time at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $1L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.78kg/s$. 
+The initial time of this observed pressure drop corresponds to the rate at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $1L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.78kg/s$. 
 
 The nitrous oxide mass flow rate was reconstructed using a quasi-equilibrium isentropic blowdown model with thermodynamic properties evaluated using \texttt{CoolProp}. The oxidizer tank was modeled as a constant volume initially containing \(m_1 = 5.0~\si{kg}\) of nitrous oxide at \(T_1 = 262~\si{K}\) in a volume \(V = 0.0058~\si{m^3}\). The initial density was computed as
 
