@@ -120,7 +120,7 @@ The final oxidizer-to-fuel ratio of \(O/F = 2.8\) was selected as a compromise b
 
 The nozzle geometry was designed as a classical de Laval converging--diverging nozzle. For a fixed chamber pressure and oxidizer-to-fuel ratio of \(O/F=2.8\), nozzle performance was optimized by maximizing propellant exit velocity within the selected operating range.
 
-A first-pass nozzle design was developed using one-dimensional isentropic flow relations under the assumption of a calorically perfect gas with constant specific heat ratio \(\gamma\). The nozzle flow field was characterized using the Mach number \(M\), with choking occurring at the throat \((M=1)\). The local nozzle area ratio was related to the Mach number through the standard area--Mach relation:
+A first-pass nozzle design was developed using one-dimensional isentropic flow relations under the assumption of a calorically perfect gas. The nozzle flow field was characterized from the Mach number $M = \frac{v}{\sqrt{\gamma R T}}$, with choking occurring at the throat \((M=1)\). The local nozzle area ratio was related to the Mach number through the standard area--Mach relation:
 
 \begin{equation}
 \frac{A}{A^*}=
@@ -133,30 +133,30 @@ A first-pass nozzle design was developed using one-dimensional isentropic flow r
 \right]^{\frac{\gamma+1}{2(\gamma-1)}}
 \end{equation}
 
-The local thermodynamic properties were computed from the stagnation conditions using the isentropic relations
+Where \(\gamma\) is the constant specific heat ratio, $A$ is the local flow area, and $A^*$ is the throat sonic area. The local thermodynamic properties were computed from the isentropic relations
 
-\begin{equation}
+\begin{equation} \label{eq:tempisentropic}
 \frac{T}{T_0}=
 \left(
 1+\frac{\gamma-1}{2}M^2
 \right)^{-1}
 \end{equation}
 
-\begin{equation}
+\begin{equation} \label{eq:pressisentropic}
 \frac{P}{P_0}=
 \left(
 1+\frac{\gamma-1}{2}M^2
 \right)^{-\frac{\gamma}{\gamma-1}}
 \end{equation}
 
-\begin{equation}
+\begin{equation} \label{eq:rhoisentropic}
 \frac{\rho}{\rho_0}=
 \left(
 1+\frac{\gamma-1}{2}M^2
 \right)^{-\frac{1}{\gamma-1}}
 \end{equation}
 
-The nozzle expansion ratio was selected with sea-level flow separation constraints in mind. Based on the Summerfield criterion, flow separation occurs at \(\approx 60\%\) overexpansion. 
+The nozzle expansion ratio was selected with sea-level flow separation constraints in mind. Based on the Summerfield criterion~\cite{Summerfield1954}, flow separation occurs at \(\approx 60\%\) overexpansion. 
 To a safety margin, the nozzle was limited to \(20\%\) overexpansion at sea level.
 
 At sea level, the optimum exit pressure is
@@ -165,7 +165,7 @@ At sea level, the optimum exit pressure is
 P_e = 1.0~\mathrm{atm} = 101.3~\mathrm{kPa}
 \end{equation}
 
-The exit Mach number was then determined from
+From equation \eqref{eq:pressisentropic} we determine the exit Mach number
 
 \begin{equation}
 M_e=
@@ -180,7 +180,7 @@ M_e=
 }
 \end{equation}
 
-The corresponding exhaust velocity was calculated as
+And from equations \eqref{eq:tempisentropic} and \eqref{eq:pressisentropic} we calculate the corresponding exhaust velocity
 
 \begin{equation}
 V_e=
@@ -199,7 +199,7 @@ V_e=
 
 A conical nozzle shape with a typical half angle of $15$ degrees is chosen. Although liquid bipropellant engines tend to perform better with parabolic nozzles, they are significantly more difficult to manufacture.
 
-A 45-degree contraction angle was selected from the combustion chamber to reduce the engine height and therefore optimize mass.. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang ~\cite{huzel} to minimize engine length and mass.
+A 45-degree contraction angle was selected from the combustion chamber to reduce the engine height and therefore optimize mass.. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang~\cite{huzel} to minimize engine length and mass.
 
 The design process was automated using MATLAB in conjunction with Rocket Propulsion Analysis (RPA). The mass flow rate was iteratively adjusted until a target sea-level thrust of \(3~\mathrm{kN}\) was achieved. Thermodynamic properties were evaluated at the injector, nozzle inlet, throat, and nozzle exit stations. The fluid velocities at these stations are shown in Table~\ref{tab:nozzle_properties}.
 
@@ -322,7 +322,8 @@ The Reynolds number is expressed in terms of the mass flow rate as
 \begin{equation}
 Re(x) = \frac{4\dot{m}}{\pi \mu D_h(x)},
 \end{equation}
-where $\dot{m}$ is the total mass flow rate, $\mu$ is the dynamic viscosity, and $D_h(x)$ is the local hydraulic diameter. This yields a spatially varying heat transfer coefficient that depends on both geometric contraction or expansion and gas property variation along the chamber axis. The resulting convective boundary condition applied at the inner wall is
+where $\dot{m}$ is the total mass flow rate, $\mu$ is the dynamic viscosity, and $D_h(x)$ is the local hydraulic diameter. 
+This yields a heat transfer coefficient changes with gas property along the chamber axis. The resulting convective boundary condition applied at the inner wall is
 \begin{equation}
 \dot{q}''(x) = h(x)\left(T_g(x) - T_w(x)\right).
 \end{equation}
@@ -370,6 +371,8 @@ m c_p \frac{dT_w}{dt} = h A_i (T_g - T_w),
 \end{equation}
 where $A_i = 2\pi r_i L$ is the inner surface area and $T_g$ is the gas temperature. This ordinary differential equation is numerically integrated to obtain the temperature response of the transient wall.
 
+\subsubsection{Structural Considerations and Specifications}
+
 A complementary structural integrity evaluation is performed using the hoop stress in the chamber wall, which takes on the thin-wall or thick-wall form depending on the ratio $t_w/r_i$,
 \begin{equation}
 \sigma_{\theta} =
@@ -389,8 +392,6 @@ The resulting safety factor is defined as
 SF = \frac{\sigma_y(T_w)}{\sigma_{\theta}},
 \end{equation}
 where $T_w$ is taken from the predicted wall temperature at the final simulation time.
-
-\subsubsection{Structural Considerations and Specifications}
 
 The structural analysis yielded a safety factor of 1.12, which falls short of the program's 1.50 (150\%) safety factor requirement for all components. Although positive, this margin is insufficient to withstand expected chamber pressure fluctuations, necessitating a thermal management solution beyond the current heat sink structure. In this case, integrating an ablative liner is the most practical and reliable approach. 
 
