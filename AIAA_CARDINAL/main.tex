@@ -422,42 +422,60 @@ A face seal -360 nominal size O ring is present at the chamber flange, and a -13
 
 \subsection{Injector}
 
-Design of the injector components also involve balancing trade-offs. As with all rocket engines, injector atomization is critical to combustion performance, especially as we aim to maximize $c^{*}$.
+Design of the injector components also involve balancing trade-offs. 
+As with all rocket engines, injector atomization is critical to combustion performance, especially maintain a nominal $c^{*}$ efficiency.
 
-However, performance is not the only parameter for an injector. Stability is another highly desired characteristic. Combustion instability, a rapid oscillation in chamber pressure, occurs in rocket engines due to improper propellant mixing. It may impact performance significantly and requires tuning. Certain types of injectors are more prone to combustion instability, which is taken into account in as well.
+However, performance is not the only parameter for an injector. Stability is another highly desired characteristic. 
+Combustion instability, a rapid oscillation in chamber pressure, occurs in rocket engines due to improper propellant mixing. 
+It may impact performance significantly. Certain types of injectors are more prone to combustion instability.
 
-Finally, any design that is selected needs to be manufacturable. As a high school team, we have limited resources for machining and thus designs that minimize the number of individual components as well as minimize manufacturing constraints are preferred.
+Finally, any design that is selected needs to be manufacturable. 
+As a high school team, we have limited resources for machining and thus designs that minimize the number of components and manufacturing constraints are preferred.
 
-A pintle injector is chosen for Cardinal, which provides higher atomization and has inherent stability properties due to the stable recirculation zones that it establishes. More importantly, pintle injectors can be made in one piece and thus accelerate and simplify both the manufacturing and the assembly process. However, pintle injectors do suffer from strict tolerances in the annular gap and increased thermal loads on wall impingement points~\cite{dressler}.
+A pintle injector is chosen due to its stellar atomization and inherent stability due to the recirculation zones it establishes. 
+Importantly, pintle injectors can be made in one piece and which thus simplifies the manufacturing process. 
+However, pintle injectors do suffer from strict tolerances in the annular gap and increased thermal loads on wall impingement points~\cite{dressler}.
 
-An oxidizer centered pintle injector design was chosen for the engine. The mixture ratio of $2.8$ results in far more mass of oxidizer flowing into the engine than fuel at a given time. Therefore, a fuel centered pintle will lead to unreliable atomization as the fuel jet will have insufficient momentum to break up the oxidizer film stream. This means the nitrous will simply exit the chamber without significant contact with the ethanol. An oxidizer centered pintle, on the other hand, forces all propellant towards the wall, which improves propellant residence time and thus combustion completeness. 
+An oxidizer centered pintle injector design was chosen for the engine. 
+The mixture ratio of $2.8$ results in far more mass of oxidizer flowing into the engine than fuel at a given time. 
+Therefore, a fuel centered pintle will lead to unreliable atomization as the fuel jet lacks the momentum to break up an oxidizer film stream. 
+An oxidizer centered pintle, on the other hand, forces all propellant towards the wall, which improves propellant residence time and thus combustion completeness. 
 
-Then, the actual injector geometry needs to be designed. Some critical parameters includes hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
+Then, the actual injector geometry needs to be designed. 
+Some critical parameters includes hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. 
+To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
 
-We choose an injector stiffness $\Delta P = 0.33\times P_c$. This is a recommended value from previous research for relatively stable combustion with controlled exit velocities. With the $P_c = 15$ bars requirement, the $\Delta P$ over the injector is therefore around $5$ bar.
+We choose an injector stiffness $\Delta P = 0.33\times P_c$.
+ This is a recommended value from previous research for stable combustion and controlled exit velocities. 
+ With a required $P_c = 15$ bar, the $\Delta P$ over the injector is therefore $\approx 5$ bar.
 
-Before beginning to size the actual orifices, the overall dimensions of the pintle must be calculated. First, we select the blockage factor of the pintle. The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. This is important because it describes the relative amount of area for radial jet to axial sheet interactions to happen. This corresponds to the percentage of the circumference in which mixing will happen. Too large of a blockage ratio results in inadequate fluid film breakup. Too small of a blockage ratio gives plenty of slot length to shear fuel, but may result in the fuel being too far away from the streams to effectively shear. Literature suggests that a blockage ratio of $0.3 - 0.7$ is optimal~\cite{freeberg}. For this injector, we have chosen a blockage ratio of $0.5$ to be conservatively placed in that range. 
+Next, we determine the blockage factor of the pintle. 
+The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. 
+Importantly, it describes the relative amount of area for radial jet to axial sheet interactions to happen, which corresponds to the percentage of the circumference in which mixing will happen. 
+Too large of a blockage ratio results in inadequate fluid film breakup. 
+Too small, and the fuel might be too far away from most of the stream to effectively shear. 
+Literature suggests that a blockage ratio between $0.3 - 0.7$ is optimal~\cite{freeberg}. 
+For this injector, we have chosen a blockage ratio of $0.5$.
 
-Next, the thickness of the pintle wall must be determined. The wall thickness has a negligible influence on the internal fluid dynamics, as the radial exit channels are sufficiently short that viscous effects along the sidewalls can be neglected in a first-order approximation. However, it is a critical parameter from a thermal and structural perspective. An undersized wall thickness increases the risk of thermal failure due to burn-through, potentially leading to premature mixing of the propellants. Conversely, an excessively large wall thickness introduces manufacturing constraints and may reduce the annular gap to the extent that fabrication tolerances become impractical. 
+Although the wall thickness has a negligible influence on the internal fluid dynamics, as the sidewalls are too short to viscously affect the flow in the radial exit channels, it is a critical parameter from a thermal and structural perspective. 
+An undersized wall increases the risk of burn-through. Conversely, an excessively thick wall demands an even thinner annular gap—eventually, fabrication tolerances become impractical. 
 
-Therefore, a thermal analysis on the pintle wall is required to determine an acceptable thickness as it is the primary constraint. As the pintle is axisymmetrical, the wall of the pintle can be represented as a continuous 2-dimensional domain that corresponds to a radial section of the wall. This can be further simplified into a 1-dimensional scenario since this is essentially equivalent to uniform heating applied on a highly conductive metallic wall. 
+Therefore, a thermal analysis on the pintle wall is required to determine an minimum thickness. 
+We represent the wall of the pintle as a radial 1-dimensional approximation between the oxidizer and combustion side.
 
-Consider the one-dimensional heat equation on such spatial domain $x \in (0,L)$ and temporal domain t,
+Consider the one-dimensional heat equation on the spatial domain $x \in (0,L)$ and temporal domain $t$, subject to the initial condition $u(x,0)=f(x)$ and time-dependent boundary conditions
 \begin{equation}
     \frac{\partial u}{\partial t}
     =
     \alpha \frac{\partial^2 u}{\partial x^2},
 \end{equation}
-subject to the initial condition $u(x,0)=f(x)$ and time-dependent Dirichlet boundary conditions.
 
 Here, $x=0$ represents the oxidizer-side wall, while $x=L$ corresponds to the combustion-side hot wall. The boundary conditions are expressed as
 \begin{equation}
     u(0,t)=A(t), \qquad u(L,t)=B(t),
 \end{equation}
-where $A(t)$ represents the oxidizer-side and $B(t)$ represents the combustion-side temperature evolution.
 
-
-To enforce homogeneous boundary conditions for spectral expansion, the solution is decomposed as
+To enforce homogeneous Dirichlet boundary conditions for spectral expansion, the solution is decomposed as
 \begin{equation}
     u(x,t)=r(x,t)+v(x,t),
 \end{equation}
