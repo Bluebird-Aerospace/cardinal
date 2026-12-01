@@ -883,7 +883,7 @@ This concludes the sizing of the feed system. The final piping and instrumentati
 
 
 \section{Static Fire Analysis}
-Cardinal performed its first static fire on 17 January 2026 in the Mojave Desert. 2 liters of fuel with 2\% PDMS was loaded, and the pressurization regulator set to 380psi. This is an unfortunate error as the correct value was about 330psi; the value inputted was the pressure for water, not ethanol, which had a lower density.
+Cardinal performed its first static fire on 17 January 2026 in the Mojave Desert. 2 liters of fuel with 2\% PDMS was loaded. However, about 0.143L was lost during the load process and vented out the lines, giving a total fuel load of $1.857L$. The pressurization regulator was set to $380psi$. This is an unfortunate error as the correct value was about $330psi$; the value inputted was the pressure for water, not ethanol, which had a lower density.
 Subsequently, the nitrous tank was fully loaded and chilled to 262K to reach the optimum vapor pressure in the tanks, before ignition was commanded. The engine ignited nominally and burned for about 2 seconds, slightly short of the burn time target, before shutting down cleanly. The engine received minimal damage. 
 
 \begin{figure}[hbt!]
@@ -902,14 +902,14 @@ Subsequently, the nitrous tank was fully loaded and chilled to 262K to reach the
 \end{figure}
 Figure ~\ref{chugging} shows two frames in Cardinal's firing, the top being $\frac{1}{30}s$ before the bottom frame. Notably, the mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure. This incurs an inrush of propellant, increasing pressure and starting the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$ in order to mitigate this issue. 
 
-Another potential explanation to our chamber pressure instability was our $O/F$ ratio of $1.8$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
+Another potential explanation to our chamber pressure instability was our $O/F$ ratio of about $1.9$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer was running at such a low $\dot{m}$, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
 \subsection{Thrust Determination}
 Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. Consequently, engine thrust was estimated from the propellant feed system mass flow rates and the known nozzle geometry and dimensions.
 
 Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
 
-The initial time of this observed pressure drop corresponds to the rate at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $1L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.78kg/s$. 
+The initial time of this observed pressure drop corresponds to the rate at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $0.929L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.742kg/s$. 
 
 The nitrous oxide mass flow rate was reconstructed using a quasi-equilibrium isentropic blowdown model with thermodynamic properties evaluated using \texttt{CoolProp}. The oxidizer tank was modeled as a constant volume initially containing \(m_1 = 5.0~\si{kg}\) of nitrous oxide at \(T_1 = 262~\si{K}\) in a volume \(V = 0.0058~\si{m^3}\). The initial density was computed as
 
@@ -968,7 +968,7 @@ For a discharge interval \(\Delta t\), the average measured oxidizer mass flow r
 
 This gives an actual achieved mixture ratio of
 \begin{equation}
-O/F_{actual} = \frac{\dot{m}_{ox}}{\dot{m}_{f}}=\frac{1.4375}{0.78}=1.82
+O/F_{actual} = \frac{\dot{m}_{ox}}{\dot{m}_{f}}=\frac{1.4375}{0.742}=1.94
 \end{equation}
 
 The combustion properties determined by this experimental O/F ratio can then be used to estimate the thrust of the engine. A candidate chamber pressure was assumed and the resulting characteristic velocity \(c^*\) was obtained from equilibrium performance data at the given O/F ratio. Under quasi-one-dimensional isentropic flow assumptions, the required nozzle throat area was then back-calculated from the choked flow relation,
@@ -985,11 +985,10 @@ where \(\dot{m}_{tot}\) is the total propellant mass flow rate and \(A_t\) is tr
 \hline
 Thrust & $3.34 \pm 0.4$ & $kN$ \\
 $P_c$ & $15.5 \pm 0.8$ & $bar$ \\
-$O/F$ & $1.82$ & $-$ \\
+$O/F$ & $1.94$ & $-$ \\
 Stable burn time & $2.1$ & $s$ \\
 $\dot{m}_{o}$ & $1.4375$ & $kg/s$ \\
-$\dot{m}_{f}$ & $0.78$ & $kg/s$ \\
-$c^*$ efficiency & $0.69$ & $-$ \\
+$\dot{m}_{f}$ & $0.742$ & $kg/s$ \\
 \hline
 \end{tabular}
 \caption{Cardinal Static Fire Performance}
