@@ -1107,16 +1107,37 @@ The efficiency (Fig.~\ref{fin:eta}) is a derived quantity. At a fixed flow, $\et
 \hline
 {$\eta_{c^*}$ range} & {Accepted trials [\%]} & {$\Pc$ [bar]} & {$F_{\mathrm{ideal}}$ [kN]} \\
 \hline
-0.5--0.6 & 25 & 8.7 / 10.1 / 11.5 & 1.60 / 1.91 / 2.25 \\
-0.6--0.7 & 29 & 10.1 / 11.5 / 13.0 & 1.93 / 2.25 / 2.59 \\
-0.7--0.8 & 25 & 11.2 / 12.7 / 14.1 & 2.21 / 2.53 / 2.86 \\
-0.8--0.9 & 15 & 12.3 / 13.6 / 15.0 & 2.46 / 2.76 / 3.08 \\
-0.9--1.0 & 6 & 13.1 / 14.4 / 15.7 & 2.67 / 2.95 / 3.25 \\
+0.5-0.6 & 25 & 8.7 / 10.1 / 11.5 & 1.60 / 1.91 / 2.25 \\
+0.6-0.7 & 29 & 10.1 / 11.5 / 13.0 & 1.93 / 2.25 / 2.59 \\
+0.7-0.8 & 25 & 11.2 / 12.7 / 14.1 & 2.21 / 2.53 / 2.86 \\
+0.8-0.9 & 15 & 12.3 / 13.6 / 15.0 & 2.46 / 2.76 / 3.08 \\
+0.9-1.0 & 6 & 13.1 / 14.4 / 15.7 & 2.67 / 2.95 / 3.25 \\
 \hline
 \end{tabular}
 \caption{Accepted trials grouped by $\eta_{c^*}$: share of the accepted trials, and 5 / 50 / 95 $\%$ of $P_c$ and ideal sea-level thrust in each group.}\label{fin:etapc}
 \end{table}
 
+\subsubsection{Conclusion}
+The bounded analysis gives the operating range in Table~\ref{fin:concl}. The propellant flows and the mixture ratio of the first-pass analysis are inside this range. The accepted fuel flow is 0.74 kg/s (0.65-0.84) against 0.742 in the first-pass analysis, the oxidizer flow is 1.30 kg/s (1.13-1.49) against 1.4375, and the O/F is 1.76 (1.47-2.09) against 1.94. The $c^*$ efficiency, which was not measured, comes out of the analysis as $\eta_{c^*}=0.69$ (0.52-0.91).
+
+The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) are in the upper end of the accepted distribution ($P_c=12.0$ bar, 9.3-14.6; $F=2.36$ kN, 1.74-2.98), at and beyond its 95th percentile. The lower edges of the first-pass ranges, 14.7~bar and 2.94~kN, are reached by 3.5\,\% and 6.0\,\% of the accepted trials, and the nominal values of 15.5~bar and 3.34~kN by 0.4\,\% and 0.04\,\%. The first-pass result is therefore less likely in the sampled model with the fuel bounds, but it is not ruled out, especially with the large uncertanties in the system. Further, the accepted trials that reach about 2.94~kN have $\eta_{c^*}=0.92$ (5--95\,\%: 0.81--0.99). This efficiency is rather untenable with our injector design, making the sampling model also more likely. Ultimately, these probabilities depend on the input widths in Table~\ref{fin:inputs}, many of which are only estimates due to the quality of Cardinal's DAQ system. Therefore the data neither strongly support nor completely rule out either operating point.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Parameter} & \textbf{Achieved} & \textbf{Units} \\
+\hline
+Thrust (ideal, sea level) & $2.36^{+0.62}_{-0.62}$ & $kN$ \\
+$P_c$ & $12.0^{+2.6}_{-2.6}$ & $bar$ \\
+$O/F$ & $1.76^{+0.33}_{-0.29}$ & $-$ \\
+Stable burn time & $2.1$ & $s$ \\
+$\dot{m}_{o}$ & $1.30^{+0.19}_{-0.17}$ & $kg/s$ \\
+$\dot{m}_{f}$ & $0.74^{+0.10}_{-0.08}$ & $kg/s$ \\
+$c^*$ efficiency & $0.69^{+0.23}_{-0.16}$ & $-$ \\
+\hline
+\end{tabular}
+\caption{Operating point of the static fire from the bounded feed analysis. This table shows the median of the accepted trials with the 5-95\,\% range.}
 
 Cardinal is currently being reworked and a more efficient injector is in the process of manufacturing. Next fall, this engine will be static fired again for more precise data to quantify its performance.
 
