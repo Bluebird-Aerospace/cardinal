@@ -312,24 +312,27 @@ The hot-gas environment is defined from Rocket Propulsion Analysis simulations a
 Gas temperature $T_g(x)$ and thermophysical properties, including Prandtl number $Pr(x)$ and thermal conductivity $k_g(x)$, are specified at discrete axial locations and interpolated using piecewise cubic Hermite interpolation (PCHIP). 
 Critically, we do not solve for the gas phase here. It is simply a reduced-order forcing function that drives wall heating.
 
-Using the Dittus Boelter correlation for turbulent internal flow, the Nusselt number is given by
+Via the Dittus Boelter correlation, the Nusselt number is given by
 \begin{equation}
+\label{eq:dittusboelter}
 Nu = 0.023 Re^{0.8} Pr^{n},
 \end{equation}
-and the corresponding convective heat transfer coefficient is computed as
+and we calculate the corresponding convective heat transfer coefficient as
 \begin{equation}
+\label{eq:convectioncoefficient}
 h(x) = \frac{Nu\,k_g(x)}{D_h(x)}.
 \end{equation}
 The Reynolds number is expressed in terms of the mass flow rate as
 \begin{equation}
+\label{eq:reynoldsnumber}
 Re(x) = \frac{4\dot{m}}{\pi \mu D_h(x)},
 \end{equation}
 where $\dot{m}$ is the total mass flow rate, $\mu$ is the dynamic viscosity, and $D_h(x)$ is the local hydraulic diameter. 
-This yields a heat transfer coefficient changes with gas property along the chamber axis. The resulting convective boundary condition applied at the inner wall is
+Equations \eqref{eq:dittusboelter}, \eqref{eq:convectioncoefficient}, and \eqref{eq:reynoldsnumber} are provided by Incropera et al.~\cite{incropera}.
+By applying Newton's Law of Cooling, we can model the convective heat flow as
 \begin{equation}
 \dot{q}''(x) = h(x)\left(T_g(x) - T_w(x)\right).
 \end{equation}
-
 The solid wall is modeled as a homogeneous isotropic material with constant density $\rho$, specific heat $c_p$, and thermal conductivity $k$. Energy conservation is applied to each volume in the form
 \begin{equation}
 \rho c_p V_i \frac{dT_i}{dt} = \dot{Q}_{in} - \dot{Q}_{out} + \dot{Q}_{conv}.
