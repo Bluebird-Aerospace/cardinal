@@ -1083,6 +1083,17 @@ P_c\ge P_{c,\mathrm{floor}}=P_{\mathrm{feed}}-\Delta P_{f,\mathrm{req}}(\dot m_{
 \end{equation}
 Trials below this value are rejected.
 
+\subsection{Coupled balancing}
+Within the bounds, $P_c$ is the solution of the steady-state balance
+\begin{equation}
+P_c A_t=\eta_{c^*}\,c^*(\mathrm{O/F},P_c)\,[\dot m_f(P_c)+\dot m_{ox}(P_c)],\qquad \mathrm{O/F}=\dot m_{ox}\dot m_f,\label{fin:bal}
+\end{equation}
+where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)$ from the NHNE model with CoolProp properties tables, and $c^*$, $I_{sp,\mathrm{vac}}$ and $P_c/P_e$ from NASA CEA ($95\%$ ethanol, $5\%$ water, $\varepsilon=3.19$). The efficiency $\eta_{c^*}$ is a free parameter with a uniform prior between 0.5 and 1.0, so it cannot be used to check $P_c$. The thrust is $F=P_c A_t(I_{sp,\mathrm{vac}}/c^*-\varepsilon P_a/P_c)$. The inputs are drawn from the distributions in Table TBD. 
+600000 trials were computed. Each trial is solved and is kept only if $P_{c,\mathrm{floor}}\leP_c\le P_{c,\mathrm{ceil}}$.
+
+
+% add the table for things here
+
 
 
 Cardinal is currently being reworked and a more efficient injector is in the process of manufacturing. Next fall, this engine will be static fired again for more precise data to quantify its performance.
