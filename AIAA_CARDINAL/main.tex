@@ -1048,17 +1048,36 @@ $\dot{m}_{f}$ & $0.742$ & $kg/s$ \\
 \end{table}
 
 
-\subsection{Motivation for bounds on the chamber pressure}
-The check shows that the reconstructed fuel flow, the reconstructed $\P_c$ and the measured fuel-side pressures cannot all be correct, and it does not say which is wrong. 
-The flows themselves come from the depletion of the tanks and are the better-determined quantities; $\P_c$ is the quantity that has to be found by iteration and has no direct measurement. 
-The approach is therefore changed. No single $\P_c$ is assumed. 
-The measured fuel hydraulics are instead used to fix the range of $\P_c$ that is physically possible, with an upper and a lower bound, and the chamber pressure is then found from a mass balance for each admissible combination of inputs.
+\subsubsection{Limitations of the First-Pass Analysis}
+The first-pass analysis sets the propellant flows from the depletion of the tanks and then assumes a chamber pressure. It does not check whether the fuel injector can actually pass $\dot m_f=0.742$~kg/s at that pressure.
 
-\paragraph{Upper bound (fuel injector dP).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, with loaded mass $m_{f,0}$, burned fraction $\phi_b$ and burn time $t_b$. With $P_{\mathrm{feed}}$ the injector inlet pressure, Eq.~\eqref{fin:dp} gives
+For the measured injector ($C_{d}=0.65$, $A=\SI{28.1}{mm^2}$) and $\rho=806$ kg\m$^{-3}$, gives $\Delta P_{f,\mathrm{req}}=10.24$ bar. At $P_c=15.5$ bar, the injector inlet would then need to be at 25.74 bar, which is 1.6 bar above the measured ullage pressure. The fuel line transducer read about 300 psi, and the ullage was 30-35 psi higher, at about 335 psi (24.11 bar). The ullage is the highest pressure on the fuel side, so the injector inlet cannot be above it. Even with the inlet at the full ullage pressure and no line loss, the pressure drop available at $P_c=15.5$ bar is only 8.61 bar. This passes 0.68 kg/s, which is still $8\%$ below the first pass predictions.
+The largest $P_c$ that works with $m_f=0.742$ kg/s is 13.87 bar. Therefore, the required dP for the measured fuel mass flow rate bounds the chamber pressure.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{firstpass_spi.png}
+\caption{SPI fuel flow versus chamber pressure for three injector inlet pressure assumptions, $C_{d,f}$, $A_f$, $\rho_f$ at their upper bounds. Horizontal line: first pass fuel flow. Shaded band: first pass chamber pressure.}\label{fin:spi}
+\end{figure}
+
+\subsection{Motivation for bounds on the chamber pressure}
+The check shows that the first-pass fuel flow, the first-pass $P_c$ and the measured fuel-side pressures cannot all be taken at face value. The fuel hydraulics and the measured pressures only agree with the first-pass fuel flow up to a chamber pressure of about 13.87 bar. The check, however, does not tell us which input is wrong. 
+Since the $P_c$ is not very well recorded, flow rates that come from the depletion of the tanks and are the better known quantities.
+
+Therefore, we change the analysis approach. Instead of assuming a single $P_c$ and finding a model that converges onto it, we use the fuel hydraulics and measured pressures to set a range of $P_c$ that is physically possible. The chamber pressure is then found from a mass balance for each possible combination of inputs.
+
+\paragraph{Fuel injector dP limit (Upper Bound).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, where $m_{f,0}$ is the loaded mass, $\phi_b$ the burned fraction and $t_b$ the burn time. With $P_{\mathrm{feed}}$ as the injector inlet pressure, Eq.~\eqref{fin:dp} gives
 \begin{equation}
-P_c \le P_{c,\mathrm{ceil}} = P_{\mathrm{feed}} - \Delta P_{f,\mathrm{req}}(\dot{m}_{f,\mathrm{bud}}).\label{fin:ceil}
+P_c\le P_{c,\mathrm{ceil}}=P_{\mathrm{feed}}-\Delta P_{f,\mathrm{req}}(\dot m_{f,\mathrm{bud}}).\label{fin:ceil}
 \end{equation}
-A trial for which the solved $\P_c$ exceeds this value leaves too little pressure drop for the fuel to have flowed, and is rejected. This is the check of the previous subsection applied to every trial instead of to one operating point.
+If the solved $P_c$ is above this value, there was not enough pressure drop for the fuel to flow, and the trial is rejected.
+
+\paragraph{Regulator capacity limit (Lower Bound).} The fuel pressure and ullage is held up by nitrogen from the regulator. Pushing the fuel out at a flow $\dot m_f$ needs a nitrogen mass flow $\dot m_{N_2}=(\dot m_f/\rho_f)\,P_{\mathrm{ull}}/(R_{N_2}T_{\mathrm{ull}})$. The regulator capacity was calculated from the ISA S75 compressible gas equation for $C_v=0.06$ with a \SI{1800}{psi} supply and a \SI{335}{psi} outlet. The flow is choked at 60 SCFM compared to a demand of 48 SCFM at 0.742 kg/s. A usable fraction $f_u$ of this capacity limits the fuel flow to $\dot m_{f,\max}$. If the fuel flow were higher, the ullage pressure would collapse, so $P_c$ cannot be lower than the value at which the injector passes exactly $\dot m_{f,\max}$:
+\begin{equation}
+P_c\ge P_{c,\mathrm{floor}}=P_{\mathrm{feed}}-\Delta P_{f,\mathrm{req}}(\dot m_{f,\max}).\label{fin:floor}
+\end{equation}
+Trials below this value are rejected.
+
 
 
 Cardinal is currently being reworked and a more efficient injector is in the process of manufacturing. Next fall, this engine will be static fired again for more precise data to quantify its performance.
