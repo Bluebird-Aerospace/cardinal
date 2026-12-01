@@ -986,7 +986,7 @@ Another potential explanation to our chamber pressure instability was our $O/F$ 
 
 \subsection{Thrust Determination}
 Unfortunately, the test stand load cell did not provide valid thrust measurements during the static fire, likely due to structural friction on the engine force takeout and a slight observed thrust-axis misalignment with the load cell. Chamber pressure measurements were corrupted by ignition transients and therefore deemed too unreliable to be included in performance reconstruction. 
-Consequently, a first-pass estimate of the engine thrust was made from the propellant feed system mass flow rates and the known nozzle geometry and dimensions. We identified several inconsistencies with this model. Therefore, a new Monte Carlo sampling model was implemented with bounds on the chamber pressure values to address these shortfalls to produce a more effective determination.
+Consequently, a first-pass estimate of the engine thrust was made from the propellant feed system mass flow rates and the known nozzle geometry and dimensions, which gave a reasonable result. However, we soon identified several inconsistencies with this model. To address this, a new Monte Carlo-based sampling workflow was implemented with bounds on the chamber pressure values, allowing us to solve for a steady state balance and produce a more effective determination.
 
 
 \subsubsection{First-Pass Analysis}
@@ -1119,11 +1119,35 @@ Within the bounds, $P_c$ is the solution of the steady-state balance
 \begin{equation}
 P_c A_t=\eta_{c^*}\,c^*(\mathrm{O/F},P_c)\,[\dot m_f(P_c)+\dot m_{ox}(P_c)],\qquad \mathrm{O/F}=\dot m_{ox}\dot m_f,\label{fin:bal}
 \end{equation}
-where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)$ from the NHNE model with CoolProp properties tables, and $c^*$, $I_{sp,\mathrm{vac}}$ and $P_c/P_e$ from NASA CEA ($95\%$ ethanol, $5\%$ water, $\varepsilon=3.19$). The efficiency $\eta_{c^*}$ is a free parameter with a uniform prior between 0.5 and 1.0, so it cannot be used to check $P_c$. The thrust is $F=P_c A_t(I_{sp,\mathrm{vac}}/c^*-\varepsilon P_a/P_c)$. The inputs are drawn from the distributions in Table TBD. 
+where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)$ from the NHNE model with CoolProp properties tables, and $c^*$, $I_{sp,\mathrm{vac}}$ and $P_c/P_e$ from NASA CEA ($95\%$ ethanol, $5\%$ water, $\varepsilon=3.19$). The efficiency $\eta_{c^*}$ is a free parameter with a uniform prior between 0.5 and 1.0, so it cannot be used to check $P_c$. The thrust is $F=P_c A_t(I_{sp,\mathrm{vac}}/c^*-\varepsilon P_a/P_c)$. The inputs are drawn from the distributions in Table~\ref{fin:inputs}. 
 600000 trials were computed. Each trial is solved and is kept only if $P_{c,\mathrm{floor}} \le P_c \le P_{c,\mathrm{ceil}}$, otherwise the trial is rejected.
 
-
-% add the table for things here
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcccc}
+\hline
+\textbf{Parameter} & \textbf{Nominal} & \textbf{$1\sigma$} & \textbf{Lower} & \textbf{Upper} \\
+\hline
+Fuel $C_d$ & 0.65 & 0.04 & 0.58 & 0.72 \\
+Fuel injector area [mm$^2$] (annulus, $\pm0.005$~in tolerance each diameter) & 28.1 & $\sigma_A$ & $28.1-2\sigma_A$ & $28.1+2\sigma_A$ \\
+Fuel density [kg\,m$^{-3}$] & 806 & 8 & 786 & 826 \\
+Fuel-line reading [bar] ($\pm1.5\,\%$ of 800~psi FS) & 21.7 & 0.41 & 20.9 & 22.5 \\
+Dynamic-head offset at transducer [bar] & 0.4 & 0.3 & 0 & 2.07--2.41 \\
+Throat diameter [mm] (tolerance $\pm0.1$) & 44.2 & 0.05 & 44.1 & 44.3 \\
+Oxidizer tank pressure [bar] ($\pm1.5\,\%$ of 800~psi FS, plus drop over the burn) & 23.5 & 0.8 & 21.9 & 25.1 \\
+Oxidizer $C_d$ & 0.61 & 0.04 & 0.50 & 0.72 \\
+Oxidizer area [mm$^2$] & 70.0 & 1.0 & 67.0 & 73.0 \\
+NHNE kappa & 1.00 & 0.05 & 0.85 & 1.15 \\
+Regulator $C_v$ & 0.060 & \multicolumn{3}{c}{fixed} \\
+Usable capacity fraction $f_u$ & \multicolumn{4}{c}{uniform, 0.60--1.00} \\
+Loaded fuel mass [kg] (1.857~L at 806~kg\,m$^{-3}$) & 1.497 & 0.04 & -- & -- \\
+Burned fraction $\phi_b$ & \multicolumn{4}{c}{uniform, 0.92--1.00} \\
+Burn time [s] & 2.10 & 0.10 & -- & -- \\
+$\eta_{c^*}$ & \multicolumn{4}{c}{uniform, 0.50--1.00} \\
+\hline
+\end{tabular}
+\caption{Input distributions (truncated normal unless stated). The widths and bounds are judgements unless the value is marked measured. The throat, pintle diameter and pressure transducer tolerances are taken as the $2\sigma$ bounds.}\label{fin:inputs}
+\end{table}
 
 \subsubsection{Reconstruction Results}
 Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and ideal thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution follows the trends of the pressure distribution closely. The two bounds, and the rejection as a function of the solved $P_c$, are shown in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds. Finally, for the expected performance, Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior.
