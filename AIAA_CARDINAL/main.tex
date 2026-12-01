@@ -1099,6 +1099,18 @@ where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)
 \subsubsection{Reconstruction Results}
 Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and ideal thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution is close to a scaled copy of the pressure distribution. The two bounds, and the rejection as a function of the solved $P_c$, are in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{pc_thrust.png}
+\caption{Chamber pressure (left) and ideal sea-level thrust (right): all trials (grey) and accepted trials (blue). Solid line: median; dotted lines: 5 and 95\,\%.}\label{fin:pcf}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{bounds.png}
+\caption{(a) Fuel injector dP upper bound, regulator flow rate lower bound and accepted $P_c$ range. (b) Outcome of the rejection as a function of the solved $P_c$.}\label{fin:bounds}
+\end{figure}
+
 The efficiency (Fig.~\ref{fin:eta}) is a derived quantity. At a fixed flow, $\eta_{c^*} \propto P_c$, so the upper bound removes the high-efficiency trials. The accepted set has $\eta_{c^*}=0.69$ (5--95\,\%: 0.52-0.91). The efficiency has no independent measurement and its prior is uniform by assumption, so the distribution that is accepted by this analysis shows the range which the fuel flow allowed instead of a measured value. Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior. The resultant performance for each range of $c*$ efficiency is shown below.
 
 \begin{table}[htbp]
