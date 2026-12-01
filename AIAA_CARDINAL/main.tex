@@ -1091,29 +1091,28 @@ Within the bounds, $P_c$ is the solution of the steady-state balance
 P_c A_t=\eta_{c^*}\,c^*(\mathrm{O/F},P_c)\,[\dot m_f(P_c)+\dot m_{ox}(P_c)],\qquad \mathrm{O/F}=\dot m_{ox}\dot m_f,\label{fin:bal}
 \end{equation}
 where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)$ from the NHNE model with CoolProp properties tables, and $c^*$, $I_{sp,\mathrm{vac}}$ and $P_c/P_e$ from NASA CEA ($95\%$ ethanol, $5\%$ water, $\varepsilon=3.19$). The efficiency $\eta_{c^*}$ is a free parameter with a uniform prior between 0.5 and 1.0, so it cannot be used to check $P_c$. The thrust is $F=P_c A_t(I_{sp,\mathrm{vac}}/c^*-\varepsilon P_a/P_c)$. The inputs are drawn from the distributions in Table TBD. 
-600000 trials were computed. Each trial is solved and is kept only if $P_{c,\mathrm{floor}} \le P_c \le P_{c,\mathrm{ceil}}$.
+600000 trials were computed. Each trial is solved and is kept only if $P_{c,\mathrm{floor}} \le P_c \le P_{c,\mathrm{ceil}}$, otherwise the trial is rejected.
 
 
 % add the table for things here
 
 \subsubsection{Reconstruction Results}
-Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and ideal thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution is close to a scaled copy of the pressure distribution. The two bounds, and the rejection as a function of the solved $P_c$, are in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds.
+Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and ideal thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution follows the trends of the pressure distribution closely. The two bounds, and the rejection as a function of the solved $P_c$, are shown in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds. Finally, for the expected performance, Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{pc_thrust.png}
 \caption{Chamber pressure (left) and ideal sea-level thrust (right): all trials (grey) and accepted trials (blue). Solid line: median; dotted lines: 5 and 95\,\%.}\label{fin:pcf}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{bounds.png}
 \caption{(a) Fuel injector dP upper bound, regulator flow rate lower bound and accepted $P_c$ range. (b) Outcome of the rejection as a function of the solved $P_c$.}\label{fin:bounds}
 \end{figure}
 
-The efficiency (Fig.~\ref{fin:eta}) is a derived quantity. At a fixed flow, $\eta_{c^*} \propto P_c$, so the upper bound removes the high-efficiency trials. The accepted set has $\eta_{c^*}=0.69$ (5--95\,\%: 0.52-0.91). The efficiency has no independent measurement and its prior is uniform by assumption, so the distribution that is accepted by this analysis shows the range which the fuel flow allowed instead of a measured value. Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior. The resultant performance for each range of $c*$ efficiency is shown below.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \begin{tabular}{lccc}
 \hline
@@ -1134,7 +1133,7 @@ The bounded analysis gives the operating range in Table~\ref{fin:concl}. The pro
 
 The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) are in the upper end of the accepted distribution ($P_c=12.0$ bar, 9.3-14.6; $F=2.36$ kN, 1.74-2.98), at and beyond its 95th percentile. The lower edges of the first-pass ranges, 14.7~bar and 2.94~kN, are reached by 3.5\,\% and 6.0\,\% of the accepted trials, and the nominal values of 15.5~bar and 3.34~kN by 0.4\,\% and 0.04\,\%. The first-pass result is therefore less likely in the sampled model with the fuel bounds, but it is not ruled out, especially with the large uncertanties in the system. Further, the accepted trials that reach about 2.94~kN have $\eta_{c^*}=0.92$ (5--95\,\%: 0.81--0.99). This efficiency is rather untenable with our injector design, making the sampling model also more likely. Ultimately, these probabilities depend on the input widths in Table~\ref{fin:inputs}, many of which are only estimates due to the quality of Cardinal's DAQ system. Therefore the data neither strongly support nor completely rule out either operating point.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
 \begin{tabular}{lcc}
 \hline
