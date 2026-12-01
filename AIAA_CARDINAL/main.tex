@@ -335,6 +335,7 @@ By applying Newton's Law of Cooling, we can model the convective heat flow as
 \end{equation}
 The solid wall is modeled as a homogeneous isotropic material with constant density $\rho$, specific heat $c_p$, and thermal conductivity $k$. Energy conservation is applied to each volume in the form
 \begin{equation}
+\label{eq:energyconservation}
 \rho c_p V_i \frac{dT_i}{dt} = \dot{Q}_{in} - \dot{Q}_{out} + \dot{Q}_{conv}.
 \end{equation}
 Conduction between adjacent volumes radially is modeled by Fourier’s Law of Heat Conduction
@@ -349,17 +350,19 @@ where $\mathbf{C}$ is a diagonal thermal capacitance matrix, $\mathbf{G}$ is the
 \begin{equation}
 \frac{d\mathbf{T}}{dt} = \mathbf{A}\mathbf{T} + \mathbf{b},
 \end{equation}
-where $\mathbf{A} = \mathbf{C}^{-1}\mathbf{G}$ and $\mathbf{b} = \mathbf{C}^{-1}\mathbf{Q}$. The transient temperature field is then obtained using the analytical solution of the linear time-invariant system,
+where $\mathbf{A} = \mathbf{C}^{-1}\mathbf{G}$ and $\mathbf{b} = \mathbf{C}^{-1}\mathbf{Q}$. The transient temperature field is then obtained using the standard analytical solution of the linear time-invariant system,
 \begin{equation}
 \mathbf{T}(t) = e^{\mathbf{A}t}\mathbf{T}_0 + \mathbf{A}^{-1}\left(e^{\mathbf{A}t} - \mathbf{I}\right)\mathbf{b}.
 \end{equation}
-In implementation, the matrix exponential is evaluated numerically and the associated linear solve is computed using a backslash operator to avoid explicit matrix inversion. This eliminates time-marching discretization error associated with explicit or implicit integration schemes under the assumption of piecewise constant system matrices over each evaluation interval.
+The matrix exponential is evaluated numerically. Because we obtain an exact analytical solution we eliminate time-stepping errors, ensuring constant system properties within each piece.
 
-A local Biot number is computed for each volume
+A local Biot number is computed for each volume from Incropera et al. \cite{incropera_fundamentals_2007}.
 \begin{equation}
 Bi = \frac{h L_c}{k},
 \end{equation}
-where $L_c$ is taken as the characteristic radial length scale of each volume. This parameter provides a local measure of the validity of the lumped mass model within each element of the discretized chamber wall. 
+where $L_c$ is taken as the characteristic radial length of each volume. 
+We discretize until 95$\%$ of volumes have a local Biot number $Bi < 0.1$, indicating negligable internal conduction resistance \cite{incropera_fundamentals_2007}. 
+In other words, until temperature gradients are insignificant in 95$\%$ of cells.
 
 To provide an independent verification of the model, another reduced dimension lumped mass capacitance model is also implemented. In this model, the chamber wall is assumed to be a single thermally uniform mass, neglecting spatial temperature gradients within the wall. The total thermal capacitance is given by
 
@@ -368,7 +371,8 @@ C_{th} = m c_p = \rho \pi (r_o^2 - r_i^2)L c_p,
 \end{equation}
 where $m$ is the total wall mass.
 
-Heat transfer from the gas is modeled using the Bartz correlation, which provides an averaged convective heat transfer coefficient dependent on chamber pressure, mass flow rate, throat conditions, and nozzle geometry. The wall temperature is then governed by
+Heat transfer from the gas is modeled using the Bartz correlation \cite{bartz_simple_1957}, which provides an averaged convective heat transfer coefficient dependent on chamber pressure, mass flow rate, throat conditions, and nozzle geometry. 
+Applying the coefficient to the energy conservation equation \eqref{eq:energyconservation} except with an adiabatic outer boundary, we obtain 
 \begin{equation}
 m c_p \frac{dT_w}{dt} = h A_i (T_g - T_w),
 \end{equation}
