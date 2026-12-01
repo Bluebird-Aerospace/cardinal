@@ -156,14 +156,13 @@ The local thermodynamic properties were computed from the stagnation conditions 
 \right)^{-\frac{1}{\gamma-1}}
 \end{equation}
 
-These relations provided the framework for determining the nozzle geometry and local flow conditions relative to the throat.
+The nozzle expansion ratio was selected with sea-level flow separation constraints in mind. Based on the Summerfield criterion, flow separation occurs at \(\approx 60\%\) overexpansion. 
+To a safety margin, the nozzle was limited to \(20\%\) overexpansion at sea level.
 
-The nozzle expansion ratio was selected to optimize performance during the latter stages of ascent, where reduced vehicle mass yields greater sensitivity to engine efficiency. Simultaneously, sea-level flow separation constraints were considered. Based on the Summerfield criterion, flow separation occurs when the exit pressure falls below approximately \(40\%\) of ambient pressure. To maintain margin against separation, the nozzle was limited to approximately \(20\%\) overexpansion at sea level.
-
-An ambient pressure of \(0.8~\mathrm{atm}\) was selected as the design condition to approximate operation during ascent. The corresponding optimum exit pressure was therefore
+At sea level, the optimum exit pressure is
 
 \begin{equation}
-P_e = 0.8~\mathrm{atm} = 81.1~\mathrm{kPa}
+P_e = 1.0~\mathrm{atm} = 101.3~\mathrm{kPa}
 \end{equation}
 
 The exit Mach number was then determined from
@@ -200,7 +199,7 @@ V_e=
 
 A conical nozzle shape with a typical half angle of $15$ degrees is chosen. Although liquid bipropellant engines tend to perform better with parabolic nozzles, they are significantly more difficult to manufacture.
 
-A 45-degree contraction angle was selected from the combustion chamber to reduce the height of the engine and optimize the mass of the engine as much as possible. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang ~\cite{huzel} to minimize engine length and mass.
+A 45-degree contraction angle was selected from the combustion chamber to reduce the engine height and therefore optimize mass.. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang ~\cite{huzel} to minimize engine length and mass.
 
 The design process was automated using MATLAB in conjunction with Rocket Propulsion Analysis (RPA). The mass flow rate was iteratively adjusted until a target sea-level thrust of \(3~\mathrm{kN}\) was achieved. Thermodynamic properties were evaluated at the injector, nozzle inlet, throat, and nozzle exit stations. The fluid velocities at these stations are shown in Table~\ref{tab:nozzle_properties}.
 
