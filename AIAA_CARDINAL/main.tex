@@ -159,7 +159,7 @@ Where \(\gamma\) is the constant specific heat ratio, $A$ is the local flow area
 \end{equation}
 
 The nozzle expansion ratio was selected with sea-level flow separation constraints in mind. Based on the Summerfield criterion~\cite{Summerfield1954}, flow separation occurs at \(\approx 60\%\) overexpansion. 
-To a safety margin, the nozzle was limited to \(20\%\) overexpansion at sea level.
+To provide a safety margin, the nozzle was limited to \(20\%\) overexpansion at sea level.
 
 At sea level, the optimum exit pressure is
 
@@ -201,7 +201,7 @@ V_e=
 
 A conical nozzle shape with a typical half angle of $15$ degrees is chosen. Although liquid bipropellant engines tend to perform better with parabolic nozzles, they are significantly more difficult to manufacture.
 
-A 45-degree contraction angle was selected from the combustion chamber to reduce the engine height and therefore optimize mass.. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang~\cite{huzel} to minimize engine length and mass.
+A 45-degree contraction angle was selected from the combustion chamber to reduce the engine height and therefore optimize mass. A 45-degree contraction angle is the upper limit as specified by Huzel and Huang~\cite{huzel} to minimize engine length and mass.
 
 The design process was automated using MATLAB in conjunction with Rocket Propulsion Analysis (RPA). The mass flow rate was iteratively adjusted until a target sea-level thrust of \(3~\mathrm{kN}\) was achieved. Thermodynamic properties were evaluated at the injector, nozzle inlet, throat, and nozzle exit stations. The fluid velocities at these stations are shown in Table~\ref{tab:nozzle_properties}.
 
@@ -361,7 +361,7 @@ A local Biot number is computed for each volume from Incropera et al. \cite{incr
 Bi = \frac{h L_c}{k},
 \end{equation}
 where $L_c$ is taken as the characteristic radial length of each volume. 
-We discretize until 95$\%$ of volumes have a local Biot number $Bi < 0.1$, indicating negligable internal conduction resistance \cite{incropera_fundamentals_2007}. 
+We discretize until 95$\%$ of volumes have a local Biot number $Bi < 0.1$, indicating negligible internal conduction resistance \cite{incropera_fundamentals_2007}. 
 In other words, until temperature gradients are insignificant in 95$\%$ of cells.
 
 To provide an independent verification of the model, another reduced dimension lumped mass capacitance model is also implemented. In this model, the chamber wall is assumed to be a single thermally uniform mass, neglecting spatial temperature gradients within the wall. The total thermal capacitance is given by
@@ -392,7 +392,7 @@ Temperature-dependent material degradation is incorporated through an empirical 
 \begin{equation}
 \sigma_y(T) = \sigma_{y,0}\phi(T),
 \end{equation}
-where $\phi(T)$ is obtained from aluminum alloy strength reduction data from experiments evaluating the mechanical properties of these alloys during fires~\cite{summers}. Each data point for the alloy 6061-T6 is inputted and a smooth interpolation is applied to generate a continuous function that approximates the knockdown factor at any given temperature.
+where $\phi(T)$ is obtained from aluminum alloy strength reduction data from experiments evaluating the mechanical properties of these alloys during fires~\cite{summers}. Each data point for the alloy 6061-T6 is input and a smooth interpolation is applied to generate a continuous function that approximates the knockdown factor at any given temperature.
 
 The resulting safety factor is defined as
 \begin{equation}
@@ -433,7 +433,7 @@ Finally, any design that is selected needs to be manufacturable.
 As a high school team, we have limited resources for machining and thus designs that minimize the number of components and manufacturing constraints are preferred.
 
 A pintle injector is chosen due to its stellar atomization and inherent stability due to the recirculation zones it establishes. 
-Importantly, pintle injectors can be made in one piece and which thus simplifies the manufacturing process. 
+Importantly, pintle injectors can be made in one piece which thus simplifies the manufacturing process. 
 However, pintle injectors do suffer from strict tolerances in the annular gap and increased thermal loads on wall impingement points~\cite{dressler}.
 
 An oxidizer centered pintle injector design was chosen for the engine. 
@@ -614,7 +614,7 @@ The analysis of the injector flow field begins with the extended Bernoulli equat
 \end{equation}
 
 where $P$ denotes pressure, $\rho$ density, $v$ velocity, $g$ gravitational acceleration, $z$ elevation head, and $h_L$ total head loss. 
-Due the pintle's horizontal orientation during operation, the elevation term is negligible ($z_1 \approx z_2$). 
+Due to the pintle's horizontal orientation during operation, the elevation term is negligible ($z_1 \approx z_2$). 
 In addition, the upstream and downstream kinetic energy terms are small relative to the dominant pressure levels in the system and are neglected as a first-order approximation. 
 The governing relation therefore reduces to a balance between pressure drop and head loss across the injector element
 
@@ -648,7 +648,7 @@ We then refine this estimate with testing using a geometrically identical inject
 While the PLA and copper have different surface roughness, the dominant flow behavior is governed primarily by the injector geometry and contraction losses, allowing the printed analogue to provide a reasonable estimate of our true $C_d$. 
 Water is used as the working fluid due to safety and availability. 
 The inlet pressure is regulated to match the target injector pressure drop range, and the water is discharged to atmosphere. 
-Pressure is measured upstream of the injector, while mass flow rate is calculated gravimetricallyby $\frac{\text{mass}}{\text{time}}$.
+Pressure is measured upstream of the injector, while mass flow rate is calculated gravimetrically by $\frac{\text{mass}}{\text{time}}$.
 The geometric flow area is measured using gauge pins.
 
 From these experimentally determined values, we use \eqref{eq:spi_cd} to calculate $C_d$ and then substitute back into \eqref{eq:spi} to update the injector geometry. 
@@ -718,7 +718,7 @@ The model represents a weighted average of the SPI and HEM mass flow predictions
 \end{equation}
 
 This ensures the correct asymptotic behavior, with the HEM boundary as $\kappa \rightarrow 0$, and the SPI boundary as $\kappa \rightarrow \infty$. 
-For a self-pressurizing nitrous oxide system operating near saturation conditions, with the flow is expected to remain in a transitional regime, $\kappa \approx 1$ is a reasonable middleground \cite{solomon}. 
+For a self-pressurizing nitrous oxide system operating near saturation conditions, the flow is expected to remain in a transitional regime, $\kappa \approx 1$ is a reasonable middle ground \cite{solomon}. 
 Therefore, the total flow area was determined by solving the NHNE model using the SPI and HEM boundary mass flow rates, and setting the NHNE mass flow rate to the target for the oxidizer flow path.
 
 The final injector discharge areas are shown in Table~\ref{tab:injector_sizing}. The fuel discharge area is derived from the SPI model while the oxidizer area from the NHNE model.
@@ -826,7 +826,7 @@ To characterize the flow regime, the Reynolds number $\text{Re}_i$ is evaluated 
     \text{Re}_i = \frac{\rho_i v_i d_i}{\mu_i}
 \end{equation}
 
-To determine the Darcy friction factor $f_i$, the we solve the implicit Colebrook-White equation \cite{Colebrook1939} by introducing the substitution variables $u_i = 1/\sqrt{f_i}$ along with the dimensionless groups $X_i$ and $Y_i$:
+To determine the Darcy friction factor $f_i$, we solve the implicit Colebrook-White equation \cite{Colebrook1939} by introducing the substitution variables $u_i = 1/\sqrt{f_i}$ along with the dimensionless groups $X_i$ and $Y_i$:
 \begin{equation}
     X_i = \frac{\varepsilon}{3.71 \cdot d_i}
 \end{equation}
@@ -919,7 +919,7 @@ Therefore, by adding the total system pressure drop $\Delta P_{\text{total}}$ on
 
 \subsection{Tank Volume, Ullage, and Pressure}
 To accommodate an extended steady-state engine burn time of $t = 2.5~\text{s}$ and establish a conservative operating margin during the shutdown transient, the minimum volume of the propellant tanks must be determined. 
-Tank sizing is governed the required propellant mass flow rate $\dot{m}_i$, the fluid density $\rho_i$ at a given temperature, and a component-specific ullage volume allocation factor $\eta_i$ to safeguard against overpressurization from potential thermal expansion, especially at phase-unstable load time. 
+Tank sizing is governed by the required propellant mass flow rate $\dot{m}_i$, the fluid density $\rho_i$ at a given temperature, and a component-specific ullage volume allocation factor $\eta_i$ to safeguard against overpressurization from potential thermal expansion, especially at phase-unstable load time. 
 The net capacity required for a given propellant $i$ in liquid phase $V_i$ is calculated
 \begin{equation}
     V_i = \frac{\dot{m}_i \cdot t}{\rho_i}
@@ -990,7 +990,7 @@ Consequently, a first-pass estimate of the engine thrust was made from the prope
 
 
 \subsubsection{First-Pass Analysis}
-Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors give us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
+Reading from the pressure curves, there is a significant drop in fuel pressure at about $t=2s$ after ignition. This corresponds to the visual observation of the engine exhaust flashing completely orange. This combination of factors gives us a significant clue that a higher than expected fuel mass flow rate was observed, resulting in gradual fuel exhaustion at the 2 second mark, and thus the shutdown of the engine.
 
 The initial time of this observed pressure drop corresponds to the rate at which the fuel in the tanks were depleted. Since the total fuel load is known, it becomes possible to accurately measure the fuel mass flow rate. With a volumetric flow rate of $0.929L/s$, the fuel mass flow rate is thus $\dot{m}_{f}=0.742kg/s$. 
 
@@ -1184,7 +1184,7 @@ Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by 
 \subsubsection{Conclusion}
 The bounded analysis gives our operating conditions as Table~\ref{fin:concl}. The propellant flows and the mixture ratio of the first-pass analysis are all inside this range. The accepted fuel flow is 0.74 kg/s (0.65-0.84) against 0.742 in the first-pass analysis, the oxidizer flow is 1.30 kg/s (1.13-1.49) against 1.4375, and the O/F is 1.76 (1.47-2.09) against 1.94. The $c^*$ efficiency, which was not measured, comes out of the analysis as $\eta_{c^*}=0.69$ (0.52-0.91). This is roughly the expected value for the injector configuration, as collegiate teams firing similar systems have reported results in this range.
 
-The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) are in the upper end of the accepted distribution ($P_c=12.0$ bar, 9.3-14.6; $F=2.36$ kN, 1.74-2.98), at and beyond its 95th percentile. The lower edges of the first-pass ranges, 14.7~bar and 2.94~kN, are reached by 3.5\,\% and 6.0\,\% of the accepted trials, and the nominal values of 15.5~bar and 3.34~kN by 0.4\,\% and 0.04\,\%. The first-pass result is therefore less likely in the sampled model with the fuel bounds, but it is not ruled out, especially with the large uncertanties in the system. Further, the accepted trials that reach about 2.94~kN have $\eta_{c^*}=0.92$ (5--95\,\%: 0.81--0.99). This efficiency is rather untenable with our injector design, making the sampling model also more likely. Ultimately, these probabilities depend on the input widths in Table~\ref{fin:inputs}, many of which are only estimates due to the quality of Cardinal's DAQ system. Further testing and revisions to the DAQ system is needed to pinpoint the thrust with certainty.
+The first-pass chamber pressure ($15.5\pm0.8$~bar) and thrust ($3.34\pm0.4$~kN) are in the upper end of the accepted distribution ($P_c=12.0$ bar, 9.3-14.6; $F=2.36$ kN, 1.74-2.98), at and beyond its 95th percentile. The lower edges of the first-pass ranges, 14.7~bar and 2.94~kN, are reached by 3.5\,\% and 6.0\,\% of the accepted trials, and the nominal values of 15.5~bar and 3.34~kN by 0.4\,\% and 0.04\,\%. The first-pass result is therefore less likely in the sampled model with the fuel bounds, but it is not ruled out, especially with the large uncertainties in the system. Further, the accepted trials that reach about 2.94~kN have $\eta_{c^*}=0.92$ (5--95\,\%: 0.81--0.99). This efficiency is rather untenable with our injector design, making the sampling model also more likely. Ultimately, these probabilities depend on the input widths in Table~\ref{fin:inputs}, many of which are only estimates due to the quality of Cardinal's DAQ system. Further testing and revisions to the DAQ system is needed to pinpoint the thrust with certainty.
 \begin{table}[!htbp]
 \centering
 \begin{tabular}{lcc}
@@ -1207,7 +1207,7 @@ $c^*$ efficiency & $0.69^{+0.23}_{-0.16}$ & $-$ \\
 \subsection{Future Work}
 
 Cardinal has been an invaluable platform for Bluebird. It provided manufacturing, modelling, and testing experience.
-Its limitations helped identify several improvements. For our design scripts, we added transitive modelling to our pintle geometry sizing for better accuracy.
+Its limitations helped identify several improvements. For our design scripts, we added transient modelling and choking models to our pintle geometry sizing for better accuracy.
 Pintle thermal calculations should account for convective effects for more efficient design. 
 Data acquisition hardware and software underwent significant redesign after the lack of usable data we collected from Cardinal.
 
