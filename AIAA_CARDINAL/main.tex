@@ -272,20 +272,24 @@ With the contraction ratio selected, the overall contour of the nozzle and chamb
 \label{fig:nozzle_contour}
 \end{figure}
 
-Then, the chamber material and wall thickness must be selected. For Cardinal, aluminum will be used. This is primarily a manufacturing constraint, as we aim to manufacture the engine within budget and with the established capability, both by our own team and outsourcing. Specifically, we will use 6000-series aluminum, with it being the most common and versatile material for this purpose. Using aluminum for this project will also give the team experience towards manufacturing a flight engine, as the low density of aluminum is highly desirable for hardware expected to launch.
+Then, the chamber material and wall thickness must be selected. We will use 6000-series aluminum for its versatility, cost, and manufacturability.
+Finally, aluminum's low density makes it ubiquitous on flight vehicles, and we'd like to practice working with it on Cardinal.
 
-However, aluminum suffers from a lower melting point and lower yield strength, which means extra attention is needed on the thermal conditions in the chamber walls.
+However, aluminum suffers from a lower melting point and lower yield strength, meaning extra attention is needed on the thermal conditions in the chamber walls.
 
 \begin{figure}[hbt!]
 \centering
 \includegraphics[width=.5\textwidth]{heatflux}
 \caption{Nozzle temperature distribution analysis in RPA}
-\label{heatflux}
+\label{fig:heatflux}
+
+\vspace{0.5em}
+\footnotesize \textit{Note:} This simulation was done with an initial thin wall and is not representative of the final wall thickness configuration.
 \end{figure}
 
 Note that this simulation was done with an initial thin wall and is not representative of the final wall thickness configuration. 
 
-Graph~\ref{heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. Aluminum cannot tolerate these conditions, which means a throat insert is needed. To address this problem, we introduce a copper throat insert that can safely take in and conduct the heat away from the hotter throat area, and redistribute it to other, colder areas. Copper is selected for this purpose primarily due to its excellent thermal conductivity and higher melting point. The throat insert will be designed conservatively as well, covering the section of the combustion chamber from the beginning of the converging section till where the heat flux drops back down in the diverging section. A significant, solid section of copper will provide adequate thermal mass to manage this heating.
+Graph~\ref{fig:heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. Aluminum cannot tolerate these conditions, which means a throat insert is needed. To address this problem, we introduce a copper throat insert that can safely take in and conduct the heat away from the hotter throat area, and redistribute it to other, colder areas. Copper is selected for this purpose primarily due to its excellent thermal conductivity and higher melting point. The throat insert will be designed conservatively as well, covering the section of the combustion chamber from the beginning of the converging section till where the heat flux drops back down in the diverging section. A significant, solid section of copper will provide adequate thermal mass to manage this heating.
 
 The thermal response of the combustion chamber and nozzle wall is evaluated using a hierarchical modeling framework consisting of a high-fidelity quasi-two-dimensional conjugate heat transfer model and a reduced-order lumped-capacitance model used for independent verification. Both forms share identical geometric and material definitions and are driven by the same gas-side boundary conditions, but differ in their treatment of spatial gradients and modeling assumptions.
 
