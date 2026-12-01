@@ -1073,7 +1073,7 @@ Since the $P_c$ is not very well recorded, flow rates that come from the depleti
 
 Therefore, we change the analysis approach. Instead of assuming a single $P_c$ and finding a model that converges onto it, we use the fuel hydraulics and measured pressures to set a range of $P_c$ that is physically possible. The chamber pressure is then found from a mass balance for each possible combination of inputs.
 
-\paragraph{Fuel injector dP limit (Upper Bound).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, where $m_{f,0}$ is the loaded mass, $\phi_b$ the burned fraction and $t_b$ the burn time. With $P_{\mathrm{feed}}$ as the injector inlet pressure, Eq.~\eqref{fin:dp} gives
+\paragraph{Fuel injector dP limit (Upper Bound).} The injector must pass at least the fuel that was burned, $\dot m_{f,\mathrm{bud}}=m_{f,0}\,\phi_b/t_b$, where $m_{f,0}$ is the loaded mass, $\phi_b$ the burned fraction and $t_b$ the burn time. With $P_{\mathrm{feed}}$ as the injector inlet pressure, the SPI relation gives
 \begin{equation}
 P_c\le P_{c,\mathrm{ceil}}=P_{\mathrm{feed}}-\Delta P_{f,\mathrm{req}}(\dot m_{f,\mathrm{bud}}).\label{fin:ceil}
 \end{equation}
@@ -1096,6 +1096,26 @@ where $\dot m_f(P_c)$ comes from the SPI law for the injector, $\dot m_{ox}(P_c)
 
 % add the table for things here
 
+\subsubsection{Reconstruction Results}
+Of the trials with a solution of Eq.~\eqref{fin:bal}, $42.8\%$ were rejected by the upper bound and $40.0\%$ by the lower bound, and $25.8\%$ (154912 trials) were accepted. The distributions of $P_c$ and ideal thrust are in Fig.~\ref{fin:pcf}. Since the thrust coefficient changes little over this range, the thrust distribution is close to a scaled copy of the pressure distribution. The two bounds, and the rejection as a function of the solved $P_c$, are in Fig.~\ref{fin:bounds}. Low-$P_c$ trials are mostly removed by the regulator bound, and high-$P_c$ trials by the injector bound. The upper bound has the largest effect, moving the median $P_c$ from 12.8 bar (all trials) to 11.4 bar (upper bound only) and 12.0 bar with both bounds.
+
+The efficiency (Fig.~\ref{fin:eta}) is a derived quantity. At a fixed flow, $\eta_{c^*} \propto P_c$, so the upper bound removes the high-efficiency trials. The accepted set has $\eta_{c^*}=0.69$ (5--95\,\%: 0.52-0.91). The efficiency has no independent measurement and its prior is uniform by assumption, so the distribution that is accepted by this analysis shows the range which the fuel flow allowed instead of a measured value. Table~\ref{fin:etapc} gives the accepted $P_c$ and thrust for each range of $\eta_{c^*}$. The two are strongly correlated (weighted correlation 0.87), which mirrors the expected behavior. The resultant performance for each range of $c*$ efficiency is shown below.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccc}
+\hline
+{$\eta_{c^*}$ range} & {Accepted trials [\%]} & {$\Pc$ [bar]} & {$F_{\mathrm{ideal}}$ [kN]} \\
+\hline
+0.5--0.6 & 25 & 8.7 / 10.1 / 11.5 & 1.60 / 1.91 / 2.25 \\
+0.6--0.7 & 29 & 10.1 / 11.5 / 13.0 & 1.93 / 2.25 / 2.59 \\
+0.7--0.8 & 25 & 11.2 / 12.7 / 14.1 & 2.21 / 2.53 / 2.86 \\
+0.8--0.9 & 15 & 12.3 / 13.6 / 15.0 & 2.46 / 2.76 / 3.08 \\
+0.9--1.0 & 6 & 13.1 / 14.4 / 15.7 & 2.67 / 2.95 / 3.25 \\
+\hline
+\end{tabular}
+\caption{Accepted trials grouped by $\eta_{c^*}$: share of the accepted trials, and 5 / 50 / 95\,\% of $\Pc$ and ideal sea-level thrust in each group.}\label{fin:etapc}
+\end{table}
 
 
 Cardinal is currently being reworked and a more efficient injector is in the process of manufacturing. Next fall, this engine will be static fired again for more precise data to quantify its performance.
