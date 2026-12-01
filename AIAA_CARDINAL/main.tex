@@ -241,6 +241,7 @@ The final mass flow rates are shown in Table~\ref{tab:massflow}.
 
 
 \subsection{Combustion Chamber}
+\subsubsection{Geometry}
 The combustion chamber volume is directly related to the area of the nozzle throat by the characteristic length $L^*$, with the following equation
 
 \begin{equation}
@@ -277,6 +278,8 @@ Additionally, aluminum's low density makes it ubiquitous on flight vehicles, and
 
 However, aluminum suffers from a lower melting point and lower yield strength, meaning extra attention is needed on the thermal conditions in the chamber walls.
 
+\subsubsection{Thermal Analysis}
+
 \begin{figure}[hbt!]
 \centering
 \includegraphics[width=.5\textwidth]{heatflux}
@@ -294,7 +297,8 @@ Copper is selected due to its excellent thermal conductivity and higher melting 
 The throat insert will be designed conservatively as well, covering all areas where the heat flux spikes. 
 This large chunk of copper will provide adequate thermal mass to absorb heat.
 
-The thermal response of the combustion chamber and nozzle wall is evaluated using a hierarchical modeling framework consisting of a high-fidelity quasi-two-dimensional conjugate heat transfer model and a reduced-order lumped-capacitance model used for independent verification. Both forms share identical geometric and material definitions and are driven by the same gas-side boundary conditions, but differ in their treatment of spatial gradients and modeling assumptions.
+To analyze heat flow in the combustion chamber and nozzle walls, we combined a high-precision quasi-two-dimensional conjugate heat transfer model with a reduced-order lumped-capacitance model for independent verification. 
+Both forms share identical geometries, material properties, and gas-side boundary conditions, but differ in modeling assumptions and fidelity.
 
 The combustion chamber and nozzle wall are modeled as an axisymmetric cylindrical structure of axial length $L_e=10 in$. The inner contour is defined using discrete geometric measurements of the internal diameter, which are interpolated using a cubic spline to obtain a smooth axial profile. The resulting geometry is discretized into $N_x$ axial volumes uniformly distributed along the chamber length. Each axial segment is further discretized into $N_r$ concentric annular volumes to resolve radial temperature gradients through the wall thickness, forming a quasi-two-dimensional finite-volume thermal network. In this setup, axial variations in geometry and boundary conditions are imposed parametrically, while heat conduction is explicitly resolved in the radial direction.
 
@@ -379,6 +383,8 @@ The resulting safety factor is defined as
 SF = \frac{\sigma_y(T_w)}{\sigma_{\theta}},
 \end{equation}
 where $T_w$ is taken from the predicted wall temperature at the final simulation time.
+
+\subsubsection{Structural Considerations and Specifications}
 
 The structural analysis yielded a safety factor of 1.12, which falls short of the program's 1.50 (150\%) safety factor requirement for all components. Although positive, this margin is insufficient to withstand expected chamber pressure fluctuations, necessitating a thermal management solution beyond the current heat sink structure. In this case, integrating an ablative liner is the most practical and reliable approach. 
 
