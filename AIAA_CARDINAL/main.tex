@@ -742,13 +742,23 @@ Following completion of the injector design, the structural integrity of the ful
 This is a streamlined workflow with the ANSYS Discovery geometry editor, the ANSYS mesher, CFD and FEA solvers, and the ANSYS Ensight post processor. 
 The objective of the analysis was to evaluate high-fidelity engine geometry to identify regions of elevated stress and determine whether structural reinforcement is required.
 
-A three-dimensional steady-state CFD simulation was first conducted in ANSYS Fluent, considering only the internal flow domain. The computational mesh was generated using face meshing with automatic surface meshing applied to all external boundaries. Local mesh refinement was applied at critical regions, including 160 divisions along the nozzle exit edge, a minimum element size of 5e-3 m at the inlet and outlet boundaries, 4e-3 m along the combustion chamber walls, and 5e-3 m on the external nozzle surfaces. Mesh resolution was selected to balance solution fidelity and the cell count limitations of the ANSYS Student license.
+A three-dimensional steady-state CFD simulation was first conducted in ANSYS Fluent, considering only the internal flow domain. 
+The computational mesh was generated using face meshing with automatic surface meshing applied to all external boundaries. 
+Local mesh refinement was applied at critical regions, including 160 divisions along the nozzle exit edge, a minimum element size of $5 \times 10^{-3}$ m at the inlet and outlet boundaries, $4 \times 10^{-3}$ m along the combustion chamber walls, and $5 \times 10^{-3}$ m on the external nozzle surfaces. 
+Mesh resolution was selected to balance solution fidelity and the cell count limitations of the ANSYS Student license.
 
-The governing equations were solved using a pressure-based, steady-state analysis with the energy equation enabled. Turbulence was modeled using the standard k–epsilon model. Species transport and finite-rate chemistry were not included, and the working fluid was modeled as an ideal gas with thermodynamic properties derived from Rocket Propulsion Analysis (RPA) exhaust product estimates.
+The governing equations were solved using a pressure-based, steady-state analysis with the energy equation. 
+Turbulence was modeled using the standard k–epsilon model. 
+Species transport and finite-rate chemistry were not included, and the working fluid was modeled as an ideal gas with thermodynamic properties derived from Rocket Propulsion Analysis (RPA) exhaust product estimates.
 
-The inlet boundary condition was specified as a pressure inlet with a total gauge pressure of 15 bar and an initial supersonic gauge pressure of 10 bar. The outlet was defined as a pressure outlet with a static gauge pressure of 81,100 Pa, corresponding to the design expansion condition. Backflow turbulence parameters were set to a turbulent intensity of 5\% and a turbulent viscosity ratio of 10. The solution was initialized using standard initialization with reference values obtained from the inlet boundary condition.
+The inlet boundary condition was specified as a pressure inlet with a total gauge pressure of 15 bar and an initial supersonic gauge pressure of 10 bar. 
+The outlet was defined as a pressure outlet with a static gauge pressure of 81,100 Pa, or 20\% overexpansion, the maximum allowable design expansion condition. 
+Backflow turbulence parameters were set to a turbulent intensity of 5\% and a turbulent viscosity ratio of 10.
+The solution was initialized using standard initialization with reference values obtained from the inlet boundary condition.
 
-A separate transient combustion simulation was performed using a probability density function (PDF) combustion model for the reaction between nitrous oxide (\ce{N_{2}O}) and ethanol (\ce{C_{2}H_{5}OH}), with 20 chemical species included. Oxidizer and fuel streams were assigned to the pintle and annular injector flow paths, respectively. Initial conditions were specified based on upstream thermodynamic and flow condition variables found during the design process. The transient solution was advanced using a time step of 4ms over a total simulated duration of 2s.
+A separate transient combustion simulation was performed using a probability density function (PDF) combustion model in ANSYS for the reaction between 20 chemical species of nitrous oxide (\ce{N_{2}O}) and ethanol (\ce{C_{2}H_{5}OH}). 
+Oxidizer and fuel streams were assigned to the pintle and annular injector flow paths, respectively. Initial conditions were specified based on upstream thermodynamic and flow condition variables found during the design process. 
+The transient solution was advanced using a time step of 4ms over a total simulated duration of 2s.
 
 \begin{figure}[hbt!]
 \centering
@@ -759,13 +769,20 @@ A separate transient combustion simulation was performed using a probability den
 CFD results obtained from ANSYS Fluent were subsequently used as inputs for the structural analysis in ANSYS Mechanical, where pressure and thermal loads were mapped onto the chamber walls for stress evaluation. 
 
 
-The figure presents contour plots of the hot-gas boundary layer in contact with the chamber walls. Elevated bulk gas temperatures near the top of the chamber correspond to the impingement region of the pintle injector spray onto the wall, and enhanced heat transfer driven by mantle recirculation of combustion gases. Downstream, temperatures decrease as the reacting flow interacts with the wall and liquid droplets undergo further atomization and breakup. This distribution is consistent with the expected thermal field during hotfire operation and indicates potential localized hot spots near the upper flange region. There is also a spike in temperature at the nozzle throat that is consistent with the behavior expected from combustion gases when compressed and choked at the throat.
+The figure presents contour plots of the hot-gas boundary layer in contact with the chamber walls. 
+Elevated bulk gas temperatures near the top of the chamber correspond to the impingement region of the pintle injector spray onto the wall, and enhanced heat transfer driven by mantle recirculation of combustion gases. 
+Downstream, temperatures decrease as the reacting flow interacts with the wall and liquid droplets undergo further atomization and breakup. 
+This distribution is consistent with the expected thermal field of hotfire operations and indicates potential localized hot spots near the upper flange region. 
+There is also a spike in temperature at the nozzle throat that is consistent with the behavior expected from combustion gases when compressed at the throat.
 
-The chamber outer wall was subsequently meshed using an automated meshing approach. Mesh refinement was limited by cell count constraints imposed by the ANSYS Student license, restricting resolution of steep stress gradients. Despite this limitation, the resulting mesh resolution was sufficient to support engineering assessment of the design.
+The chamber outer wall was subsequently meshed using an automated meshing approach. 
+Mesh refinement was limited by cell count constraints imposed by the ANSYS Student license, restricting resolution of steep stress gradients. 
+Despite this limitation, the resulting mesh resolution was sufficient to support engineering assessment of the design.
 
 The aluminum chamber casing and copper throat insert were modeled as separate components with distinct material properties to accurately represent the physical assembly.
 
-Wall heat flux and temperature data extracted from the ANSYS Fluent simulation, excluding combustion modeling, were mapped into a steady-state thermal analysis in ANSYS Mechanical. The resulting temperature field was applied as a thermal load to the structural model to compute the internal temperature distribution within the chamber wall.
+Wall heat flux and temperature data extracted from the ANSYS Fluent simulation, excluding combustion modeling, were mapped into a steady-state thermal analysis in ANSYS Mechanical. 
+The resulting temperature field was applied as a thermal load to the structural model to compute the internal temperature distribution within the chamber wall.
 
 In the structural analysis, bolt locations at the flange interface were represented using fixed support boundary conditions to approximate mechanical constraints provided by fasteners. The resulting temperature gradient was used to evaluate hoop stress, von Mises stress, and strain distributions, which serve as primary indicators of structural integrity. 
 
@@ -785,7 +802,9 @@ The von Mises stress distribution (rear view) indicates peak equivalent stress c
 
 The maximum principal stress distribution (front view) shows that peak stresses are concentrated at the flange interfaces. The thin-walled chamber region exhibits higher stress levels relative to the reinforced region containing the copper insert, which provides increased stiffness and load redistribution. Deformation contours further indicate global bending of the outer chamber geometry under load.
 
-Overall, the results suggest that the design is structurally feasible within the limitations of the simulation model. However, the fidelity of the analysis is constrained by the assumptions inherent in the finite element setup, particularly regarding contact modeling, thermal-structural coupling, and the absence of ablative material response. Despite these limitations, the results provide sufficient confidence to proceed to manufacturing.
+Overall, the results suggest that the design is structurally feasible within the limitations of the simulation model. 
+However, the fidelity of the analysis is constrained by the assumptions inherent in the finite element setup, particularly regarding contact modeling and thermal-structural coupling. 
+Despite these limitations, the results provide sufficient confidence to proceed to manufacturing.
 
 
 \section{Feed System}
@@ -795,7 +814,7 @@ The total feed-system pressure drop $\Delta P_{\text{total}, i}$ for a given pro
     \Delta P_{\text{total}, i} = \Delta P_{\text{inj}, i} + \Delta P_{\text{line}, i} + \Delta P_{\text{valve}, i}
 \end{equation}
 
-The injector pressure drop is set by the selected injector stiffness, which is $\Delta P=20\% P_c$.
+The injector pressure drop is set by the selected injector stiffness, which is $\Delta P=33\% P_c$.
 
 The volumetric flow rate $Q_i$ and area-averaged flow velocity $v_i$ through a feed line of inner diameter $d_i$ are derived from the mass flow rate $\dot{m}_i$ and fluid density $\rho_i$
 \begin{equation}
@@ -860,7 +879,8 @@ Injector $\Delta P$     & $\Delta P$             & $5\times10^5$            & $5
 \end{table}
 
 
-This workflow was executed using the structural and fluid properties outlined previously to determine the pressure distribution across both the oxidizer and fuel feed lines. The quantitative breakdown of velocity regimes, dimensionless flow numbers, and specific pressure drop components is presented in Table~\ref{tab:hydraulic_results}.
+This workflow was executed using the structural and fluid properties outlined previously to determine the pressure distribution across both the oxidizer and fuel feed lines. 
+The quantitative breakdown of velocity regimes, dimensionless flow numbers, and specific pressure drop components is presented in Table~\ref{tab:hydraulic_results}.
 
 \begin{table}[!htbp]
 \centering
@@ -888,12 +908,19 @@ Main Control Valve       & $\Delta P_{\text{valve}}$& $2469.59$              & $
 \label{tab:hydraulic_results}
 \end{table}
 
-Both propellants exhibit fully turbulent flow regimes with $\text{Re} > 4000$, validating the choice of the Colebrook-White analytical framework. The total system pressure drop on the oxidizer side ($\Delta P_{\text{total, ox}} \approx 5.641 \times 10^5~\text{Pa}$) is higher than that of the fuel side ($\Delta P_{\text{total, fuel}} \approx 5.067 \times 10^5~\text{Pa}$). This difference is primarily driven by the higher mass flow rate required to maintain the design mixture ratio, which increases fluid velocity and expands the major line losses proportionally. At the design mixture ratio, the oxidizer had a higher mass flow rate than the fuel and moved faster through its feed line. The larger pressure drop in the oxidizer feed line accounted for most of the difference between the two sides. On both sides, the injector accounted for most of the total pressure drop. The main control valves ($C_v = 32.30$) contributed only about $0.73\%$ of the total pressure drop on the oxidizer side and $0.13\%$ on the fuel side.
+Since both propellants exhibit $\text{Re} > 4000$, flow regimes are fully turbulent, validating the choice of the Colebrook-White model \cite{Colebrook1939}. 
+The total system pressure drop on the oxidizer side ($\Delta P_{\text{total, ox}} \approx 5.641 \times 10^5~\text{Pa}$) is higher than that of the fuel side ($\Delta P_{\text{total, fuel}} \approx 5.067 \times 10^5~\text{Pa}$). 
+This difference is primarily driven by the higher mass flow rate required to maintain the design mixture ratio.
+Higher fluid velocities expand the major line losses proportionally. Oxidizer side feed line losses account for the pressure difference.
+Still, most of the total pressure drop is found in the injector. 
+The main control valves ($C_v = 32.30$) contributed only about $0.73\%$ of the total pressure drop on the oxidizer side and $0.13\%$ on the fuel side.
 
 Therefore, by adding the total system pressure drop $\Delta P_{\text{total}}$ onto the chamber pressure $P_c$, the target tank pressure in both propellant tanks can be found.
 
 \subsection{Tank Volume, Ullage, and Pressure}
-To accommodate an extended steady-state engine burn time of $t = 2.5~\text{s}$ and establish a conservative operating margin during the shutdown transient, the minimum volume of the propellant tanks must be determined. Tank sizing is governed by the required propellant mass flow rate $\dot{m}_i$, the fluid density $\rho_i$, and a component-specific ullage volume allocation factor $\eta_i$ to safeguard against overpressurization and accommodate for the potential thermal expansion, especially during the phase transition of nitrous when propellant is being loaded. The net capacity required for a given propellant $i$ in liquid phase $V_i$ is calculated
+To accommodate an extended steady-state engine burn time of $t = 2.5~\text{s}$ and establish a conservative operating margin during the shutdown transient, the minimum volume of the propellant tanks must be determined. 
+Tank sizing is governed the required propellant mass flow rate $\dot{m}_i$, the fluid density $\rho_i$ at a given temperature, and a component-specific ullage volume allocation factor $\eta_i$ to safeguard against overpressurization from potential thermal expansion, especially at phase-unstable load time. 
+The net capacity required for a given propellant $i$ in liquid phase $V_i$ is calculated
 \begin{equation}
     V_i = \frac{\dot{m}_i \cdot t}{\rho_i}
 \end{equation}
