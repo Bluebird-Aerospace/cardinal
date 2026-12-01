@@ -19,8 +19,8 @@
 \maketitle
  
 \begin{abstract}
-Bluebird Aerospace is a high school rocketry team with the goal of developing, building and flying a liquid bipropellant rocket. This paper details the propulsion, fluids, structural and feed system design for our first engine, Cardinal. Finally, the results and lessons from the first static fire of Cardinal are discussed. 
-\end{abstract}
+Bluebird Aerospace is a high school rocketry team with the goal of developing, building and flying a liquid bipropellant rocket. 
+This paper details the propulsion, fluids, structural, and feed system design for our first engine, Cardinal, as well as the results and lessons from its first static fire.
 
 \section{Nomenclature}
 
@@ -47,7 +47,7 @@ $\text{Re}$ & Reynolds number \\
 \addtocounter{table}{-1}
 
 \section{Introduction}
-\lettrine{B}{luebird} is a high school rocketry team based out of the Webb Schools in Claremont, CA. We are a student initiated program, and one of the first high school teams to ever fire a self-developed liquid bipropellant rocket engine. Our current design, Cardinal, is the most powerful high school designed rocket engine in the United States. 
+\lettrine{B}{luebird} is based out of the Webb Schools in Claremont, CA. We are a student initiated program, and one of the first high school teams to ever fire a self-developed liquid bipropellant rocket engine. Our current design, Cardinal, is the most powerful high school designed rocket engine in the United States. 
 
 Working towards this goal, we applied thermodynamics principles, modeled in both our own design scripts and with CFD, and CNC skills, moving from theoretical sizing to full scale hardware integration in less than six months.
 The following is a detailed account of the design process of our engine and experimentation of our first static fire.
@@ -273,7 +273,7 @@ With the contraction ratio selected, the overall contour of the nozzle and chamb
 \end{figure}
 
 Then, the chamber material and wall thickness must be selected. We will use 6000-series aluminum for its versatility, cost, and manufacturability.
-Finally, aluminum's low density makes it ubiquitous on flight vehicles, and we'd like to practice working with it on Cardinal.
+Additionally, aluminum's low density makes it ubiquitous on flight vehicles, and we'd like to practice working with it on Cardinal.
 
 However, aluminum suffers from a lower melting point and lower yield strength, meaning extra attention is needed on the thermal conditions in the chamber walls.
 
@@ -287,10 +287,8 @@ However, aluminum suffers from a lower melting point and lower yield strength, m
 \footnotesize \textit{Note:} This simulation was done with an initial thin wall and is not representative of the final wall thickness configuration.
 \end{figure}
 
-Note that this simulation was done with an initial thin wall and is not representative of the final wall thickness configuration. 
-
 Graph~\ref{fig:heatflux} shows a significant spike in temperature and consequently heat flux at the throat of the engine. 
-Aluminum cannot tolerate these conditions, which means a throat insert is needed. 
+Aluminum cannot tolerate these conditions.
 To address this problem, we introduce a copper throat insert that distributes heat away from the core throat area.
 Copper is selected due to its excellent thermal conductivity and higher melting point. 
 The throat insert will be designed conservatively as well, covering all areas where the heat flux spikes. 
