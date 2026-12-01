@@ -230,9 +230,9 @@ The final mass flow rates are shown in Table~\ref{tab:massflow}.
     \begin{tabular}{lc}
     \hline
         \textbf{Mass flow rate} & \textbf{kg/s}\\ \hline
-        Oxidizer $\dot m$ & 1.21134\\ 
-        Fuel $\dot m$ & 0.43262\\ \hline
-        \textbf{Total $\dot m$} & \textbf{1.64396}\\ \hline
+        Oxidizer $\dot m$ & 1.21\\ 
+        Fuel $\dot m$ & 0.43\\ \hline
+        \textbf{Total $\dot m$} & \textbf{1.64}\\ \hline
     \end{tabular}
     \caption{Final target mass flow rates for Cardinal}
     \label{tab:massflow}
@@ -255,16 +255,21 @@ Next, the contraction ratio is needed to fully define the shape of the chamber. 
     \epsilon_c = \frac{A_{chamber}}{A_t}
 \end{equation}
 
-A long and narrow chamber results in faster gas flow, which increases heat transfer to the chamber walls as the surface area to volume ratio is greater. This means more cooling is required. However, a shorter and wider chamber results in higher hoop stress on the walls due to a decrease in the surface area ratio, potentially requiring more structural support. Injector design is also a critical aspect of selecting the contraction ratio. Injectors that have radial momentum, such as ones which generate spray cones, benefit from shorter and wider chambers; injectors that mostly spray axially, such as impingers, benefit from longer and narrower chambers.
+Although a long and narrow chamber has faster gas flow, heat transfer to the chamber walls is increased since due to the higher the surface area to volume ratio, requiring more cooling.
+On the other hand, a shorter and wider chamber requires more structural support due to a higher hoop stress on the walls. Injector design is also a critical aspect of selecting the contraction ratio. 
+Injectors that have radial momentum, such as ones which generate spray cones, benefit from shorter and wider chambers; injectors that mostly spray axially, such as impingers, benefit from longer and narrower chambers.
 
-For Cardinal, a contraction ratio $\epsilon_c = 9$ was chosen. This was primarily motivated by the injector element, which will generate a spray cone. A wider chamber allows sufficient space for propellants in the spray cone to mix, but does result in increased overall engine mass and additional surface areas for heat transfer. However, as this is a heatsink test engine not meant to leave the ground, these are not priorities for consideration.
+For Cardinal, a contraction ratio $\epsilon_c = 9$ was chosen. This was primarily motivated by the spray cone generating pintle injector. 
+A wider chamber does result in increased overall engine mass and additional surface areas for heat transfer. 
+However, since this is a test engine, those concerns were not prioritized.
 
-With the contraction ratio selected, the overall contour of the nozzle and chamber is complete. The dimensions of the chamber are mapped out below.
+With the contraction ratio selected, the overall contour of the nozzle and chamber is complete. The dimensions of the chamber are mapped out in Figure~\ref{fig:nozzle_contour}.
 
 \begin{figure}[hbt!]
 \centering
 \includegraphics[width=.5\textwidth]{nozzle_contour}
 \caption{Final nozzle and chamber geometry of Cardinal}
+\label{fig:nozzle_contour}
 \end{figure}
 
 Then, the chamber material and wall thickness must be selected. For Cardinal, aluminum will be used. This is primarily a manufacturing constraint, as we aim to manufacture the engine within budget and with the established capability, both by our own team and outsourcing. Specifically, we will use 6000-series aluminum, with it being the most common and versatile material for this purpose. Using aluminum for this project will also give the team experience towards manufacturing a flight engine, as the low density of aluminum is highly desirable for hardware expected to launch.
