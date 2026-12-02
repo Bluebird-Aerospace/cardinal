@@ -446,8 +446,8 @@ Some critical parameters include hole size, hole placement, skip distance, wall 
 To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
 
 We choose an fuel injector stiffness of $\Delta P_{f} = 0.2\times P_c$.
-This is a recommended value from previous research for stable combustion and controlled exit velocities. With a required $P_c = 15$ bar, the $\Delta P$ over the injector is therefore $\approx 3$ bar.
-For the oxidizer side, we choose a stiffness of $\Delta P_{o} = 0.33\times P_c$, which is higher to account for flashing effects.
+This is a recommended value from previous research for stable combustion and controlled exit velocities. With a required $P_c = 15$ bar, the $\Delta P$ over the fuel side injector is therefore $\approx 3$ bar.
+For the oxidizer side, we choose a stiffness of $\Delta P_{o} = 0.33\times P_c$, which is higher to account for flashing effects, giving a $\Delta P_{o}$ of $5$ bar.
 
 Next, we determine the blockage factor of the pintle. 
 The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. 
@@ -984,7 +984,7 @@ Subsequently, the nitrous tank was fully loaded and chilled to \SI{256}{K} to re
 \caption{Overlay of Two Consecutive Frames from Cardinal's Firing}
 \label{chugging}
 \end{figure}
-Fig.~\ref{chugging} shows two frames in Cardinal's firing, the top being $\frac{1}{30}s$ before the bottom frame. Notably, the Mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these Mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure. This incurs an inrush of propellant, increasing pressure and starting the oscillation anew. During runtime, we experienced a $\Delta P_{total}$ of $18\%$ of $P_c$. During the Liquid Propulsion symposium, we were advised to keep $\Delta P_{total}$ at $>20\%$ of $P_c$ in order to mitigate this issue. 
+Fig.~\ref{chugging} shows two frames in Cardinal's firing, the top being $\frac{1}{30}s$ before the bottom frame. Notably, the Mach diamonds created from Cardinal's supersonic exhaust are out of alignment. Throughout the duration of the firing, these Mach diamonds oscillated. This indicates that the chamber pressure was rapidly oscillating. A potential explanation is a phenomenon known as chugging, low frequency pressure oscillations caused by combustion instability. If the upstream pressure is not high enough, an increase in chamber pressure can backflow into the feed lines, preventing combustion and lowering pressure. This incurs an inrush of propellant, increasing pressure and starting the oscillation anew. During the 2026 Liquid Propulsion Symposium, we were giving feedback to mitigate this issue.
 
 Another potential explanation to our chamber pressure instability was our $O/F$ ratio of about $1.9$. By running so fuel rich, it could have inhibited propellant mixing in our injector. Since our oxidizer flow was so low relative to the fuel flow, perhaps it lacked the requisite momentum to mix, and thus resulted in irregular bursts of combustion.
 
