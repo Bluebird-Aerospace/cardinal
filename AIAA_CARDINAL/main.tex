@@ -412,9 +412,9 @@ To further augment thermal protection, 2\% polydimethylsiloxane (PDMS) is added 
 
 For manufacturability, the combustion chamber is designed as a two-part assembly. The main chamber casing is flanged to the top plate and secured using bolted joints, with the top plate also forming the base of the annular propellant reservoir. The pintle injector is mounted to the upper reservoir flange and extends into the combustion chamber, minimizing part count and reducing the number of critical seals and interfaces. This configuration limits post-fabrication injector modification; however, given the ablative, single-use nature of the system, reusability is not a design requirement.
 
-Flange design follows standard fastener spacing guidelines, with a recommended pitch of approximately 3–5 bolt diameters. A 3/8-inch bolt size was selected at the given flange radius, resulting in a fastener pitch slightly above the upper end of this range, at just over 5 bolt diameters. The chamber flange thickness is 21 mm (approximately 2.2 times the bolt diameter), satisfying the minimum recommended ratio of 2 for structural integrity. The flange is split into a 6 mm upper section and a 15 mm lower section, with the lower section carrying the primary load to reduce deformation of the upper interface. The edge distance-to-bolt-diameter ratio is maintained at $E/D \approx 1.6$ on both sides to ensure symmetric load transfer, with a total of 12 fasteners distributed radially around the circumference.
+Flange design follows standard fastener spacing guidelines, with a recommended pitch of approximately 3–5 bolt diameters. A 3/8-inch bolt size was selected at the given flange radius, resulting in a fastener pitch at just over 5 bolt diameters. The chamber flange thickness is 21 mm (approximately 2.2 times the bolt diameter), satisfying the minimum recommended ratio of 2 for structural integrity. The flange is split into a 6 mm upper section and a 15 mm lower section, with the lower section carrying the primary load to reduce deformation of the upper interface. The edge distance-to-bolt-diameter ratio is maintained at $E/D \approx 1.6$ on both sides to ensure symmetric load transfer, with a total of 12 fasteners distributed radially around the circumference.
 
-The injector-side (pintle) flange is designed using the same geometric criteria. A 1/4-inch fastener size is used with six bolts distributed uniformly around the circumference, resulting in a pitch of approximately 5.09 bolt diameters, also slightly above the upper end of the recommended range.
+The injector-side (pintle) flange is designed using the same geometric criteria. A 1/4-inch fastener size is used with six bolts distributed uniformly around the circumference, also resulting in a pitch of approximately 5 bolt diameters, at the upper end of the recommended range.
 
 The seals located at the interface of each component of the combustion chamber are O-rings. Two -352 high temperature silicone O-rings were placed as static radial seals between the nozzle insert and the chamber wall. These O-rings function to keep the nozzle insert in place and prevent bypass hot gas flow in the gap. The O-ring glands were sized according to guidelines given by the Parker O-ring handbook~\cite{parker}.
 
@@ -945,9 +945,9 @@ For the oxidizer system, conventions dictate a nitrous oxide ullage factor withi
 \textbf{Parameter} & \textbf{Symbol} & \textbf{Fuel (Ethanol)} & \textbf{Oxidizer ($\text{N}_2\text{O}$)} & \textbf{Units} \\
 \hline
 Ullage Factor            & $\eta$          & $0.30$         & $0.05$                           & $-$ \\
-Tank   & $V$             & $2.742 \times 10^{-3}$  & $8.152 \times 10^{-3}$                   & $\text{m}^3$ \\
+Tank   & $V$             & $1.37$  & $3.10$                   & $\text{L}$ \\
 \hline
-\textbf{Total Tank Volume}& $V_{\text{tank}}$& $3.564$                 & $8.560$                                  & $\text{L}$ \\
+\textbf{Minimum Tank + Ullage Volume}& $V_{\text{tank}}$& $1.78$                 & $3.255$                                  & $\text{L}$ \\
 \hline
 \end{tabular}
 \caption{Tank Sizing Parameters}
@@ -1087,7 +1087,7 @@ The first-pass analysis sets the propellant flows from the depletion of the tank
 
 For the measured injector ($C_{d}=0.65$, $A=\SI{28.1}{mm^2}$) and $\rho=806$ $\text{kg}\cdot\text{m}^{-3}$, gives a required pressure drop $\Delta P_{f,\mathrm{req}}=10.24$ bar. 
 At $P_c=15.5$ bar, the injector inlet would then need to be at 25.74 bar, which is 1.6 bar above the measured ullage pressure. 
-The fuel line transducer read about 300 psi (20.68 bar), and the ullage was 30-35 psi (2.07 - 2.41 bar) higher, at about 335 psi (24.11 bar). 
+The fuel line transducer read about 300 psi (20.7 bar), and the ullage was 30-35 psi (2.1 - 2.4 bar) higher, at about 335 psi (23.1 bar). 
 The injector inlet cannot be above ullage pressure. 
 Even with the inlet at the full ullage pressure and no line loss, the pressure drop available at $P_c=15.5$ bar is only 8.61 bar. 
 This passes 0.68 kg/s, which is still $8\%$ below the first pass predictions.
