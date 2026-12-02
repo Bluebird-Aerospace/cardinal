@@ -445,9 +445,9 @@ Then, the actual injector geometry needs to be designed.
 Some critical parameters include hole size, hole placement, skip distance, wall thickness, annulus gap thickness and channel diameters. 
 To complete this process, we propose a workflow in which each parameter is procedurally calculated against higher fidelity mathematical models, gradually increasing the accuracy.
 
-We choose an injector stiffness $\Delta P = 0.33\times P_c$.
- This is a recommended value from previous research for stable combustion and controlled exit velocities. 
- With a required $P_c = 15$ bar, the $\Delta P$ over the injector is therefore $\approx 5$ bar.
+We choose an fuel injector stiffness of $\Delta P_{f} = 0.2\times P_c$.
+This is a recommended value from previous research for stable combustion and controlled exit velocities. With a required $P_c = 15$ bar, the $\Delta P$ over the injector is therefore $\approx 3$ bar.
+For the oxidizer side, we choose a stiffness of $\Delta P_{o} = 0.33\times P_c$, which is higher to account for flashing effects.
 
 Next, we determine the blockage factor of the pintle. 
 The blockage factor $BF$ is the amount of circumference occupied by oxidizer slot frontal area. 
@@ -693,7 +693,7 @@ The bubble growth time scale is approximated using a Rayleigh-type scaling:
 \end{equation}
 representing the characteristic rate of vapor bubble growth in a superheated liquid. The residence time through the injector is given by:
 \begin{equation}
-    \tau_r \equiv \frac{L}{u} = L\sqrt{\frac{\rho_l}{2\Delta P}},
+    \tau_r \equiv \frac{L}{u} = L\sqrt{\frac{\rho_l}{2\Delta P_{o}}},
 \end{equation}
 where $L$ is the characteristic orifice length and $u$ is the mean flow velocity.
 
@@ -874,7 +874,7 @@ Pipe Inner Diameter    & $d$             & $0.0127$          & $0.0127$         
 Feed Line Length       & $L$             & $0.80$            & $0.80$            & $\text{m}$ \\
 Surface Roughness      & $\varepsilon$   & \multicolumn{2}{c}{$1.20 \times 10^{-6}$} & $\text{m}$ \\
 Valve Flow Coefficient & $C_v$           & $32.30$           & $32.30$           & $-$ \\
-Injector $\Delta P$     & $\Delta P$             & $5\times10^5$            & $5\times10^5$            & $\text{Pa}$ \\
+Injector $\Delta P$     & $\Delta P$             & $5\times10^5$            & $3\times10^5$            & $\text{Pa}$ \\
 \hline
 \end{tabular}
 \caption{Feed System Fluid Properties and System Architecture Parameters}
@@ -900,11 +900,11 @@ Darcy Friction Factor    & $f$                 & $0.0223$              & $0.025$
 Major Head Loss          & $h_f$               & $6.952$               & $1.443$               & $\text{m}$ \\
 \hline
 \textbf{Pressure Drops}  &                     &                       &                       & \\
-Injector $\Delta P$           & $\Delta P_{\text{inj}}$  & $5.000 \times 10^5$   & $5.000 \times 10^5$   & $\text{Pa}$ \\
+Injector $\Delta P$           & $\Delta P_{\text{inj}}$  & $5.000 \times 10^5$   & $3.000 \times 10^5$   & $\text{Pa}$ \\
 Feed Line Major Loss   & $\Delta P_{\text{line}}$ & $6.656 \times 10^4$   & $1.140 \times 10^4$   & $\text{Pa}$ \\
 Main Control Valve       & $\Delta P_{\text{valve}}$& $2469.59$              & $385.84$              & $\text{Pa}$ \\
 \hline
-\textbf{Total System dP}& $\Delta P_{\text{total}}$& $5.691 \times 10^5$   & $5.118 \times 10^5$   & $\text{Pa}$ \\
+\textbf{Total System dP}& $\Delta P_{\text{total}}$& $5.691 \times 10^5$   & $3.118 \times 10^5$   & $\text{Pa}$ \\
 \hline
 \end{tabular}
 \caption{Calculated Feed System Properties and Component Pressure Drops}
@@ -912,8 +912,8 @@ Main Control Valve       & $\Delta P_{\text{valve}}$& $2469.59$              & $
 \end{table}
 
 Since both propellants exhibit $\text{Re} > 4000$, flow regimes are fully turbulent, validating the choice of the Colebrook-White model \cite{Colebrook1939}. 
-The total system pressure drop on the oxidizer side ($\Delta P_{\text{total, ox}} \approx 5.691 \times 10^5~\text{Pa}$) is higher than that of the fuel side ($\Delta P_{\text{total, fuel}} \approx 5.118 \times 10^5~\text{Pa}$). 
-This difference is primarily driven by the higher mass flow rate required to maintain the design mixture ratio.
+The total system pressure drop on the oxidizer side ($\Delta P_{\text{total, ox}} \approx 5.691 \times 10^5~\text{Pa}$) is much higher than that of the fuel side ($\Delta P_{\text{total, fuel}} \approx 3.118 \times 10^5~\text{Pa}$). 
+This difference is primarily driven by the different target injector pressure drops.
 Higher fluid velocities expand the major line losses proportionally. Oxidizer side feed line losses account for the pressure difference.
 Still, most of the total pressure drop is found in the injector. 
 The main control valves ($C_v = 32.30$) contributed only about $0.43\%$ of the total pressure drop on the oxidizer side and $0.075\%$ on the fuel side.
