@@ -968,7 +968,7 @@ This concludes the sizing of the feed system. The final piping and instrumentati
 
 \section{Static Fire Analysis}
 Cardinal performed its first static fire on 17 January 2026 in the Mojave Desert. 2 liters of fuel with 2\% PDMS was loaded. However, about \SI{0.143}{L} was lost during the load process and vented out the lines, giving a total fuel load of \SI{1.857}{L}. The pressurization regulator was set to \SI{380}{psi}. This is an unfortunate error as the correct value was about \SI{330}{psi}; the value input was the pressure for water, not ethanol, which had a lower density.
-Subsequently, the nitrous tank was fully loaded and chilled to \SI{262}{K} to reach the optimum vapor pressure in the tanks, before ignition was commanded. The engine ignited nominally and burned for about 2 seconds, slightly short of the burn time target, before shutting down cleanly. The engine received minimal damage. 
+Subsequently, the nitrous tank was fully loaded and chilled to \SI{256}{K} to reach the optimum vapor pressure in the tanks, before ignition was commanded. The engine ignited nominally and burned for about 2 seconds, slightly short of the burn time target, before shutting down cleanly. The engine received minimal damage. 
 
 \begin{figure}[hbt!]
 \centering
@@ -1085,7 +1085,7 @@ $\dot{m}_{f}$ & $0.742$ & $\text{kg/s}$ \\
 \subsubsection{Limitations of the First-Pass Analysis}
 The first-pass analysis sets the propellant flows from the depletion of the tanks and then assumes a chamber pressure. It does not check whether the fuel injector can actually pass $\dot m_f=0.742$~kg/s at that pressure.
 
-For the measured injector ($C_{d}=0.65$, $A=\SI{28.1}{mm^2}$) and $\rho=806$ $\text{kg}\cdot\text{m}^{-3}$, gives a required pressure drop $\Delta P_{f,\mathrm{req}}=10.24$ bar. 
+The measured injector differs from the design values, The measured values ($C_{d}=0.65$, $A=\SI{28.1}{mm^2}$) and $\rho=806$ $\text{kg}\cdot\text{m}^{-3}$, give a required pressure drop $\Delta P_{f,\mathrm{req}}=10.24$ bar. 
 At $P_c=15.5$ bar, the injector inlet would then need to be at 25.74 bar, which is 1.6 bar above the measured ullage pressure. 
 The fuel line transducer read about 300 psi (20.7 bar), and the ullage was 30-35 psi (2.1 - 2.4 bar) higher, at about 335 psi (23.1 bar). 
 The injector inlet cannot be above ullage pressure. 
